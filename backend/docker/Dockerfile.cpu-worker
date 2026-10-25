@@ -1,0 +1,71 @@
+# syntax=docker/dockerfile:1.12
+# CPU worker image.
+#
+# Runs one CPU worker (cpu_worker_entrypoint) per container, spawned on
+# demand by the HostAgent. Build from the backend/ directory:
+#
+#   cd backend
+#   docker build -f docker/Dockerfile.cpu-worker -t looseleaf-cpu-worker:latest .
+#
+# Version pins:
+#   - Backend runtime deps come from pyproject.toml, the single source of
+#     truth. Explicit pins in the pip layer below exist only for docker
+#     layer caching and MUST match pyproject.toml.
+#   - torch==2.8.0 / torchvision==0.23.0 must match the GPU image so
+#     cloudpickle of tensors / state dicts across CPU/GPU workers stays
+#     ABI-compatible. NOTE: no `--index-url cu128` — default PyPI gives
+#     CPU-capable wheels, which is fine here (this worker runs no CUDA).
+#   - transformers==4.55.4: same eval constraint set as the zygote image.
+#   - The remaining ML packages are the user-workload preload set, not
+#     backend deps.
+
+# Exact Python version must match the Ray head node + zygote image.
+FROM python:3.10.12-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends \
+    ca-certificates \
+    gcc \
+    libgl1 \
+    libglib2.0-0 \
+    libgomp1 && \
+  rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Dependency layers first (COPY only pyproject.toml + the workload
+# requirements file) so editing backend source does not invalidate the
+# multi-GB pip layers below.
+COPY pyproject.toml docker/requirements-workload-cpu.txt ./
+
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+  python -m pip install --no-cache-dir uvicorn fastapi pydantic redis \
+    starlette==0.52.1 \
+    "ray[client]==2.53.0" && \
+  python -m pip install --no-cache-dir \
+    numpy==1.26.4 \
+    torch==2.8.0 \
+    torchvision==0.23.0 \
+    -r requirements-workload-cpu.txt
+
+# Backend source last — the only layer that changes on a code edit.
+COPY looseleaf_backend ./looseleaf_backend
+RUN python -m pip install --no-cache-dir .
+
+# Pre-build the required C extension (Projection / FastPersistentId) into
+# the installed package. There is NO pure-Python fallback (docs/design/08
+# §9); build now as root so the unprivileged runtime user only loads it.
+RUN python -c "import looseleaf_backend._memo_ext as m; \
+  from looseleaf_backend._memo_ext_impl import FastPersistentId, Projection; \
+  print('C extension built at:', m._SO_PATH)"
+
+ENV PYTHONDONTWRITEBYTECODE=1
+
+ENV LOOSELEAF_CPU_HOST=0.0.0.0
+ENV LOOSELEAF_CPU_CONTAINER_PORT=9100
+
+EXPOSE 9100
+
+# Entrypoint manages worker lifecycle (uvicorn + signal handling).
+CMD ["python", "-m", "looseleaf_backend.cpu_worker_entrypoint"]

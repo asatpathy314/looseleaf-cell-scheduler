@@ -1,0 +1,9 @@
+{
+  "jupyter-lite-schema-version": 0,
+  "jupyter-config-data": {
+    "appName": "LooseLeaf",
+    "looseleafServerUrl": "http://localhost:8998",
+    "looseleafPyodideUrl": "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js",
+    "looseleafWheels": "/files/wheels/g3f93ebe102/looseleaf_dag-0.4.0-py3-none-any.whl"
+  }
+}

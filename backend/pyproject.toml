@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "looseleaf-backend"
+version = "0.1.0"
+description = "LooseLeaf serverless GPU notebook runtime — standalone Jupyter edition (zygote import cache, variable-granularity checkpoint, arena pool, GreedyDual worker cache, edit-window prefetch)"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    # runtime core — checkpoint/unit_* import these at module level.
+    # torch/numpy pinned exactly: tensors and numpy buffers are pickled
+    # across host/container processes, so every process in the cluster
+    # must run the same ABI. This file is the single source of truth —
+    # the Dockerfiles and setup_host_env.sh install *from* it and must
+    # not carry their own contradicting pins.
+    "torch==2.8.0",
+    "numpy==1.26.4",
+    "cloudpickle",
+    # control plane
+    "ray[client]==2.53.0",   # must match on every host/image (Ray rejects mixed clusters)
+    "redis",
+    "httpx",
+    "fastapi",
+    "pydantic",
+    "uvicorn",
+    "starlette",
+    "msgspec>=0.20.0",
+    # execution
+    "IPython>=8.20",
+    "matplotlib-inline",
+]
+
+[project.optional-dependencies]
+arrow = ["pyarrow"]              # unit_pickler zero-copy Arrow tables
+hf = ["datasets"]                # unit_pickler HF memory-mapped-table walker
+dev = [
+    "pytest~=8.3",
+    "pytest-asyncio~=0.26",
+    "pytest-timeout~=2.3",
+    # [lua] pulls lupa — the prefetch-mailbox / transition-lock tests
+    # exercise EVAL scripts, which plain fakeredis rejects.
+    "fakeredis[lua]",
+    # Tests exercise HF objects; keep the version family the worker
+    # images run (they pin 4.55.4) so host-side tests see the same API.
+    "transformers>=4.55,<5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["looseleaf_backend"]
+artifacts = ["looseleaf_backend/**/*.c", "looseleaf_backend/**/Makefile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+timeout = 30

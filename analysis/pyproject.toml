@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "looseleaf-dag"
+version = "0.4.0"
+description = "Jupyter-semantics DAG analysis for LooseLeaf: per-cell defs/refs/imports and speculation closures. Self-contained: marimo's visitor is vendored (Apache-2.0), zero runtime dependencies."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/looseleaf_dag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

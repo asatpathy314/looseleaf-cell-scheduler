@@ -1,0 +1,17 @@
+{
+  "_comment_": "TEMPLATE — per-host hardware description. Copy to config/host.json on EACH host and edit host_id to match this machine's entry in cluster.json (auto-detected via 'hostname -I' if omitted, but explicit is safer). Sizing shown is for an 8-GPU machine (e.g. 8x A100): gpu.worker_ports = one port per GPU; cpu.worker_ports = per-session persistent CPU workers (bump the list if you want more concurrent sessions per host — each entry is just a TCP port). arena_pool is the shared hugepage-backed state pool; size it below the machine's hugepage reservation, leaving slack for the transient checkpoint staging dir that shares the hugetlbfs mount.",
+  "host_id": "host-0",
+  "gpu": {
+    "devices": ["0", "1", "2", "3", "4", "5", "6", "7"],
+    "worker_ports": [9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007],
+    "container_port": 9000
+  },
+  "cpu": {
+    "worker_ports": [9100, 9101, 9102, 9103, 9104, 9105, 9106, 9107],
+    "container_port": 9100
+  },
+  "arena_pool": {
+    "path": "/mnt/hugepages/global_pool.bin",
+    "size_gib": 200
+  }
+}

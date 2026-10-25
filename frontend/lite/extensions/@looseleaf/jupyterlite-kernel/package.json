@@ -1,0 +1,38 @@
+{
+  "name": "@looseleaf/jupyterlite-kernel",
+  "version": "0.1.0",
+  "description": "JupyterLite kernel adapter for LooseLeaf: forwards execute_request to the serverless backend over SSE. No code executes in the browser.",
+  "license": "Apache-2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/**/*.{js,d.ts,js.map}",
+    "style/**/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "build:labextension": "jupyter labextension build .",
+    "clean": "rimraf lib tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@jupyterlab/application": "^4.2.0",
+    "@jupyterlab/coreutils": "^6.2.0",
+    "@jupyterlab/services": "^7.2.0",
+    "@jupyterlite/kernel": "^0.8.0",
+    "@jupyterlite/server": "^0.8.0",
+    "@lumino/coreutils": "^2.1.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.2.0",
+    "rimraf": "^5.0.0",
+    "typescript": "~5.5.0"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "../../lite/extensions/@looseleaf/jupyterlite-kernel",
+    "_build": {
+      "load": "static/remoteEntry.7b07acd206d486e5ff41.js",
+      "extension": "./extension"
+    }
+  }
+}

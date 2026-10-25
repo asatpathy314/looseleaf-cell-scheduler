@@ -1,0 +1,26 @@
+{
+  "_comment_": "TEMPLATE — multi-host deployment (3 hosts shown; add entries for more). Copy to config/cluster.json on host-0, fill in IPs, then scp the SAME file to every other host BEFORE running start_host.sh. Replace HOST_*_IP with each machine's routable private IPv4. host-0 carries the 'server' role (entry point: looseleaf-server + dispatcher); all hosts carry 'cpu' + 'gpu'. Roles drive scheduling, so spreading cpu/gpu across all hosts lets the dispatcher place sessions across machines instead of funneling everything to host-0.",
+  "hosts": [
+    {
+      "host_id": "host-0",
+      "fqdn": "HOST_0_IP",
+      "host_agent_url": "http://HOST_0_IP:8097",
+      "zygote_url": "http://HOST_0_IP:8999",
+      "roles": ["server", "cpu", "gpu"]
+    },
+    {
+      "host_id": "host-1",
+      "fqdn": "HOST_1_IP",
+      "host_agent_url": "http://HOST_1_IP:8097",
+      "zygote_url": "http://HOST_1_IP:8999",
+      "roles": ["cpu", "gpu"]
+    },
+    {
+      "host_id": "host-2",
+      "fqdn": "HOST_2_IP",
+      "host_agent_url": "http://HOST_2_IP:8097",
+      "zygote_url": "http://HOST_2_IP:8999",
+      "roles": ["cpu", "gpu"]
+    }
+  ]
+}

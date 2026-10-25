@@ -1,0 +1,26 @@
+# User-workload packages baked into the ZYGOTE (GPU) image.
+#
+# Placement rule (docs/DEPLOY.md "Package ecosystem"): a package belongs
+# HERE — not in the package pool — iff it is in the zygote preload set
+# (preloaded + gc.freeze'd into fork-tree nodes: it must be immutable
+# while the tree runs) or it is part of the ABI base. Everything else
+# goes to the pool (live-additive, no rebuild).
+#
+# NOTE: the ABI base (torch/torchvision/torchaudio, numpy, ray) is NOT
+# listed here — torch family is installed from the cu128 index in the
+# Dockerfile, numpy/ray come from pyproject.toml (the version truth).
+# Changing this file → rebuild images (scripts/bringup/build_images.sh)
+# + rolling zygote restart.
+
+albumentations
+matplotlib
+pandas
+pillow
+opencv-python
+scikit-learn
+scipy
+tqdm
+# eval NBs: Qwen3 (>=4.50), gpt-oss-20b (>=4.55), MedGemma (>=4.42),
+# Phi-4 (>=4.45); <5.0 keeps tokenizers <0.22-era APIs compatible.
+transformers==4.55.4
+datasets==3.6.0
