@@ -10,3 +10,4 @@ frontend/lite/.jupyterlite.doit.db
 !frontend/lite/files/wheels/*.whl
 nohup.out
 .shots/
+.DS_Store
