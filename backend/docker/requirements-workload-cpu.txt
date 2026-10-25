@@ -1,0 +1,18 @@
+# User-workload packages baked into the CPU-WORKER image.
+# Same placement rule as requirements-workload-gpu.txt; keep the two
+# lists' shared entries at identical versions (cross-worker pickles).
+#
+# ABI base (torch/torchvision, numpy, ray) is NOT listed here — the
+# Dockerfile installs it explicitly, versions from pyproject.toml.
+
+albumentations
+matplotlib
+pandas
+pillow
+opencv-python
+scikit-learn
+scipy
+tqdm
+transformers==4.55.4
+xgboost
+catboost

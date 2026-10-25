@@ -1,0 +1,48 @@
+{
+  "name": "@looseleaf/jupyterlab-dag",
+  "version": "0.1.0",
+  "description": "LooseLeaf DAG extension for JupyterLab/JupyterLite: browser-side static analysis (Pyodide worker) driving edit-window GPU prefetch. No user code executes in the browser.",
+  "license": "Apache-2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/**/*.{js,d.ts,js.map}",
+    "style/**/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "build:labextension": "jupyter labextension build .",
+    "clean": "rimraf lib tsconfig.tsbuildinfo",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@jupyterlab/application": "^4.2.0",
+    "@jupyterlab/coreutils": "^6.2.0",
+    "@jupyterlab/notebook": "^4.2.0",
+    "@jupyterlab/cells": "^4.2.0",
+    "@jupyterlab/apputils": "^4.3.0",
+    "@lumino/signaling": "^2.1.0",
+    "@dagrejs/dagre": "^1.1.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "reactflow": "^11.11.4"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.2.0",
+    "rimraf": "^5.0.0",
+    "typescript": "~5.5.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "vitest": "^2.1.0"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "../../lite/extensions/@looseleaf/jupyterlab-dag",
+    "_build": {
+      "load": "static/remoteEntry.d4c91bdeed91bbc49a49.js",
+      "extension": "./extension",
+      "style": "./style"
+    }
+  },
+  "style": "style/index.css"
+}

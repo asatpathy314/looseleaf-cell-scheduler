@@ -1,0 +1,85 @@
+# syntax=docker/dockerfile:1.12
+# Zygote GPU worker image.
+#
+# Runs the zygote import-cache tree as PID 1 (pre-loads packages, then
+# forks GPU workers on /spawn). Build from the backend/ directory:
+#
+#   cd backend
+#   docker build -f docker/Dockerfile.zygote -t looseleaf-zygote:latest .
+#
+# Version pins:
+#   - Backend runtime deps (torch/numpy/ray/...) come from pyproject.toml,
+#     the single source of truth. The explicit pins in the pip layer below
+#     exist only for docker layer caching and MUST match pyproject.toml.
+#   - torch==2.8.0+cu128: vllm 0.10.2 (used by the eval inference NBs)
+#     strictly requires torch==2.8.0; newer torch installs but vllm
+#     crashes on the ABI. torchaudio kept at the same family version.
+#   - transformers==4.55.4: eval NBs need Qwen3 (>=4.50), gpt-oss-20b
+#     (>=4.55), MedGemma (>=4.42), Phi-4 (>=4.45); <5.0 keeps
+#     tokenizers <0.22 compatible.
+#   - The remaining ML packages (albumentations, sklearn, datasets, ...)
+#     are the user-workload preload set, not backend deps — they mirror
+#     the package pool so zygote preload works without the pool mounted.
+
+FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    gcc \
+    libgl1 \
+    libglib2.0-0 \
+    ca-certificates && \
+  rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Dependency layers first (COPY only pyproject.toml + the workload
+# requirements file) so editing backend source does not invalidate the
+# multi-GB pip layers below.
+COPY pyproject.toml docker/requirements-workload-gpu.txt ./
+
+# Three pip layers: control-plane pins (in sync with pyproject.toml —
+# `pip install .` at the end must be a no-op for these), the pinned
+# torch family from PyTorch's cu128 index (ABI base), then the
+# user-workload preload set from the requirements file (the platform
+# knob for what the zygote image carries).
+RUN python3 -m pip install --no-cache-dir --upgrade pip && \
+  python3 -m pip install --no-cache-dir uvicorn fastapi pydantic redis \
+    starlette==0.52.1 \
+    "ray[client]==2.53.0" && \
+  python3 -m pip install --no-cache-dir \
+    torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 \
+    --index-url https://download.pytorch.org/whl/cu128 && \
+  python3 -m pip install --no-cache-dir \
+    numpy==1.26.4 \
+    -r requirements-workload-gpu.txt
+
+# Backend source last — the only layer that changes on a code edit.
+COPY looseleaf_backend ./looseleaf_backend
+RUN python3 -m pip install --no-cache-dir .
+
+# Pre-build the required C extension (Projection / FastPersistentId) into
+# the installed package. There is NO pure-Python fallback (docs/design/08
+# §9): a worker that cannot load the .so fails its first save. Building
+# here (as root, at image build time) means runtime — where the container
+# runs as an unprivileged --user — only loads it. The host-side repo
+# checkout gets its own .so from setup_host_env.sh; this copy covers the
+# site-packages install baked into the image.
+RUN python3 -c "import looseleaf_backend._memo_ext as m; \
+  from looseleaf_backend._memo_ext_impl import FastPersistentId, Projection; \
+  print('C extension built at:', m._SO_PATH)"
+
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Zygote control plane port
+EXPOSE 8999
+# Worker port range
+EXPOSE 9000-9099
+
+# Zygote as PID 1: pre-loads packages, then listens for spawn/kill commands
+CMD ["python3", "-m", "looseleaf_backend.zygote"]

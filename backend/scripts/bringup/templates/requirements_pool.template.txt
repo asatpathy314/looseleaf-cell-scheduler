@@ -1,0 +1,41 @@
+# TEMPLATE — package pool contents. Copy to config/requirements_pool.txt
+# per deployment and edit; build with:
+#   bash scripts/bringup/build_package_pool.sh
+#
+# The pool is the LIVE-ADDITIVE package library: mounted read-only into
+# every worker, ahead of the image on sys.path. Adding a package needs
+# no restart; upgrading/removing one requires --rebuild + a rolling
+# zygote restart (running workers hold the old modules in memory).
+#
+# Placement rules (docs/DEPLOY.md "Package ecosystem"):
+#   - ABI base (torch family / numpy / ray / nvidia-* / triton) NEVER
+#     goes here — the build script strips it even if pip pulls it in as
+#     a dependency; the images provide it at pyproject-pinned versions.
+#   - Packages in the zygote preload set belong in the IMAGE
+#     (docker/requirements-workload-*.txt), not here.
+#   - CUDA-extension packages (vllm / flash-attn / bitsandbytes /
+#     xformers) MAY live here; the build runs inside the zygote image so
+#     their wheels/builds match the image's torch+CUDA ABI exactly. At
+#     runtime the zygote CUDA sentinel keeps CUDA-probing-at-import
+#     packages (e.g. bitsandbytes) out of fork-tree preload — workers
+#     cold-import them post-fork. That is by design, not an error.
+
+# --- HF ecosystem beyond the image -----------------------------------
+accelerate
+peft
+evaluate
+sentencepiece
+einops
+
+# --- classic DS long tail --------------------------------------------
+seaborn
+lightgbm
+statsmodels
+
+# --- CUDA-extension tier (uncomment per deployment; big downloads) ---
+# bitsandbytes            # 4bit models; cold-imports post-fork (CUDA sentinel)
+# vllm==0.10.2            # inference NBs; strictly requires torch==2.8.0
+# flash-attn              # long source build; vllm bundles its own kernels
+# xformers
+# timm
+# diffusers

@@ -1,0 +1,12 @@
+{
+  "_comment_": "TEMPLATE — single-host deployment. Copy to config/cluster.json and replace HOST_0_IP with this machine's routable (private) IPv4. One machine carries all three roles ('server' + 'cpu' + 'gpu'): looseleaf-server, zygote control plane, host_agent, redis, and ray head all run on the same box. Placement degenerates to one host (no migration, no cross-host arena transport). Alternatively run scripts/serverless/bringup/ensure_cluster_config.sh to auto-generate an equivalent file.",
+  "hosts": [
+    {
+      "host_id": "host-0",
+      "fqdn": "HOST_0_IP",
+      "host_agent_url": "http://HOST_0_IP:8097",
+      "zygote_url": "http://HOST_0_IP:8999",
+      "roles": ["server", "cpu", "gpu"]
+    }
+  ]
+}

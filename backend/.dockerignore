@@ -1,0 +1,41 @@
+# Build context = backend/. The Dockerfiles use explicit COPY, so this
+# mostly trims context upload size (logs/ can grow to GBs) and keeps
+# accidental additions out of future COPYs.
+
+# Runtime state / site-local config (never baked into images)
+logs
+config
+
+# Not runtime code
+tests
+scripts
+# docker/ stays IN the context: the Dockerfiles COPY the
+# requirements-workload-*.txt files that live beside them.
+
+# Python caches / build artifacts
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.so
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+dist
+build
+*.whl
+
+# Local venvs
+.venv
+venv
+env
+
+# VCS / editor junk
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+*.swp
+.dockerignore

@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+node_modules/
+lib/
+tsconfig.tsbuildinfo
+frontend/lite/_output/
+frontend/lite/.jupyterlite.doit.db
+*.whl
+!frontend/lite/files/wheels/*.whl
+nohup.out
+.shots/

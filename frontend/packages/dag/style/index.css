@@ -1,0 +1,191 @@
+.ll-dag-widget {
+  min-width: 320px;
+  background: var(--jp-layout-color1);
+}
+
+.ll-dag-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ll-dag-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--jp-border-color2);
+  flex-wrap: wrap;
+}
+
+.ll-dag-view-btn {
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 3px;
+  background: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+  cursor: pointer;
+}
+
+.ll-dag-view-btn-active {
+  background: var(--jp-brand-color1);
+  color: white;
+  border-color: var(--jp-brand-color1);
+}
+
+.ll-dag-status {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--jp-ui-font-color2);
+}
+
+.ll-dag-status-error {
+  color: var(--jp-error-color1);
+}
+
+.ll-dag-sel-note {
+  font-size: 10px;
+  color: var(--jp-warn-color1);
+  padding: 2px 0;
+}
+
+.ll-dag-error,
+.ll-dag-multidef {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--jp-border-color2);
+  word-break: break-all;
+  max-height: 60px;
+  overflow-y: auto;
+}
+
+.ll-dag-multidef {
+  color: var(--jp-warn-color1);
+}
+
+.ll-dag-error {
+  color: var(--jp-error-color1);
+}
+
+.ll-dag-flow {
+  flex: 1;
+  min-height: 0;
+}
+
+.ll-dag-node {
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 5px;
+  background: var(--jp-layout-color1);
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ll-dag-node-selected {
+  border-color: var(--jp-brand-color1);
+  box-shadow: 0 0 0 1px var(--jp-brand-color1);
+}
+
+.ll-dag-node-header {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 6px;
+  background: var(--jp-layout-color2);
+  border-bottom: 1px solid var(--jp-border-color2);
+  color: var(--jp-ui-font-color2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ll-dag-node-code {
+  margin: 0;
+  padding: 4px 6px;
+  font-size: 9px;
+  line-height: 12px;
+  font-family: var(--jp-code-font-family);
+  color: var(--jp-content-font-color1);
+  overflow: hidden;
+  flex: 1;
+}
+
+.ll-dag-selection {
+  border-top: 1px solid var(--jp-border-color2);
+  padding: 6px 8px;
+  font-size: 11px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: var(--jp-layout-color1);
+}
+
+.ll-dag-sel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--jp-border-color2);
+  margin-bottom: 4px;
+}
+
+.ll-dag-sel-close {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--jp-ui-font-color2);
+  font-size: 10px;
+}
+
+.ll-dag-sel-section {
+  padding: 3px 0;
+  font-weight: 600;
+  color: var(--jp-ui-font-color2);
+}
+
+.ll-dag-sel-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 400;
+  padding: 2px 0 2px 14px;
+}
+
+.ll-dag-sel-empty {
+  font-weight: 400;
+  color: var(--jp-ui-font-color3);
+  padding-left: 14px;
+}
+
+.ll-dag-var-name {
+  font-family: var(--jp-code-font-family);
+  color: var(--jp-content-font-color1);
+  min-width: 80px;
+}
+
+.ll-dag-multidef-badge {
+  color: var(--jp-warn-color1);
+  font-size: 9px;
+  margin-left: 2px;
+}
+
+.ll-dag-sel-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.ll-dag-cell-chip {
+  font-size: 9px;
+  padding: 1px 5px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 8px;
+  background: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color1);
+  cursor: pointer;
+}
+
+.ll-dag-cell-chip:hover {
+  border-color: var(--jp-brand-color1);
+}

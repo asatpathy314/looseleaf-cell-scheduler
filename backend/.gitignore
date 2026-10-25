@@ -1,0 +1,11 @@
+config/cluster.json
+config/host.json
+*.so
+*.so.lock
+_memo_ext_impl.so.*.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+logs_bringup.txt
+logs/
