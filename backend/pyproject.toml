@@ -35,6 +35,9 @@ dependencies = [
 [project.optional-dependencies]
 arrow = ["pyarrow"]              # unit_pickler zero-copy Arrow tables
 hf = ["datasets"]                # unit_pickler HF memory-mapped-table walker
+# admission.py: policy-driven GPU admission queue (LOOSELEAF_SCHED_POLICY).
+# looseleaf-sim lives in this repo: `pip install -e sim`.
+sched = ["looseleaf-sim"]
 dev = [
     "pytest~=8.3",
     "pytest-asyncio~=0.26",

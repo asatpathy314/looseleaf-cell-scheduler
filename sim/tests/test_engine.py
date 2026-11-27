@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from conftest import PREFETCH, RUN, cell, runs
+from conftest import MiB, PREFETCH, RUN, cell, runs
 
 from looseleaf_sim.model import IDLE, RESERVED
 
@@ -204,3 +204,41 @@ def test_closed_loop_never_forks():
             rs = sorted((r for r in res.requests if r.kind == RUN and r.user == u), key=lambda r: r.first_arrival)
             for a, b in zip(rs, rs[1:]):
                 assert a.finished is not None and b.first_arrival >= a.finished, (name, u, a.rid, b.rid)
+
+
+def test_run_during_its_prefetchs_eviction_attaches_not_double_admits(build):
+    """Regression: a cold prefetch admitted by evicting an idle worker leaves
+    its session NONE until /evict finishes; a run of that session arriving in
+    that window must attach to the admission, not be admitted again (which
+    evicted a second victim for nothing, and leaked a worker on the testbed)."""
+    items = [(0.0, RUN, cell("a", exec_s=1.0), "s1", "u1"),          # s1 idle on the only slot at t≈1.5
+             (5.0, PREFETCH, cell("b"), "s2", "u2"),                  # evicts s1 (0.2 s)
+             (5.1, RUN, cell("b"), "s2", "u2")]                       # arrives mid-eviction
+    sim, _ = build(items, slots=1)
+    res = sim.run()
+    rb = [r for r in runs(res) if r.cell.cell_id == "b"][0]
+    assert res.evictions == 1
+    assert rb.warm_hit and rb.prefetch_hit and rb.finished is not None
+    assert abs(rb.started - (5.0 + 0.2 + 0.4 + 100 * MiB / 1e9)) < 1e-9   # one evict + spawn + restore
+
+
+def test_no_double_admission_under_random_load():
+    """Every spawn corresponds to exactly one free or freed slot."""
+    from looseleaf_sim.engine import SimConfig, Simulator
+    from looseleaf_sim.policies import POLICY_NAMES, make_policy
+    from looseleaf_sim.workload import SyntheticWorkload, make_profiles
+    for name in POLICY_NAMES:
+        cfg = SimConfig(hosts=(("h0", 2),), duration_s=1500.0, warmup_s=0.0, check_invariants=True, seed=13)
+        wl = SyntheticWorkload(make_profiles(8, think_mean_s=4.0, lead_mean_s=0.3, spec_users=1,
+                                             spec_per_min=30.0), seed=13)
+        sim = Simulator(cfg, make_policy(name), wl)
+        spawns = []
+        orig = sim._spawn
+
+        def counting(s, req, host, _orig=orig):
+            assert s.status == "none", f"{s.sid} spawned while {s.status}"
+            spawns.append(s.sid)
+            _orig(s, req, host)
+        sim._spawn = counting
+        sim.run()
+        assert spawns, name

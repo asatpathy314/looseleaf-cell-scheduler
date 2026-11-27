@@ -11,3 +11,8 @@ frontend/lite/.jupyterlite.doit.db
 nohup.out
 .shots/
 .DS_Store
+
+# scheduler study: raw per-seed rows, testbed logs, checkpoint stores
+results/raw/
+data/store/
+.venv/

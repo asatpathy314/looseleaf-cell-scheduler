@@ -15,8 +15,16 @@ python -m looseleaf_sim run   --policy fifo --gpus 4 --users 12
 python -m looseleaf_sim sweep --policies default,fifo,sjf,fair,priority,aware \
                               --users 4,8,16 --seeds 3 --out sweep.csv
 python -m looseleaf_sim ablate --policies fifo,aware --users 12 --reserves 0,1,2
+python -m looseleaf_sim gates --policy sjf --predictor hybrid --users 16,32,48 --seeds 3
 python -m looseleaf_sim run   --trace trace.jsonl --policy sjf --predictor ewma
+
+# the calibrated, corpus-driven setting used in the report
+python -m looseleaf_sim run --workload corpus --corpus ../data/cells.jsonl \
+    --cost-model ../data/calibration.json --policy aware --predictor hybrid --users 40 \
+    --duration 14400 --warmup 600 --monitor-interval 10 --events events.jsonl
 ```
+
+The experiments behind the report are scripted in `../eval/run_experiments.py`.
 
 ## What is modelled
 
@@ -39,6 +47,15 @@ The engine reproduces the admission path in `backend/looseleaf_backend`
 Warm hits never reach the policy: the GPU is already held by that
 session, so queueing them would help nobody.
 
+Additions beyond the admission path itself:
+
+| Mechanism | Where |
+|---|---|
+| per-state residency: a cell's `state_key` (corpus: its template) is restored once per warm worker | `Cell.state_key`, `SessionState.resident` |
+| several slots time-sharing one GPU, processor sharing at `s(n)/n` with the measured throughput curve | `SimConfig.slots_per_gpu`, `gpu_share_speedup` |
+| interactive reserve: runs predicted long may not take the last *k* available slots | `SimConfig.interactive_reserve`, `long_threshold_s` |
+| monitor time series (queue, slot states) every *N* s | `SimConfig.monitor_interval_s`, `SimResult.timeseries` |
+
 ## Policies (`policies.py`)
 
 | name | ordering | notes |
@@ -48,10 +65,32 @@ session, so queueing them would help nobody.
 | `sjf` | predicted execution time | predictor: `oracle`, `ewma`, `session_mean`, `class`, `constant` |
 | `fair` | least attained GPU-seconds per user | `--half-life` decays usage |
 | `priority` | static per-user priority, FIFO within class | `make_profiles` alternates 1/0 |
-| `aware` | `(pred + cost) · (1 + w_fair·usage_norm) − w_age·wait`, runs before prefetches | cost-aware host choice (a local eviction can beat a remote free slot), victims skip sessions with a queued run, prefetch gated on the user's prefetch-to-run ratio |
+| `aware` | v2: runs before prefetches; aged requests first (FIFO); else SJF over log-scale buckets of predicted exec + cold-start cost, fair-share tie-break inside a bucket | cost-aware host choice; selective prefetch gate by default; parameters tuned on held-out seeds (`eval/run_experiments.py tune_aware`) |
+| `aware_v1` | `(pred + cost) · (1 + w_fair·usage_norm) − w_age·wait`, runs before prefetches | the October deck's version: cost-aware host choice, victims skip sessions with a queued run, prefetch gated on the user's prefetch-to-run ratio |
 
 All policies honour `--reserve k`: prefetches may not take the last `k`
 free slots and may not evict when `k > 0`. Runs always may.
+
+**Prefetch gates** (`prefetch_gate.py`) decide whether a cold prefetch may
+take capacity, independent of ordering, so the gate can be varied with
+the ordering held fixed (`--prefetch-mode`, or `make_policy(..., gate=...)`):
+`off`, `always` (LooseLeaf today), `selective` (no run queued, at most
+`--gate-busy-frac` of the slots busy, the user's prefetches usually turn
+into runs, and never displacing another session's RESERVED worker), or
+`native` (each policy's own: `always`, except `aware` = `selective`).
+
+**Predictors** (`predictor.py`): `oracle`, `ewma` (cell history),
+`session_mean`, `class`, `constant`, and three static-feature predictors
+built on `features.py` (an AST pass over the cell's code: loop trip counts,
+work counts weighted by trip count, batch size, allocated elements, layer
+sizes, static class, referenced bytes):
+
+* `hint` — cell history, plus rescaling by the change in loop iterations
+  and batch size when a cell is edited (new code hash, same cell id);
+* `learned` — an MLP trained on GPU measurements (`../gpu/train_predictor.py`),
+  evaluated in pure Python from `models/runtime_mlp.json`;
+* `hybrid` (alias `learned+history`) — `hint`, with `learned` as the
+  no-history fallback.
 
 A policy is an object with `key()`, `choose_host()`, `choose_victim()`,
 `admit_prefetch()` over a read-only `SchedState`. It never mutates
@@ -65,6 +104,20 @@ state, so the same class can drive the backend's queue once the
 `n_cells` distinct cells (so predictors have history), re-running an old
 one with probability `p_jump`. `spec_per_min > 0` adds speculative
 prefetches that are never followed by a run.
+
+Each user draws from its own random stream, and the edit window is drawn
+whether or not prefetching is on. Policies and gates compared on one seed
+therefore see identical user behaviour. (Before this change, the
+prefetch-off arm skipped the edit window and offered ~25% more load.)
+
+`CorpusWorkload` builds each user's notebook from GPU-measured cells
+(`load_corpus("../data/cells.jsonl")`). A notebook cell is a corpus
+template. Before a run, with probability `p_edit`, the user edits its loop
+constants: they switch to another variant of the same template, so the
+code hash changes but the cell id does not. Runtimes are the measured
+medians times small lognormal noise. Restore/def bytes, static class and
+features come from the measurement. `make_corpus_profiles(..., heavy_users=k)`
+makes the first *k* users training-heavy.
 
 `TraceWorkload` replays a JSONL file, one request per line, for
 calibrated traces from the testbed:
@@ -84,9 +137,24 @@ occupancy (slots held, warm or busy), throughput, warm-hit and
 prefetch-hit rates, evictions, cross-host restores, restored GB,
 failures and retries, and two fairness numbers: Jain's index over
 per-user `service / demand` and over per-user inverse mean slowdown.
-Cells submitted before `--warmup` are excluded.
+Cells submitted before `--warmup` are excluded. Further fields:
+`gpu_util` (useful work, solo-speed seconds per GPU-second — differs from
+`exec_util` only under GPU sharing), completion and queueing tails,
+per-class p95 start latency, the longest start latency, predictor accuracy
+on the runs the scheduler saw (`pred_log_mae`, `pred_within_2x`,
+`pred_spearman`), and time averages of the monitor series (`q_runs_mean`,
+`busy_frac_mean`, ...).
+
+`monitor.py` writes the same per-request event log for simulated and
+testbed runs, and rebuilds a `SimResult` from it
+(`result_from_rows`), so `summarize` means the same thing for both.
 
 ## Calibration
+
+`../gpu/calibrate.py` measures every `CostModel` input on the local GPU and
+writes `../data/calibration.json` (`--cost-model` reads it; its
+`gpu_share_speedup` feeds `--slots-per-gpu`). The original guidance on
+mapping the backend's `eval_stats` onto the cost model follows.
 
 `CostModel` defaults are placeholders. Replace them with the testbed's
 `eval_stats` numbers: `fork_stats.total_ms` → `spawn_s`,

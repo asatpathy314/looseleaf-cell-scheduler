@@ -8,7 +8,8 @@ bytes (``anchor_clock + loaded_bytes``), matching ``gpu_pool.compute_L``.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import json
+from dataclasses import asdict, dataclass, field, fields
 from typing import Optional
 
 RUN = "run"
@@ -36,6 +37,9 @@ class Cell:
     restore_bytes: int        # bytes a fresh worker must restore for this cell's refs
     import_s: float = 0.0     # cold import cost when the zygote tree lacks the packages
     defs_bytes: int = 0       # bytes of new state the cell commits
+    features: tuple = ()      # static features (``features.FEATURE_NAMES`` order), may be empty
+    state_key: str = ""       # identity of the state the cell's refs live in (corpus: its template);
+                              # empty = residency modelled by CostModel.warm_resident_frac
 
 
 @dataclass
@@ -62,6 +66,7 @@ class Request:
     restore_s: float = 0.0
     restore_bytes: int = 0
     host: Optional[str] = None
+    pred_s: Optional[float] = None     # predicted execution time at first submission (runs)
 
     def __post_init__(self) -> None:
         if self.first_arrival < 0:
@@ -94,6 +99,7 @@ class SessionState:
     reserved_at: Optional[float] = None
     pending_run: Optional[Request] = None     # run attached to an in-flight transition
     run_queue: list = field(default_factory=list)   # runs waiting on a BUSY worker
+    resident: set = field(default_factory=set)       # state keys restored or computed on the worker
 
     @property
     def L(self) -> float:
@@ -139,6 +145,22 @@ class CostModel:
         bw = self.restore_bw_remote if cross_host else self.restore_bw_local
         return self.restore_overhead_s + nbytes / bw
 
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "CostModel":
+        """Build from a dict; unknown keys (provenance notes) are ignored.
+        A ``cost_model`` sub-dict, as written by ``gpu/calibrate.py``, wins."""
+        d = d.get("cost_model", d)
+        names = {f.name for f in fields(cls)}
+        return cls(**{k: float(v) for k, v in d.items() if k in names})
+
+    @classmethod
+    def from_json(cls, path: str) -> "CostModel":
+        with open(path) as fh:
+            return cls.from_dict(json.load(fh))
+
 
 @dataclass
 class Decision:
@@ -154,7 +176,8 @@ class SchedState:
 
     def __init__(self, *, now: float, hosts: dict, sessions: dict, cost: CostModel,
                  predictor, usage, priority: dict, reserve: int,
-                 queued_run_sessions: set, prefetch_stats: dict) -> None:
+                 queued_run_sessions: set, prefetch_stats: dict,
+                 interactive_reserve: int = 0, long_threshold_s: float = 10.0) -> None:
         self.now = now
         self.hosts = hosts
         self.sessions = sessions
@@ -165,6 +188,8 @@ class SchedState:
         self.reserve = reserve
         self.queued_run_sessions = queued_run_sessions
         self.prefetch_stats = prefetch_stats   # user -> [followed by a run, issued]
+        self.interactive_reserve = interactive_reserve   # slots long runs may not take
+        self.long_threshold_s = long_threshold_s
 
     # -- capacity ----------------------------------------------------
     def free_slots(self, host_id: str) -> int:
@@ -173,9 +198,40 @@ class SchedState:
     def total_free(self) -> int:
         return sum(h.free for h in self.hosts.values())
 
+    def total_slots(self) -> int:
+        return sum(h.slots for h in self.hosts.values())
+
+    def count_status(self, statuses) -> int:
+        """Slots held by sessions in any of ``statuses``."""
+        n = 0
+        for h in self.hosts.values():
+            for sid in h.sessions:
+                if self.sessions[sid].status in statuses:
+                    n += 1
+        return n
+
+    def available_slots(self) -> int:
+        """Free slots plus slots held by evictable (IDLE / RESERVED) workers."""
+        return self.total_free() + sum(len(self.victims(h)) for h in self.hosts)
+
+    def busy_slots(self) -> int:
+        """Slots doing work or about to: executing, starting, warming, or
+        promised to an admitted request mid-eviction. IDLE and RESERVED
+        workers are excluded, since a run may reclaim them."""
+        return self.count_status((BUSY, STARTING, WARMING)) + sum(h.claimed for h in self.hosts.values())
+
     def victims(self, host_id: str) -> list:
         """GreedyDual victim order on a host: keep-warm (IDLE) first by
-        ascending L with LRU tie-break, then RESERVED workers."""
+        ascending L with LRU tie-break, then RESERVED workers. Memoized:
+        a SchedState is built per decision and never mutated during one."""
+        cache = self.__dict__.setdefault("_victims_cache", {})
+        hit = cache.get(host_id)
+        if hit is not None:
+            return hit
+        cache[host_id] = out = self._victims(host_id)
+        return out
+
+    def _victims(self, host_id: str) -> list:
         idle, reserved = [], []
         for sid in self.hosts[host_id].sessions:
             s = self.sessions[sid]
