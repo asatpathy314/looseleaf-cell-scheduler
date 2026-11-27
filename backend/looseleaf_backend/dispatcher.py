@@ -806,6 +806,10 @@ class RunRequest:
     min_imports: list[RunImport] = field(default_factory=list)
     target: Optional[str] = None  # "cpu" | "gpu" | None
     num_gpus: int = 1
+    # Notebook user, for fair sharing across sessions (admission.py).
+    # Optional: the kernel adapter does not send one yet, so a session
+    # stands for its user.
+    user: Optional[str] = None
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "RunRequest":
@@ -819,6 +823,7 @@ class RunRequest:
             min_imports=[RunImport.from_dict(x) for x in (d.get("min_imports") or [])],
             target=d.get("target"),
             num_gpus=int(d.get("num_gpus") or 1),
+            user=d.get("user") or d.get("userId"),
         )
 
 
@@ -1162,7 +1167,23 @@ async def prewarm_cpu_worker(session_id: str) -> Optional[str]:
 
 
 async def acquire_worker(req: RunRequest) -> AcquiredWorker:
-    """route() then acquire on the chosen side."""
+    """route() then acquire on the chosen side.
+
+    With a scheduling policy configured (``LOOSELEAF_SCHED_POLICY``, see
+    admission.py), a GPU-targeted run that finds the pool exhausted waits
+    in the admission queue instead of failing; the policy picks which
+    waiting run acquires next. Unset (the default), this is exactly the
+    old path.
+    """
+    if req.target == "gpu":
+        from looseleaf_backend.admission import get_admission
+        adm = get_admission()
+        if adm is not None:
+            return await adm.acquire(req, lambda: _route_and_acquire(req))
+    return await _route_and_acquire(req)
+
+
+async def _route_and_acquire(req: RunRequest) -> AcquiredWorker:
     decision = await route(req)
     if decision.target == "gpu":
         assert decision.pool is not None
@@ -1202,6 +1223,7 @@ async def run_cell_stream(req: RunRequest) -> AsyncIterator[bytes]:
     import httpx
 
     worker = await acquire_worker(req)
+    acquired_at = time.monotonic()
     ok = False
     try:
         async with httpx.AsyncClient(timeout=None) as client:
@@ -1222,3 +1244,11 @@ async def run_cell_stream(req: RunRequest) -> AsyncIterator[bytes]:
             worker.finish(ok)
         except Exception:
             LOGGER.debug("worker.finish failed", exc_info=True)
+        if worker.kind == "gpu":
+            try:
+                from looseleaf_backend.admission import cell_from_run, get_admission
+                adm = get_admission()
+                if adm is not None:
+                    adm.record_completion(req, cell_from_run(req), ok, time.monotonic() - acquired_at)
+            except Exception:
+                LOGGER.debug("admission completion hook failed", exc_info=True)

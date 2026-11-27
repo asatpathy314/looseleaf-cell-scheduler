@@ -16,7 +16,15 @@ layer inserted in front of worker acquisition:
     transition-lock wait); a prefetch arriving during a BUSY worker is
     absorbed;
   * the default policy has no queue: a run that cannot get a slot fails
-    (DispatchError) and the user retries after ``retry_delay_s``.
+    (DispatchError) and the user retries after ``retry_delay_s``;
+  * residency: a cell with a ``state_key`` restores nothing on a warm
+    worker that already holds that state, everything otherwise; cells
+    without a key restore ``1 - warm_resident_frac`` of their bytes;
+  * optional GPU sharing (``slots_per_gpu > 1``): slots on one GPU execute
+    concurrently under processor sharing, each running cell progressing at
+    ``s(n) / n`` of its solo speed, where ``s`` is the measured aggregate
+    throughput curve ``gpu_share_speedup``. One slot per GPU (the default)
+    is the original model, exactly.
 
 The policy only ever sees requests that need a slot. Warm hits bypass
 it, because the GPU is already held by that session.
@@ -51,10 +59,20 @@ class SimConfig:
     priorities: dict = field(default_factory=dict)
     check_invariants: bool = False
     seed: int = 0
+    monitor_interval_s: Optional[float] = None  # sample a time series every N s (None = off)
+    slots_per_gpu: int = 1                  # >1: slots time-share a GPU (processor sharing)
+    interactive_reserve: int = 0            # available slots long runs may not take
+    long_threshold_s: float = 10.0          # predicted exec above this = "long" for the reserve
+    gpu_share_speedup: tuple = (1.0,)       # s(n), aggregate throughput of n co-running cells
 
     @property
     def total_slots(self) -> int:
         return sum(n for _, n in self.hosts)
+
+    @property
+    def gpus(self) -> int:
+        k = max(1, self.slots_per_gpu)
+        return sum(-(-n // k) for _, n in self.hosts)
 
 
 @dataclass
@@ -71,6 +89,7 @@ class SimResult:
     end_time: float
     events: int
     users: list
+    timeseries: list = field(default_factory=list)
 
 
 class Simulator:
@@ -94,12 +113,19 @@ class Simulator:
         self._inflight: dict[str, Request] = {}
         self._mailbox: dict[str, Request] = {}
         self._wait_evict: dict[str, list] = {}   # sid -> requests waiting for /evict to finish
+        self._admitting: dict[str, Request] = {}  # sid -> request admitted, waiting for its victim's /evict
         self._scheduling = False
         self.evictions = 0
         self.prefetch_skipped = 0
         self.events = 0
         self._occ_t = 0.0
         self._occ = 0.0
+        self.runs_done = 0
+        self.timeseries: list = []
+        self._ps = cfg.slots_per_gpu > 1
+        self._ps_run: dict = {h: {} for h in self.hosts}     # host -> rid -> [req, session, remaining work]
+        self._ps_t: dict = {h: 0.0 for h in self.hosts}
+        self._ps_ver: dict = {}                             # rid -> completion-event version
 
     # ------------------------------------------------------------------
     # public API used by workloads
@@ -124,6 +150,8 @@ class Simulator:
 
     def run(self) -> SimResult:
         self.workload.start(self)
+        if self.cfg.monitor_interval_s:
+            self.schedule_at(0.0, self._sample)
         while self._heap and self._heap[0][0] <= self.cfg.duration_s:
             t, _, fn, args = heapq.heappop(self._heap)
             self.now = t
@@ -140,7 +168,7 @@ class Simulator:
             requests=self.requests, sessions=self.sessions, hosts=self.hosts,
             occupancy_slot_s=self._occ, evictions=self.evictions,
             prefetch_skipped=self.prefetch_skipped, end_time=self.now,
-            events=self.events, users=users,
+            events=self.events, users=users, timeseries=self.timeseries,
         )
 
     # ------------------------------------------------------------------
@@ -159,6 +187,7 @@ class Simulator:
                 recent = self._last_pf.pop(req.user, set())
                 if req.cell.cell_id in recent:
                     self._pf(req.user)[0] += 1
+                req.pred_s = float(self.predictor.predict(req.cell, req.user, req.session))
         if req.kind == RUN:
             # a run supersedes its session's queued prefetch
             for p in [p for p in self.pending if p.kind == PREFETCH and p.session == req.session]:
@@ -198,6 +227,24 @@ class Simulator:
             return
         if st == EVICTING:
             self._wait_evict.setdefault(s.sid, []).append(req)
+            return
+        if s.sid in self._admitting:
+            # already admitted, its slot is being freed by an eviction: treat
+            # like STARTING (a run attaches, a prefetch goes to the mailbox)
+            # instead of admitting the session a second time
+            if req.kind == RUN:
+                req.warm_hit = True
+                if s.pending_run is None:
+                    req.admitted = self.now
+                    req.host = self._admitting[s.sid].host
+                    s.pending_run = req
+                else:
+                    s.run_queue.append(req)
+            else:
+                old = self._mailbox.get(s.sid)
+                if old is not None:
+                    old.dropped = True
+                self._mailbox[s.sid] = req
             return
         # NONE: needs a slot
         if self.policy.queueing:
@@ -244,6 +291,8 @@ class Simulator:
             predictor=self.predictor, usage=self._usage_get, priority=self.cfg.priorities,
             reserve=self.cfg.reserve, queued_run_sessions=queued,
             prefetch_stats=self.prefetch_stats,
+            interactive_reserve=self.cfg.interactive_reserve,
+            long_threshold_s=self.cfg.long_threshold_s,
         )
 
     def _schedule(self) -> None:
@@ -253,7 +302,8 @@ class Simulator:
         try:
             while True:
                 # requests whose session gained a worker meanwhile are warm hits now
-                stale = next((r for r in self.pending if self.sessions[r.session].status != NONE), None)
+                stale = next((r for r in self.pending if self.sessions[r.session].status != NONE
+                              or r.session in self._admitting), None)
                 if stale is not None:
                     self.pending.remove(stale)
                     self.submit(stale)
@@ -281,6 +331,7 @@ class Simulator:
         v = self.sessions[d.victim]
         assert v.status in (IDLE, RESERVED), f"victim {v.sid} not evictable ({v.status})"
         req.evicted_victim = True
+        self._admitting[s.sid] = req
         self._evict(v, host, then=(s, req))
 
     # ------------------------------------------------------------------
@@ -314,11 +365,13 @@ class Simulator:
         v.status = NONE
         v.worker_host = None
         v.loaded_bytes = 0
+        v.resident.clear()
         v.prefetched_cell = None
         v.reserved_at = None
         self._mailbox.pop(v.sid, None)
         if then is not None:
             s, req = then
+            self._admitting.pop(s.sid, None)
             self._spawn(s, req, host)
         for r in self._wait_evict.pop(v.sid, []):
             self.submit(r)
@@ -362,6 +415,8 @@ class Simulator:
         if s.status != WARMING or self._inflight.get(s.sid) is not req:
             return
         s.loaded_bytes += nbytes
+        if req.cell.state_key:
+            s.resident.add(req.cell.state_key)
         if req.kind == RUN:
             self._exec(s, req)
             return
@@ -395,7 +450,7 @@ class Simulator:
         req.prefetch_hit = hit
         s.prefetched_cell = None
         s.reserved_at = None
-        missing = 0 if hit else int(req.cell.restore_bytes * (1.0 - self.cfg.cost.warm_resident_frac))
+        missing = 0 if hit else self._missing_bytes(s, req.cell)
         if missing > 0:
             self._warm(s, req, self.cfg.cost.restore_s(missing, False), missing)
         else:
@@ -409,8 +464,14 @@ class Simulator:
             req.finished = self.now
             self._set_reserved(s)
             return
-        missing = int(req.cell.restore_bytes * (1.0 - self.cfg.cost.warm_resident_frac))
+        missing = self._missing_bytes(s, req.cell)
         self._warm(s, req, self.cfg.cost.restore_s(missing, False), missing)
+
+    def _missing_bytes(self, s: SessionState, cell: Cell) -> int:
+        """Bytes a warm worker must still restore for ``cell``."""
+        if cell.state_key:
+            return 0 if cell.state_key in s.resident else int(cell.restore_bytes)
+        return int(cell.restore_bytes * (1.0 - self.cfg.cost.warm_resident_frac))
 
     def _exec(self, s: SessionState, req: Request) -> None:
         assert req.started is None, f"request {req.rid} executed twice"
@@ -420,14 +481,66 @@ class Simulator:
         s.reserved_at = None
         s.last_access = self.now
         req.started = self.now
-        self.schedule_at(self.now + req.cell.exec_s, self._exec_done, s, req)
+        if not self._ps:
+            self.schedule_at(self.now + req.cell.exec_s, self._exec_done, s, req)
+            return
+        h = s.worker_host
+        self._ps_advance(h)
+        self._ps_run[h][req.rid] = [req, s, req.cell.exec_s]
+        self._ps_reschedule(h)
+
+    # -- processor sharing among slots of one GPU ---------------------------
+    def _ps_rate(self, host_id: str, n: int) -> float:
+        """Per-cell progress rate with ``n`` cells executing on a host."""
+        slots = self.hosts[host_id].slots
+        gpus = max(1, -(-slots // self.cfg.slots_per_gpu))
+        if n <= gpus:
+            return 1.0
+        m = n / gpus                                   # co-running cells per GPU
+        curve = self.cfg.gpu_share_speedup or (1.0,)
+        i = int(math.floor(m))
+        lo = curve[min(i, len(curve)) - 1]
+        hi = curve[min(i + 1, len(curve)) - 1]
+        s = lo + (hi - lo) * (m - i)                   # piecewise-linear s(m)
+        return max(1e-6, s / m)
+
+    def _ps_advance(self, host_id: str) -> None:
+        run = self._ps_run[host_id]
+        dt = self.now - self._ps_t[host_id]
+        if run and dt > 0:
+            r = self._ps_rate(host_id, len(run))
+            for e in run.values():
+                e[2] = max(0.0, e[2] - dt * r)
+        self._ps_t[host_id] = self.now
+
+    def _ps_reschedule(self, host_id: str) -> None:
+        run = self._ps_run[host_id]
+        if not run:
+            return
+        r = self._ps_rate(host_id, len(run))
+        for rid, e in run.items():
+            v = self._ps_ver.get(rid, 0) + 1
+            self._ps_ver[rid] = v
+            self.schedule_at(self.now + e[2] / r, self._ps_done, host_id, rid, v)
+
+    def _ps_done(self, host_id: str, rid: int, ver: int) -> None:
+        if self._ps_ver.get(rid) != ver or rid not in self._ps_run[host_id]:
+            return
+        self._ps_advance(host_id)
+        req, s, _ = self._ps_run[host_id].pop(rid)
+        self._ps_ver.pop(rid, None)
+        self._exec_done(s, req)
+        self._ps_reschedule(host_id)
 
     def _exec_done(self, s: SessionState, req: Request) -> None:
         req.finished = self.now
+        self.runs_done += 1
         s.status = IDLE
         s.loaded_bytes += req.cell.defs_bytes
         s.last_access = self.now
         s.home_host = s.worker_host               # checkpoint committed locally
+        if req.cell.state_key:
+            s.resident.add(req.cell.state_key)
         s.anchor = self.hosts[s.worker_host].clock  # GreedyDual re-anchor on access
         self._usage_add(req.user, req.cell.exec_s)
         self.predictor.observe(req.cell, req.user, req.session, req.cell.exec_s)
@@ -436,6 +549,34 @@ class Simulator:
             self._run_on_worker(s, nxt)
         self.workload.after_run(self, req)
         self._schedule()                          # an IDLE worker is a new victim
+
+    # ------------------------------------------------------------------
+    # monitoring
+    # ------------------------------------------------------------------
+    def _sample(self) -> None:
+        """One row of the monitor time series: queue and slot states."""
+        counts = {BUSY: 0, STARTING: 0, WARMING: 0, IDLE: 0, RESERVED: 0}
+        for h in self.hosts.values():
+            for sid in h.sessions:
+                st = self.sessions[sid].status
+                if st in counts:
+                    counts[st] += 1
+        self.timeseries.append({
+            "t": self.now,
+            "q_runs": sum(1 for r in self.pending if r.kind == RUN),
+            "q_prefetch": sum(1 for r in self.pending if r.kind == PREFETCH),
+            "busy": counts[BUSY],
+            "warming": counts[STARTING] + counts[WARMING],
+            "idle": counts[IDLE],
+            "reserved": counts[RESERVED],
+            "evicting": sum(h.claimed for h in self.hosts.values()),
+            "free": sum(h.free for h in self.hosts.values()),
+            "evictions": self.evictions,
+            "runs_done": self.runs_done,
+        })
+        nxt = self.now + self.cfg.monitor_interval_s
+        if nxt <= self.cfg.duration_s:
+            self.schedule_at(nxt, self._sample)
 
     # ------------------------------------------------------------------
     # accounting

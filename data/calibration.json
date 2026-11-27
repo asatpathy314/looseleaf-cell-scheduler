@@ -1,0 +1,261 @@
+{
+  "measured": {
+    "device": "NVIDIA GeForce GTX 1650 SUPER",
+    "torch": "2.4.1+cu118",
+    "python": "3.11.18",
+    "date": "2026-11-27T01:27:44",
+    "import": {
+      "runs": [
+        2.8131867000001876,
+        2.7167916999997033,
+        2.6499438999999256
+      ],
+      "median_s": 2.7167916999997033
+    },
+    "cuda_init": {
+      "runs_s": [
+        0.23411309999937657,
+        0.15560019999975339,
+        0.1596428000002561
+      ],
+      "median_s": 0.1596428000002561,
+      "context_mb": 68.5546875,
+      "context_with_cublas_mb": 98.5546875
+    },
+    "restore": {
+      "pinned": {
+        "overhead_s": 6.657168248800326e-05,
+        "bw_Bps": 13356804320.446375,
+        "points": [
+          {
+            "bytes": 1048576,
+            "s": 0.0001191000001199427
+          },
+          {
+            "bytes": 4194304,
+            "s": 0.0004102000002603745
+          },
+          {
+            "bytes": 16777216,
+            "s": 0.0012780000006387127
+          },
+          {
+            "bytes": 67108864,
+            "s": 0.005153099999915867
+          },
+          {
+            "bytes": 268435456,
+            "s": 0.020134600000346836
+          },
+          {
+            "bytes": 536870912,
+            "s": 0.04026919999978418
+          }
+        ]
+      },
+      "pageable": {
+        "overhead_s": 0.0,
+        "bw_Bps": 6389652990.103316,
+        "points": [
+          {
+            "bytes": 1048576,
+            "s": 0.00022470000021712622
+          },
+          {
+            "bytes": 4194304,
+            "s": 0.00044890000026498456
+          },
+          {
+            "bytes": 16777216,
+            "s": 0.002051700000265555
+          },
+          {
+            "bytes": 67108864,
+            "s": 0.007926299999780895
+          },
+          {
+            "bytes": 268435456,
+            "s": 0.02976409999973839
+          },
+          {
+            "bytes": 536870912,
+            "s": 0.08699669999987236
+          }
+        ]
+      },
+      "file": {
+        "overhead_s": 0.0,
+        "bw_Bps": 1662628274.0266666,
+        "points": [
+          {
+            "bytes": 1048576,
+            "s": 0.000808599999800208
+          },
+          {
+            "bytes": 4194304,
+            "s": 0.0022736999999324325
+          },
+          {
+            "bytes": 16777216,
+            "s": 0.007361800000580843
+          },
+          {
+            "bytes": 67108864,
+            "s": 0.026056599999719765
+          },
+          {
+            "bytes": 268435456,
+            "s": 0.13030070000058913
+          },
+          {
+            "bytes": 536870912,
+            "s": 0.3285135000005539
+          }
+        ]
+      },
+      "save": {
+        "overhead_s": 0.0,
+        "bw_Bps": 565819136.5214447,
+        "points": [
+          {
+            "bytes": 1048576,
+            "s": 0.002435200000036275
+          },
+          {
+            "bytes": 4194304,
+            "s": 0.005066800000349758
+          },
+          {
+            "bytes": 16777216,
+            "s": 0.0177229000000807
+          },
+          {
+            "bytes": 67108864,
+            "s": 0.10170000000016444
+          },
+          {
+            "bytes": 268435456,
+            "s": 0.438224700000319
+          },
+          {
+            "bytes": 536870912,
+            "s": 0.9516824000002089
+          }
+        ]
+      }
+    },
+    "evict": {
+      "points": [
+        {
+          "mb": 16,
+          "median_s": 0.042448500000318745
+        },
+        {
+          "mb": 128,
+          "median_s": 0.04010970000035741
+        },
+        {
+          "mb": 512,
+          "median_s": 0.04565989999991871
+        }
+      ],
+      "median_s": 0.042448500000318745
+    },
+    "reset": {
+      "median_s": 0.0645516000004136
+    },
+    "gpu_share": {
+      "train": [
+        {
+          "n": 1,
+          "aggregate_steps_per_s": 475.43341906262816,
+          "speedup": 1.0,
+          "per_process_slowdown": 1.0
+        },
+        {
+          "n": 2,
+          "aggregate_steps_per_s": 354.6456141492972,
+          "speedup": 0.7459417027278435,
+          "per_process_slowdown": 2.681174671809037
+        },
+        {
+          "n": 3,
+          "aggregate_steps_per_s": 352.0953705581717,
+          "speedup": 0.7405776633295327,
+          "per_process_slowdown": 4.050891822084429
+        },
+        {
+          "n": 4,
+          "aggregate_steps_per_s": 357.359222027187,
+          "speedup": 0.7516493534084372,
+          "per_process_slowdown": 5.321630334492483
+        }
+      ],
+      "matmul": [
+        {
+          "n": 1,
+          "aggregate_steps_per_s": 213.99536932219507,
+          "speedup": 1.0,
+          "per_process_slowdown": 1.0
+        },
+        {
+          "n": 2,
+          "aggregate_steps_per_s": 157.60773254917734,
+          "speedup": 0.7365006684414767,
+          "per_process_slowdown": 2.7155440391279466
+        },
+        {
+          "n": 3,
+          "aggregate_steps_per_s": 156.9448014141355,
+          "speedup": 0.7334027923652718,
+          "per_process_slowdown": 4.0905216495355905
+        },
+        {
+          "n": 4,
+          "aggregate_steps_per_s": 149.7649358970183,
+          "speedup": 0.699851292910594,
+          "per_process_slowdown": 5.715499907651096
+        }
+      ],
+      "speedup": [
+        1.0,
+        0.741,
+        0.737,
+        0.726
+      ]
+    }
+  },
+  "cost_model": {
+    "spawn_s": 0.2096,
+    "evict_s": 0.0524,
+    "restore_bw_local": 1662628274.0266666,
+    "restore_bw_remote": 1000000000.0,
+    "restore_overhead_s": 0.0,
+    "warm_resident_frac": 0.7,
+    "reserved_ttl_s": 600.0
+  },
+  "cost_model_pinned": {
+    "spawn_s": 0.2096,
+    "evict_s": 0.0524,
+    "restore_bw_local": 13356804320.446375,
+    "restore_bw_remote": 1000000000.0,
+    "restore_overhead_s": 0.0001,
+    "warm_resident_frac": 0.7,
+    "reserved_ttl_s": 600.0
+  },
+  "gpu_share_speedup": [
+    1.0,
+    0.741,
+    0.737,
+    0.726
+  ],
+  "import_s": 2.717,
+  "notes": {
+    "spawn_s": "CUDA context init measured (0.160s) + 0.05s assumed for the zygote fork and worker app init, which Windows cannot measure (no fork).",
+    "evict_s": "state teardown measured + 0.01s assumed /evict round trip.",
+    "restore_bw_local": "torch.load(map_location='cuda') from a warm page cache: the testbed's store.",
+    "restore_bw_remote": "emulated: min(local, 1.0 GB/s ~ 10 GbE). Single host, not measured.",
+    "warm_resident_frac": "placeholder for cells without a state key; corpus cells track residency per template.",
+    "import_s": "cold `import torch` in a fresh interpreter; used for cells whose packages miss the import cache."
+  }
+}

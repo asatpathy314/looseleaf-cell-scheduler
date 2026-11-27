@@ -210,6 +210,23 @@ async def prefetch(request: Request) -> Response:
             if defn and defn != mod:
                 keys.add(f"{mod}:{defn}")
     required_pkgs = tuple(sorted(keys))
+
+    # Admission gate (admission.py): with a scheduling policy configured, a
+    # cold prefetch may take GPU capacity only if the policy's prefetch gate
+    # admits it, checked before placement can evict anyone. Off by default.
+    from looseleaf_backend.admission import get_admission
+    adm = get_admission()
+    if adm is not None:
+        user = body.get("user") or body.get("userId") or sid
+        adm.record_prefetch(user, cell_id)
+        try:
+            cold = adm.view is None or not await asyncio.to_thread(adm.view.has_warm_worker, sid)
+            if cold and not await asyncio.to_thread(adm.admit_prefetch, sid, user, cell_id):
+                LOGGER.info("Prefetch declined by admission gate: session=%s cell=%s", sid, cell_id)
+                return Response(status_code=204)
+        except Exception as exc:  # noqa: BLE001
+            LOGGER.debug("admission gate check failed (admitting): %s", exc)
+
     try:
         placement_res = _resolve_gpu_placement(sid, required_pkgs)
         if placement_res is None:

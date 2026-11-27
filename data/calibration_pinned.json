@@ -1,0 +1,18 @@
+{
+  "cost_model": {
+    "spawn_s": 0.2096,
+    "evict_s": 0.0524,
+    "restore_bw_local": 13356804320.446375,
+    "restore_bw_remote": 1000000000.0,
+    "restore_overhead_s": 0.0001,
+    "warm_resident_frac": 0.7,
+    "reserved_ttl_s": 600.0
+  },
+  "gpu_share_speedup": [
+    1.0,
+    0.741,
+    0.737,
+    0.726
+  ],
+  "notes": "pinned arena-like restore path; see calibration.json"
+}

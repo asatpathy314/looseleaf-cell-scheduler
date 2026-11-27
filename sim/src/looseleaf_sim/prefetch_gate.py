@@ -1,0 +1,87 @@
+"""Prefetch admission, separate from request ordering.
+
+A *cold* prefetch (the session holds no worker) asks the scheduler for a
+GPU slot ahead of a run that has not arrived yet: it spawns a worker
+into a free slot or evicts an idle one, then holds the slot RESERVED
+until the run comes. Hot-path prefetches on a session's own warm worker
+never reach the gate, because they consume no capacity.
+
+Gates (the October deck's three arms, holding the ordering fixed):
+
+  off        never admit (the engine drops prefetches at submission)
+  always     admit whenever placement finds capacity (LooseLeaf today)
+  selective  admit only when demand is low and reuse is likely:
+               * no run is waiting in the queue,
+               * at most ``max_busy_frac`` of the slots are doing work
+                 (executing / starting / warming / mid-eviction),
+               * the user's prefetches usually turn into runs
+                 (``prefetch_usefulness >= min_usefulness``),
+               * an eviction may only displace a keep-warm (IDLE) worker,
+                 never another session's prepared (RESERVED) one.
+
+Like the policies, a gate is a pure function of ``SchedState``.
+"""
+from __future__ import annotations
+
+from typing import Optional
+
+from looseleaf_sim.model import RESERVED, Decision, SchedState
+
+
+class PrefetchGate:
+    name = "base"
+
+    def admit(self, d: Decision, state: SchedState) -> bool:
+        raise NotImplementedError
+
+
+class AlwaysGate(PrefetchGate):
+    name = "always"
+
+    def admit(self, d: Decision, state: SchedState) -> bool:
+        return True
+
+
+class OffGate(PrefetchGate):
+    name = "off"
+
+    def admit(self, d: Decision, state: SchedState) -> bool:
+        return False
+
+
+class SelectiveGate(PrefetchGate):
+    name = "selective"
+
+    def __init__(self, max_busy_frac: float = 0.75, min_usefulness: float = 0.5,
+                 require_empty_queue: bool = True, protect_reserved: bool = True) -> None:
+        self.max_busy_frac = max_busy_frac
+        self.min_usefulness = min_usefulness
+        self.require_empty_queue = require_empty_queue
+        self.protect_reserved = protect_reserved
+
+    def admit(self, d: Decision, state: SchedState) -> bool:
+        if self.require_empty_queue and state.queued_run_sessions:
+            return False
+        if state.prefetch_usefulness(d.request.user) < self.min_usefulness:
+            return False
+        total = state.total_slots()
+        if total and state.busy_slots() / total > self.max_busy_frac:
+            return False
+        if self.protect_reserved and d.mode == "evict" and d.victim is not None:
+            v = state.sessions.get(d.victim)
+            if v is not None and v.status == RESERVED:
+                return False
+        return True
+
+
+GATE_NAMES = ("off", "always", "selective")
+
+
+def make_gate(name: Optional[str], **kw) -> PrefetchGate:
+    if name is None or name == "always":
+        return AlwaysGate()
+    if name == "off":
+        return OffGate()
+    if name == "selective":
+        return SelectiveGate(**kw)
+    raise ValueError(f"unknown prefetch gate {name!r}; choose from {GATE_NAMES}")

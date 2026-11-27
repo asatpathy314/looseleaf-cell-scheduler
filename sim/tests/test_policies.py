@@ -104,11 +104,11 @@ def test_reserve_gates_prefetch_spawn_and_evict():
     assert make_policy("fifo").next([p], st).mode == "evict"
 
 
-def test_aware_skips_victims_with_queued_runs_and_prefers_cheap_start():
+def test_aware_v1_skips_victims_with_queued_runs_and_prefers_cheap_start():
     hosts, sessions = _full_host(2)                       # v0 (1e8), v1 (2e8) idle
     a = _req(1, RUN, cell("a"), "sa", "ua", 1.0)
     st = _state(hosts, sessions, queued={"v0"})
-    d = make_policy("aware").next([a], st)
+    d = make_policy("aware_v1").next([a], st)
     assert d.victim == "v1"                               # v0 has a run queued → skipped
     # locality: a local eviction (0.2 + 0.4 + 0.15) beats a remote free slot
     # (0.4 + 0.05 + 1e8/0.5e9 = 0.65 s) only when restore bytes are large enough
@@ -116,32 +116,32 @@ def test_aware_skips_victims_with_queued_runs_and_prefers_cheap_start():
     hosts["h1"] = h1
     big = _req(2, RUN, cell("big", restore_bytes=4 * 10**9), "sb", "ub", 1.0)
     sessions["sb"] = SessionState("sb", "ub", home_host="h0")
-    d = make_policy("aware").next([big], _state(hosts, sessions))
+    d = make_policy("aware_v1").next([big], _state(hosts, sessions))
     assert d.host == "h0" and d.mode == "evict"
     small = _req(3, RUN, cell("small", restore_bytes=10**6), "sc", "uc", 1.0)
     sessions["sc"] = SessionState("sc", "uc", home_host="h0")
-    d = make_policy("aware").next([small], _state(hosts, sessions))
+    d = make_policy("aware_v1").next([small], _state(hosts, sessions))
     assert d.host == "h1" and d.mode == "spawn"
 
 
-def test_aware_gates_prefetch_by_usefulness():
+def test_aware_v1_gates_prefetch_by_usefulness():
     hosts, sessions = _full_host(1)
     p = _req(1, PREFETCH, cell("a"), "sp", "spammer", 1.0)
     st = _state(hosts, sessions, pf={"spammer": [1, 10]})
-    assert make_policy("aware").next([p], st) is None     # 10% useful → may not evict
+    assert make_policy("aware_v1").next([p], st) is None     # 10% useful → may not evict
     st = _state(hosts, sessions, pf={"spammer": [9, 10]})
-    assert make_policy("aware").next([p], st).mode == "evict"
+    assert make_policy("aware_v1").next([p], st).mode == "evict"
 
 
-def test_aware_runs_before_prefetches_and_ages_waiters():
+def test_aware_v1_runs_before_prefetches_and_ages_waiters():
     hosts, sessions = _full_host(1)
     p = _req(1, PREFETCH, cell("p", exec_s=0.1), "sp", "up", 0.0)
     r = _req(2, RUN, cell("r", exec_s=50), "sr", "ur", 50.0)
     st = _state(hosts, sessions, now=60.0)
-    assert make_policy("aware").next([p, r], st).request is r
+    assert make_policy("aware_v1").next([p, r], st).request is r
     old = _req(3, RUN, cell("old", exec_s=30), "so", "uo", 0.0)     # waited 60 s
     new = _req(4, RUN, cell("new", exec_s=30), "sn", "un", 59.0)
-    assert make_policy("aware").next([new, old], st).request is old
+    assert make_policy("aware_v1").next([new, old], st).request is old
 
 
 def test_default_policy_is_not_queueing():

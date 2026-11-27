@@ -67,6 +67,29 @@ log verbosity, placement policy) have sensible defaults.
 | `server/` | HTTP/SSE proxy between the static site and the backend |
 | `frontend/` | JupyterLite kernel adapter + analysis extension, site build |
 | `supplementary/` | Technical appendix accompanying the paper |
+| `sim/` | Cell-scheduling simulator and the shared scheduling policies (`looseleaf-sim`) |
+| `gpu/` | Notebook-cell corpus, GPU measurement, cost calibration, runtime-predictor training |
+| `testbed/` | Real-GPU testbed: the simulator's engine run in real time against GPU slot workers |
+| `eval/` | Experiment runners, figures, report builder |
+| `data/`, `results/`, `report/` | Measured corpus and calibration, experiment results, final report |
+
+## Cell-level GPU scheduling (scheduling study)
+
+`backend/looseleaf_backend/admission.py` adds an optional admission queue in
+front of GPU worker acquisition. With `LOOSELEAF_SCHED_POLICY` set to
+`fifo`, `sjf`, `fair`, `priority` or `aware`, a GPU run that finds the pool
+exhausted waits for the policy to pick it, instead of failing with
+`DispatchError`. A cold prefetch must also pass the policy's gate before it
+can evict anyone. The default (`default`) keeps today's behaviour exactly.
+It requires `pip install -e sim`. The other knobs are
+`LOOSELEAF_SCHED_PREDICTOR`, `LOOSELEAF_SCHED_PREFETCH_GATE`,
+`LOOSELEAF_SCHED_QUEUE_TIMEOUT_S`, `LOOSELEAF_SCHED_POLL_S` and
+`LOOSELEAF_SCHED_HALF_LIFE_S`.
+
+The policies, the simulator, the GPU-measured cell corpus, the learned
+runtime predictor, the real-GPU testbed and the evaluation are described in
+[`report/REPORT.md`](report/REPORT.md). `make sched-env` creates the
+environment, and `make sched-all` reproduces every result.
 
 ## Appendix
 
