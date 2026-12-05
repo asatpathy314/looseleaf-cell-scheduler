@@ -24,7 +24,8 @@ ROW_FIELDS = (
     "rid", "kind", "user", "session", "cell_id", "code_hash", "cls", "exec_s", "cell_restore_bytes",
     "import_s", "arrival", "resubmitted", "admitted", "started", "finished", "warm_hit", "prefetch_hit",
     "cross_host", "evicted_victim", "failed", "dropped", "speculative", "attempts", "restore_s",
-    "restore_bytes", "host", "pred_s", "exec_measured_s",
+    "restore_bytes", "host", "pred_s", "exec_measured_s", "gap_before", "rerun", "hold_hit", "runahead",
+    "june_kind",
 )
 
 
@@ -40,6 +41,8 @@ def request_row(r: Request) -> dict:
         "attempts": r.attempts, "restore_s": r.restore_s, "restore_bytes": r.restore_bytes,
         "host": r.host, "pred_s": r.pred_s,
         "exec_measured_s": getattr(r, "exec_measured_s", None),
+        "gap_before": r.gap_before, "rerun": r.rerun, "hold_hit": r.hold_hit, "runahead": r.runahead,
+        "june_kind": getattr(r, "june_kind", None),
     }
 
 
@@ -70,8 +73,11 @@ def request_from_row(row: dict) -> Request:
     for k in ("admitted", "started", "finished", "pred_s"):
         v = row.get(k)
         setattr(r, k, None if v is None else float(v))
-    for k in ("warm_hit", "prefetch_hit", "cross_host", "evicted_victim", "failed", "dropped"):
+    for k in ("warm_hit", "prefetch_hit", "cross_host", "evicted_victim", "failed", "dropped",
+              "rerun", "hold_hit", "runahead"):
         setattr(r, k, bool(row.get(k, False)))
+    gap = row.get("gap_before")
+    r.gap_before = None if gap is None else float(gap)
     r.attempts = int(row.get("attempts") or 0)
     r.restore_s = float(row.get("restore_s") or 0.0)
     r.restore_bytes = int(row.get("restore_bytes") or 0)
@@ -82,7 +88,8 @@ def request_from_row(row: dict) -> Request:
 def result_from_rows(rows: list, *, hosts: tuple, duration_s: float, warmup_s: float,
                      policy: str, predictor: str, reserve: int = 0, prefetch: bool = True,
                      evictions: int = 0, prefetch_skipped: int = 0, occupancy_slot_s: float = 0.0,
-                     timeseries: Optional[list] = None) -> SimResult:
+                     timeseries: Optional[list] = None, hold_mode: str = "off", hold_s: float = 2.0,
+                     holds: int = 0, hold_hits: int = 0, hold_slot_s: float = 0.0) -> SimResult:
     """A SimResult over logged rows (the testbed's, or a re-loaded sim log).
     Use the *measured* execution time as ``exec_s`` when one was logged, so
     utilization and slowdown reflect what actually ran."""
@@ -92,8 +99,10 @@ def result_from_rows(rows: list, *, hosts: tuple, duration_s: float, warmup_s: f
         if row.get("exec_measured_s") is not None:
             row["exec_s"] = row["exec_measured_s"]
         reqs.append(request_from_row(row))
-    cfg = SimConfig(hosts=hosts, duration_s=duration_s, warmup_s=warmup_s, reserve=reserve, prefetch=prefetch)
+    cfg = SimConfig(hosts=hosts, duration_s=duration_s, warmup_s=warmup_s, reserve=reserve, prefetch=prefetch,
+                    hold_mode=hold_mode, hold_s=hold_s)
     return SimResult(config=cfg, policy=policy, predictor=predictor, requests=reqs, sessions={},
                      hosts={}, occupancy_slot_s=occupancy_slot_s, evictions=evictions,
                      prefetch_skipped=prefetch_skipped, end_time=duration_s, events=len(rows),
-                     users=sorted({r.user for r in reqs}), timeseries=timeseries or [])
+                     users=sorted({r.user for r in reqs}), timeseries=timeseries or [],
+                     holds=holds, hold_hits=hold_hits, hold_slot_s=hold_slot_s)

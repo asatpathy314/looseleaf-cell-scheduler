@@ -1,0 +1,81 @@
+=== june_aware_always_u24_k4_s0: testbed.run --policy aware --gate always --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 0 --name june_aware_always_u24_k4_s0 --workload june --n-cells 4
+[june_aware_always_u24_k4_s0] starting 4 slot workers ...
+[june_aware_always_u24_k4_s0] prepared 96 notebook states in 10s; running 660s
+[june_aware_always_u24_k4_s0] done: 538 runs, p50 0.00012113500002897126, p95 3.025242420999575, nvml util 0.19588333333333335, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_aware_always_u24_k4_s0
+=== june_aware_always_u24_k4_s0: exit 0 after 11.2 min
+=== june_aware_quiet_u24_k4_s0: testbed.run --policy aware --gate quiet --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 0 --name june_aware_quiet_u24_k4_s0 --workload june --n-cells 4
+[june_aware_quiet_u24_k4_s0] starting 4 slot workers ...
+[june_aware_quiet_u24_k4_s0] prepared 96 notebook states in 10s; running 660s
+[june_aware_quiet_u24_k4_s0] done: 538 runs, p50 0.00011510599870234728, p95 3.0192924379996384, nvml util 0.18874583333333333, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_aware_quiet_u24_k4_s0
+=== june_aware_quiet_u24_k4_s0: exit 0 after 11.2 min
+=== june_default_always_u24_k4_s0: testbed.run --policy default --gate always --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 0 --name june_default_always_u24_k4_s0 --workload june --n-cells 4
+[june_default_always_u24_k4_s0] starting 4 slot workers ...
+[june_default_always_u24_k4_s0] prepared 96 notebook states in 10s; running 660s
+[june_default_always_u24_k4_s0] done: 540 runs, p50 0.00011617400036811887, p95 3.024274114000036, nvml util 0.1927875, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_default_always_u24_k4_s0
+=== june_default_always_u24_k4_s0: exit 0 after 11.2 min
+=== june_default_quiet_u24_k4_s0: testbed.run --policy default --gate quiet --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 0 --name june_default_quiet_u24_k4_s0 --workload june --n-cells 4
+[june_default_quiet_u24_k4_s0] starting 4 slot workers ...
+[june_default_quiet_u24_k4_s0] prepared 96 notebook states in 10s; running 660s
+[june_default_quiet_u24_k4_s0] done: 540 runs, p50 0.00011406399971747305, p95 3.0202232919996277, nvml util 0.19511111111111112, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_default_quiet_u24_k4_s0
+=== june_default_quiet_u24_k4_s0: exit 0 after 11.2 min
+=== june_aware_always_u24_k4_s1: testbed.run --policy aware --gate always --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 1 --name june_aware_always_u24_k4_s1 --workload june --n-cells 4
+[june_aware_always_u24_k4_s1] starting 4 slot workers ...
+[june_aware_always_u24_k4_s1] prepared 96 notebook states in 12s; running 660s
+[june_aware_always_u24_k4_s1] done: 837 runs, p50 0.29712998599978846, p95 4.4047080669999445, nvml util 0.5868249999999999, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_aware_always_u24_k4_s1
+=== june_aware_always_u24_k4_s1: exit 0 after 11.4 min
+=== june_aware_quiet_u24_k4_s1: testbed.run --policy aware --gate quiet --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 1 --name june_aware_quiet_u24_k4_s1 --workload june --n-cells 4
+[june_aware_quiet_u24_k4_s1] starting 4 slot workers ...
+[june_aware_quiet_u24_k4_s1] prepared 96 notebook states in 13s; running 660s
+[june_aware_quiet_u24_k4_s1] done: 852 runs, p50 0.0001281269999253709, p95 3.472546247000267, nvml util 0.5956750000000001, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_aware_quiet_u24_k4_s1
+=== june_aware_quiet_u24_k4_s1: exit 0 after 11.3 min
+=== june_default_always_u24_k4_s1: testbed.run --policy default --gate always --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 1 --name june_default_always_u24_k4_s1 --workload june --n-cells 4
+[june_default_always_u24_k4_s1] starting 4 slot workers ...
+[june_default_always_u24_k4_s1] prepared 96 notebook states in 13s; running 660s
+[june_default_always_u24_k4_s1] done: 828 runs, p50 0.00011805699996614294, p95 5.406837258999076, nvml util 0.5604138888888888, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_default_always_u24_k4_s1
+=== june_default_always_u24_k4_s1: exit 0 after 11.3 min
+=== june_default_quiet_u24_k4_s1: testbed.run --policy default --gate quiet --users 24 --slots 4 --duration 660.0 --warmup 60.0 --seed 1 --name june_default_quiet_u24_k4_s1 --workload june --n-cells 4
+[june_default_quiet_u24_k4_s1] starting 4 slot workers ...
+[june_default_quiet_u24_k4_s1] prepared 96 notebook states in 12s; running 660s
+[june_default_quiet_u24_k4_s1] done: 841 runs, p50 0.00011402400036786275, p95 5.298675087001357, nvml util 0.5686083333333333, errors 0 -> /home/ubuntu/ll/results/raw/testbed/june_default_quiet_u24_k4_s1
+=== june_default_quiet_u24_k4_s1: exit 0 after 11.4 min
+run                                        runs_done   start_p50  start_mean   start_p95   evictions warm_hit_ra prefetch_hi burst_cold_ burst_delay other_start   occupancy nvml_gpu_ut exec_stretc      errors
+june_aware_always_u24_k4_s0                      538    0.000121       0.357        3.03         455       0.652       0.191      0.0599       0.909       0.671       0.989       0.196       0.368           0
+june_aware_always_u24_k4_s1                      837       0.297       0.948         4.4         663       0.487       0.124       0.374        8.04        1.41       0.983       0.587       0.476           0
+june_aware_quiet_u24_k4_s0                       538    0.000115       0.315        3.02         226       0.714       0.206      0.0246        0.54       0.636       0.995       0.189       0.334           0
+june_aware_quiet_u24_k4_s1                       852    0.000128       0.655        3.47         418       0.608        0.13       0.225           5        1.11       0.989       0.596       0.502           0
+june_default_always_u24_k4_s0                    540    0.000116       0.367        3.02         424       0.659       0.191      0.0491        1.05       0.721       0.989       0.193       0.365           0
+june_default_always_u24_k4_s1                    828    0.000118         1.1        5.41         418       0.702       0.145       0.083        6.73        2.66       0.988        0.56       0.484           0
+june_default_quiet_u24_k4_s0                     540    0.000114       0.301        3.02         212       0.711       0.202      0.0141        0.41       0.614       0.995       0.195       0.341           0
+june_default_quiet_u24_k4_s1                     841    0.000114       0.919         5.3         254       0.747       0.141      0.0407        4.46        2.38       0.993       0.569       0.471           0
+
+quiet gate, aware policy, 24 sessions on 4 slots, seeds [0, 1] (baseline -> arm, mean over seeds)
+  start_p50           0.149 -> 0.000122
+  start_mean          0.652 ->    0.485     -21%  per seed [-12 -31]
+  start_p95            3.71 ->     3.25     -11%  per seed [-0 -21]
+  evictions             559 ->      322     -44%  per seed [-50 -37]
+  warm_hit_rate        0.57 ->    0.661     +17%  per seed [+9 +25]
+  burst_cold_rate     0.217 ->    0.125     -49%  per seed [-59 -40]
+
+quiet gate, today's dispatcher, 24 sessions on 4 slots, seeds [0, 1] (baseline -> arm, mean over seeds)
+  start_p50        0.000117 -> 0.000114
+  start_mean          0.736 ->     0.61     -17%  per seed [-18 -17]
+  start_p95            4.22 ->     4.16      -1%  per seed [-0 -2]
+  evictions             421 ->      233     -45%  per seed [-50 -39]
+  warm_hit_rate        0.68 ->    0.729      +7%  per seed [+8 +6]
+  burst_cold_rate    0.0661 ->   0.0274     -61%  per seed [-71 -51]
+
+aware + quiet vs today (default + always), 24 sessions on 4 slots, seeds [0, 1] (baseline -> arm, mean over seeds)
+  start_p50        0.000117 -> 0.000122
+  start_mean          0.736 ->    0.485     -27%  per seed [-14 -41]
+  start_p95            4.22 ->     3.25     -18%  per seed [-0 -36]
+  evictions             421 ->      322     -23%  per seed [-47 +0]
+  warm_hit_rate        0.68 ->    0.661      -3%  per seed [+8 -13]
+  burst_cold_rate    0.0661 ->    0.125     +61%  per seed [-50 +171]
+
+aware policy alone, 24 sessions on 4 slots, seeds [0, 1] (baseline -> arm, mean over seeds)
+  start_p50        0.000117 ->    0.149
+  start_mean          0.736 ->    0.652      -9%  per seed [-3 -14]
+  start_p95            4.22 ->     3.71      -9%  per seed [+0 -19]
+  evictions             421 ->      559     +33%  per seed [+7 +59]
+  warm_hit_rate        0.68 ->     0.57     -16%  per seed [-1 -31]
+  burst_cold_rate    0.0661 ->    0.217    +186%  per seed [+22 +351]

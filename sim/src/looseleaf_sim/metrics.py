@@ -77,6 +77,68 @@ def jain(xs: list) -> Optional[float]:
     return (s * s) / (len(xs) * s2) if s2 > 0 else 1.0
 
 
+BURST_GAP_S = 2.0      # a run this soon after the session's previous cell ended is "mid-burst"
+
+
+def burst_summary(done: list, slots: int, span_s: float, result) -> dict:
+    """Run-through bursts and the run-ahead hold.
+
+    A *burst run* arrived within ``BURST_GAP_S`` of its session's previous
+    cell finishing (0: it was already requested while that cell ran). A
+    *burst* is a maximal chain of such runs plus the run that leads it;
+    its ``delay`` is the start latency summed over its cells, i.e. how
+    much later the run-through finished than it would have on a dedicated
+    warm worker. Only chains of two or more cells count.
+    """
+    def in_burst(r) -> bool:
+        g = getattr(r, "gap_before", None)
+        return g is not None and g <= BURST_GAP_S
+
+    burst = [r for r in done if in_burst(r)]
+    other = [r for r in done if not in_burst(r)]
+    by_s: dict = {}
+    for r in sorted(done, key=lambda r: r.first_arrival):
+        by_s.setdefault(r.session, []).append(r)
+    delays, lens = [], []
+    for rs in by_s.values():
+        chain: list = []
+        for r in rs:
+            g = getattr(r, "gap_before", None)
+            if chain and g is not None and g <= BURST_GAP_S:
+                chain.append(r)
+                continue
+            if len(chain) >= 2:
+                delays.append(sum(x.start_latency for x in chain))
+                lens.append(len(chain))
+            chain = [r]
+        if len(chain) >= 2:
+            delays.append(sum(x.start_latency for x in chain))
+            lens.append(len(chain))
+    holds = getattr(result, "holds", 0) or 0
+    hits = getattr(result, "hold_hits", 0) or 0
+    return {
+        "burst_run_frac": (len(burst) / len(done)) if done else None,
+        "burst_start_mean": mean([r.start_latency for r in burst]),
+        "burst_start_p95": percentile([r.start_latency for r in burst], 95),
+        "burst_cold_rate": (sum(1 for r in burst if not r.warm_hit) / len(burst)) if burst else None,
+        "other_start_mean": mean([r.start_latency for r in other]),
+        "other_start_p95": percentile([r.start_latency for r in other], 95),
+        "bursts": len(delays),
+        "burst_len_mean": mean(lens),
+        "burst_delay_mean": mean(delays),
+        "burst_delay_p95": percentile(delays, 95),
+        "restore_s_mean": mean([r.restore_s for r in done]),
+        "restore_s_p95": percentile([r.restore_s for r in done], 95),
+        "runahead_warms": getattr(result, "runahead_warms", 0) or 0,
+        "runahead_hit_rate": (sum(1 for r in done if r.prefetch_hit and getattr(r, "june_kind", None)
+                                  in ("rerun", "first_old")) / len(done)) if done else None,
+        "holds": holds,
+        "hold_hits": hits,
+        "hold_hit_rate": (hits / holds) if holds else None,
+        "hold_slot_frac": (getattr(result, "hold_slot_s", 0.0) or 0.0) / (slots * span_s) if slots and span_s > 0 else None,
+    }
+
+
 def summarize(result) -> dict:
     cfg = result.config
     w0, w1 = cfg.warmup_s, cfg.duration_s
@@ -175,6 +237,7 @@ def summarize(result) -> dict:
         "queue_delay_mean": mean(qd),
         "queue_delay_p95": percentile(qd, 95),
         "start_p50": percentile(sl, 50),
+        "start_mean": mean(sl),
         "start_p95": percentile(sl, 95),
         "start_p99": percentile(sl, 99),
         "start_max": max(sl) if sl else None,
@@ -210,6 +273,9 @@ def summarize(result) -> dict:
         "restore_gb": sum(r.restore_bytes for r in done) / (1 << 30),
         "fairness_jain_share": jain(shares),
         "fairness_jain_slowdown": jain(inv_slow),
+        "hold": getattr(cfg, "hold_mode", "off") if getattr(cfg, "hold_mode", "off") == "off"
+                else f"{cfg.hold_mode}:{cfg.hold_s:g}",
+        **burst_summary(done, slots, max(1e-9, (getattr(result, "end_time", None) or w1)), result),
         **timeseries_summary(getattr(result, "timeseries", None) or [], slots, w0, w1),
         "per_user": per_user,
     }

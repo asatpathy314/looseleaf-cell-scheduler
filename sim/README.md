@@ -22,9 +22,15 @@ python -m looseleaf_sim run   --trace trace.jsonl --policy sjf --predictor ewma
 python -m looseleaf_sim run --workload corpus --corpus ../data/cells.jsonl \
     --cost-model ../data/calibration.json --policy aware --predictor hybrid --users 40 \
     --duration 14400 --warmup 600 --monitor-interval 10 --events events.jsonl
+
+# real notebook rhythm (JuNE) with the quiet prefetch gate
+python -m looseleaf_sim run --workload june --june ../data/june_runs.jsonl --corpus ../data/cells.jsonl \
+    --cost-model ../data/calibration.json --policy aware --predictor hybrid --prefetch-mode quiet \
+    --users 16 --duration 14400 --warmup 600
 ```
 
-The experiments behind the report are scripted in `../eval/run_experiments.py`.
+The experiments behind the report are scripted in `../eval/run_experiments.py`
+(E12, the JuNE experiments: `e12_june_*`, summarised by `../eval/e12_report.py`).
 
 ## What is modelled
 
@@ -77,7 +83,19 @@ the ordering held fixed (`--prefetch-mode`, or `make_policy(..., gate=...)`):
 `off`, `always` (LooseLeaf today), `selective` (no run queued, at most
 `--gate-busy-frac` of the slots busy, the user's prefetches usually turn
 into runs, and never displacing another session's RESERVED worker), or
-`native` (each policy's own: `always`, except `aware` = `selective`).
+`native` (each policy's own: `always`, except `aware` = `selective`), or
+`quiet` (a free slot is always granted; an eviction only of an IDLE worker
+whose session has been quiet for `--gate-quiet-s`, default 30 s, and never
+of a RESERVED one). `quiet` comes from the JuNE traces: a session idle for
+under 2 s runs again within 10 s 42-46% of the time, about as often as the
+prefetched run itself arrives (49%), so evicting it is an even trade that
+costs a cold start; after 30 s idle the chance is 20% (`../results/june_stats.json`).
+
+**Run-ahead hold** (`runahead.py`, `--hold-mode`, `--hold-s`) keeps a
+just-finished worker out of the victim list for a short time. It was built
+for run-throughs and is kept as a measured negative result: it moves delay
+from run-throughs to everyone else without lowering the total
+(`../eval/e12_report.py`, section "hold").
 
 **Predictors** (`predictor.py`): `oracle`, `ewma` (cell history),
 `session_mean`, `class`, `constant`, and three static-feature predictors
@@ -118,6 +136,17 @@ code hash changes but the cell id does not. Runtimes are the measured
 medians times small lognormal noise. Restore/def bytes, static class and
 features come from the measurement. `make_corpus_profiles(..., heavy_users=k)`
 makes the first *k* users training-heavy.
+
+`JuneWorkload` replays real notebook rhythm: each user is one session of
+the JuNE dataset (`../data/june_runs.jsonl`, built by `../eval/june_extract.py`
+from JetBrains-Research/JuNE, Apache-2.0), looped from a random start.
+JuNE supplies when a cell is run, which cell, whether its code changed, and
+the gap since the session's previous cell finished; the measured corpus
+supplies what a GPU cell costs. A notebook has `n_cells` GPU states, each
+JuNE cell maps to one of them, and an edit switches the corpus variant. The
+loop is closed (next run = previous finish + recorded gap). An edit-triggered
+prefetch is sent `edit_frac` (0.7) of the gap before runs of edited or new
+cells, because JuNE has no keystroke times. `--workload june`.
 
 `TraceWorkload` replays a JSONL file, one request per line, for
 calibrated traces from the testbed:

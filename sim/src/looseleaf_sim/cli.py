@@ -25,11 +25,14 @@ from looseleaf_sim.monitor import request_rows, write_jsonl
 from looseleaf_sim.policies import POLICY_NAMES, make_policy
 from looseleaf_sim.predictor import ALIASES, PREDICTORS, make_predictor
 from looseleaf_sim.prefetch_gate import GATE_NAMES, make_gate
+from looseleaf_sim.runahead import HOLD_MODES
 from looseleaf_sim.workload import (
-    CorpusWorkload, SyntheticWorkload, TraceWorkload, load_corpus, make_corpus_profiles, make_profiles,
+    CorpusWorkload, JuneWorkload, SyntheticWorkload, TraceWorkload, load_corpus,
+    load_june_runs, make_corpus_profiles, make_profiles,
 )
 
 _CORPUS_CACHE: dict = {}
+_JUNE_CACHE: dict = {}
 
 
 def _hosts(gpus: int, hosts: int) -> tuple:
@@ -58,6 +61,8 @@ def _add_common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--gate-busy-frac", type=float, default=0.75, help="selective gate: max busy share")
     p.add_argument("--gate-usefulness", type=float, default=0.5, help="selective gate: min usefulness")
     p.add_argument("--gate-ignore-queue", action="store_true", help="selective gate: drop the empty-queue rule")
+    p.add_argument("--gate-quiet-s", type=float, default=30.0,
+                   help="quiet gate: a prefetch may evict only a worker idle at least this long")
     p.add_argument("--gate-allow-reserved", action="store_true",
                    help="selective gate: allow evicting RESERVED workers")
     p.add_argument("--predictor", default="ewma", choices=sorted(set(PREDICTORS) | set(ALIASES)))
@@ -68,7 +73,24 @@ def _add_common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--cost-model", default=None, help="calibration JSON (gpu/calibrate.py output)")
     p.add_argument("--spawn-s", type=float, default=None)
     p.add_argument("--restore-bw-gbps", type=float, default=None, help="local restore bandwidth, GB/s")
-    p.add_argument("--workload", default="synthetic", choices=("synthetic", "corpus"))
+    p.add_argument("--workload", default="synthetic", choices=("synthetic", "corpus", "june"))
+    p.add_argument("--june", default="data/june_runs.jsonl",
+                   help="per-run JuNE records (eval/june_extract.py) for --workload june")
+    p.add_argument("--p-gpu", type=float, default=1.0, help="june: share of notebook cells that are GPU cells")
+    p.add_argument("--edit-frac", type=float, default=0.7, help="june: share of the gap before an edited run "
+                   "that the prefetch leads it by")
+    p.add_argument("--client-rtt", type=float, default=0.05, help="june: minimum gap between two runs (s)")
+    p.add_argument("--gap-scale", type=float, default=1.0, help="june: multiply every recorded gap")
+    p.add_argument("--hold-mode", default="off", choices=HOLD_MODES,
+                   help="run-ahead: keep a worker non-evictable after its cell ends")
+    p.add_argument("--hold-s", type=float, default=2.0, help="run-ahead hold length (s)")
+    p.add_argument("--hold-gap-s", type=float, default=2.0, help="run-ahead: a run within this of the previous "
+                   "cell's end counts as mid-burst")
+    p.add_argument("--runahead-warm", action="store_true", help="run-ahead: also warm the next-cell hint")
+    p.add_argument("--victim-order", default="class", choices=("class", "recency"),
+                   help="eviction order: IDLE before RESERVED (LooseLeaf today), or least recently active first")
+    p.add_argument("--hold-next-max-s", type=float, default=None,
+                   help="run-ahead: hold only if the likely next cell is predicted to run at most this long")
     p.add_argument("--corpus", default="data/cells.jsonl", help="measured cells for --workload corpus")
     p.add_argument("--n-cells", type=int, default=None, help="cells per notebook")
     p.add_argument("--p-edit", type=float, default=0.3, help="corpus: chance a run follows an edit")
@@ -122,6 +144,9 @@ def build(args, *, policy: str, users: int, seed: int, reserve: int, gate_mode: 
         monitor_interval_s=args.monitor_interval, slots_per_gpu=args.slots_per_gpu,
         gpu_share_speedup=_gpu_share(args), interactive_reserve=args.interactive_reserve,
         long_threshold_s=args.long_threshold,
+        hold_mode=args.hold_mode, hold_s=args.hold_s, hold_gap_s=args.hold_gap_s,
+        runahead_warm=args.runahead_warm, hold_next_max_s=args.hold_next_max_s,
+        victim_order=args.victim_order,
     )
     if args.trace:
         wl = TraceWorkload.load(args.trace)
@@ -136,6 +161,17 @@ def build(args, *, policy: str, users: int, seed: int, reserve: int, gate_mode: 
                                         lead_mean_s=args.lead, p_edit=args.p_edit,
                                         heavy_users=args.heavy_users, **kw)
         wl = CorpusWorkload(_CORPUS_CACHE[key], profiles, seed=seed, prefetch=prefetch)
+    elif args.workload == "june":
+        key = (args.corpus, args.max_peak_mb)
+        if key not in _CORPUS_CACHE:
+            _CORPUS_CACHE[key] = load_corpus(args.corpus, max_peak_mb=args.max_peak_mb)
+        if args.june not in _JUNE_CACHE:
+            _JUNE_CACHE[args.june] = load_june_runs(args.june)
+        wl = JuneWorkload(_JUNE_CACHE[args.june], _CORPUS_CACHE[key], users, seed=seed, prefetch=prefetch,
+                          p_gpu=args.p_gpu, edit_frac=args.edit_frac, client_rtt_s=args.client_rtt,
+                          gap_scale=args.gap_scale,
+                          p_training=0.3 if args.p_training is None else args.p_training,
+                          **({} if args.n_cells is None else {"n_cells": args.n_cells}))
     else:
         kw = {} if args.n_cells is None else {"n_cells": args.n_cells}
         profiles = make_profiles(users, think_mean_s=args.think,
@@ -152,6 +188,8 @@ def build(args, *, policy: str, users: int, seed: int, reserve: int, gate_mode: 
                          protect_reserved=not args.gate_allow_reserved)
     elif gate_mode == "always":
         gate = make_gate("always")
+    elif gate_mode == "quiet":
+        gate = make_gate("quiet", min_idle_s=args.gate_quiet_s)
     pol = make_policy(policy, gate=gate, **pkw)
     return Simulator(cfg, pol, wl, predictor=make_predictor(args.predictor))
 

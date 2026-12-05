@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<defs><marker id="ahk" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#1a1a1a"/></marker><marker id="ahb" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#2E75B6"/></marker><marker id="ahg" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#8a8a8a"/></marker></defs>
+<text x="120.0" y="62.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="start" >Chance of a run within the next 10 s</text>
+<rect x="120" y="110" width="410.0" height="530" fill="#D9730D" opacity="0.08"/>
+<line x1="120" y1="463.3" x2="940" y2="463.3" stroke="#E1E5EA" stroke-width="1.5"/>
+<line x1="120" y1="286.7" x2="940" y2="286.7" stroke="#E1E5EA" stroke-width="1.5"/>
+<line x1="120" y1="110.0" x2="940" y2="110.0" stroke="#E1E5EA" stroke-width="1.5"/>
+<text x="106.0" y="648.0" font-size="22" font-weight="400" fill="#555" text-anchor="end" >0%</text>
+<text x="106.0" y="471.3" font-size="22" font-weight="400" fill="#555" text-anchor="end" >20%</text>
+<text x="106.0" y="294.7" font-size="22" font-weight="400" fill="#555" text-anchor="end" >40%</text>
+<text x="106.0" y="118.0" font-size="22" font-weight="400" fill="#555" text-anchor="end" >60%</text>
+<line x1="120" y1="640" x2="940" y2="640" stroke="#9aa0a6" stroke-width="2"/>
+<line x1="120.0" y1="640" x2="120.0" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="120.0" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >0</text>
+<line x1="256.7" y1="640" x2="256.7" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="256.7" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >10</text>
+<line x1="393.3" y1="640" x2="393.3" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="393.3" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >20</text>
+<line x1="530.0" y1="640" x2="530.0" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="530.0" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >30</text>
+<line x1="666.7" y1="640" x2="666.7" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="666.7" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >40</text>
+<line x1="803.3" y1="640" x2="803.3" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="803.3" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >50</text>
+<line x1="940.0" y1="640" x2="940.0" y2="648" stroke="#9aa0a6" stroke-width="2"/>
+<text x="940.0" y="676.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >60</text>
+<text x="530.0" y="720.0" font-size="23" font-weight="400" fill="#555" text-anchor="middle" >seconds since the session's last cell finished</text>
+<line x1="530.0" y1="102" x2="530.0" y2="640" stroke="#1a1a1a" stroke-width="3"/>
+<text x="530.0" y="92.0" font-size="24" font-weight="700" fill="#1a1a1a" text-anchor="middle" >30 s gate</text>
+<line x1="120" y1="205.4" x2="940" y2="205.4" stroke="#2E75B6" stroke-width="4"/>
+<line x1="550" y1="180.4" x2="586" y2="180.4" stroke="#2E75B6" stroke-width="5" stroke-linecap="round"/>
+<text x="596.0" y="188.4" font-size="24" font-weight="400" fill="#1a1a1a" text-anchor="start" >prefetched run arrives: <tspan font-weight="700">49%</tspan></text>
+<polyline points="120.0,233.7 147.3,268.1 188.3,306.1 256.7,366.2 393.3,418.3 530.0,465.1 940.0,506.6" fill="none" stroke="#D9730D" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="120.0" cy="233.7" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<circle cx="147.3" cy="268.1" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<circle cx="188.3" cy="306.1" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<circle cx="256.7" cy="366.2" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<circle cx="393.3" cy="418.3" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<circle cx="530.0" cy="465.1" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<circle cx="940.0" cy="506.6" r="8" fill="#D9730D" stroke="#fff" stroke-width="3"/>
+<text x="140.0" y="242.7" font-size="26" font-weight="700" fill="#1a1a1a" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">46%</text>
+<text x="514.0" y="501.1" font-size="26" font-weight="700" fill="#1a1a1a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">20%</text>
+<text x="938.0" y="488.6" font-size="26" font-weight="700" fill="#1a1a1a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">15%</text>
+<line x1="550" y1="412.1" x2="586" y2="412.1" stroke="#D9730D" stroke-width="5" stroke-linecap="round"/>
+<text x="596.0" y="420.1" font-size="24" font-weight="400" fill="#1a1a1a" text-anchor="start" >idle session runs again</text>
+<text x="140.0" y="562.0" font-size="25" font-weight="700" fill="#1a1a1a" text-anchor="start" >Just used:</text><text x="140.0" y="594.0" font-size="24" font-weight="400" fill="#1a1a1a" text-anchor="start" >often runs again soon</text>
+<text x="552.0" y="562.0" font-size="25" font-weight="700" fill="#1a1a1a" text-anchor="start" >Quiet for 30 s:</text><text x="552.0" y="594.0" font-size="24" font-weight="400" fill="#1a1a1a" text-anchor="start" >only 1 in 5 runs again soon</text>
+<text x="120.0" y="792.0" font-size="20" font-weight="400" fill="#555" text-anchor="start" >Source: JuNE notebook traces (9,055 cell runs). Prefetch timing is modelled.</text>
+</svg>

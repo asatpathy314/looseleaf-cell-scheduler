@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<defs><marker id="ahk" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#1a1a1a"/></marker><marker id="ahb" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#2E75B6"/></marker><marker id="ahg" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#8a8a8a"/></marker></defs>
+<rect x="150" y="20" width="700" height="186" rx="14" fill="#FFF6D6" stroke="#B8962E" stroke-width="3"/>
+<text x="500.0" y="62.0" font-size="30" font-weight="700" fill="#1a1a1a" text-anchor="middle" >Policy module</text>
+<rect x="176" y="84" width="648" height="44" rx="9" fill="#fff" stroke="#B8962E" stroke-width="2"/>
+<text x="194.0" y="114.0" font-size="23" font-weight="700" fill="#1a1a1a" text-anchor="start" >ordering</text><text x="360.0" y="114.0" font-size="23" font-weight="400" fill="#333" text-anchor="start" >FIFO · SJF · fair · priority · aware</text>
+<rect x="176" y="140" width="648" height="44" rx="9" fill="#fff" stroke="#B8962E" stroke-width="2"/>
+<text x="194.0" y="170.0" font-size="23" font-weight="700" fill="#1a1a1a" text-anchor="start" >prefetch gate</text><text x="360.0" y="170.0" font-size="23" font-weight="400" fill="#333" text-anchor="start" >always · selective · quiet</text>
+<line x1="170" y1="206" x2="170" y2="286" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
+<line x1="500" y1="206" x2="500" y2="286" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
+<line x1="830" y1="206" x2="830" y2="286" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
+<text x="518.0" y="254.0" font-size="23" font-weight="700" fill="#1a1a1a" text-anchor="start" font-style="italic">same code</text>
+<rect x="20" y="292" width="300" height="164" rx="13" fill="#BDD7EE" stroke="#2E75B6" stroke-width="3" /><text x="170.0" y="352.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="middle" >Simulator</text><text x="170.0" y="386.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >discrete-event:</text><text x="170.0" y="414.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >hours of load in seconds</text>
+<rect x="350" y="292" width="300" height="164" rx="13" fill="#C6E0B4" stroke="#548235" stroke-width="3" /><text x="500.0" y="352.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="middle" >GPU testbed</text><text x="500.0" y="386.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >same engine, real time:</text><text x="500.0" y="414.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >real cells on one GPU</text>
+<rect x="680" y="292" width="300" height="164" rx="13" fill="#F8C9C9" stroke="#C0504D" stroke-width="3" /><text x="830.0" y="352.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="middle" >LooseLeaf backend</text><text x="830.0" y="386.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >admission queue</text><text x="830.0" y="414.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >behind a flag</text>
+<rect x="20" y="566" width="630" height="244" rx="14" fill="none" stroke="#8a8f96" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="42.0" y="603.0" font-size="26" font-weight="700" fill="#1a1a1a" text-anchor="start" >Workload</text>
+<rect x="40" y="622" width="285" height="168" rx="13" fill="#FBE6A2" stroke="#B8962E" stroke-width="3" /><text x="182.5" y="684.0" font-size="25" font-weight="700" fill="#1a1a1a" text-anchor="middle" >Measured GPU cells</text><text x="182.5" y="718.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >419 PyTorch cells:</text><text x="182.5" y="746.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >run time, state size</text>
+<rect x="345" y="622" width="285" height="168" rx="13" fill="#FBE6A2" stroke="#B8962E" stroke-width="3" /><text x="487.5" y="684.0" font-size="25" font-weight="700" fill="#1a1a1a" text-anchor="middle" >JuNE traces</text><text x="487.5" y="718.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >9,055 real cell runs:</text><text x="487.5" y="746.0" font-size="22" font-weight="400" fill="#333" text-anchor="middle" >when, and which cell</text>
+<line x1="170" y1="566" x2="170" y2="462" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
+<line x1="500" y1="566" x2="500" y2="462" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
+<rect x="680" y="622" width="300" height="168" rx="13" fill="#fff" stroke="#8a8f96" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="830.0" y="688.0" font-size="21" font-weight="400" fill="#555" text-anchor="middle" >checked with</text>
+<text x="830.0" y="722.0" font-size="24" font-weight="400" fill="#1a1a1a" text-anchor="middle" >unit tests and a</text><text x="830.0" y="752.0" font-size="24" font-weight="400" fill="#1a1a1a" text-anchor="middle" >mock GPU pool</text>
+<line x1="830" y1="622" x2="830" y2="462" stroke="#8a8a8a" stroke-width="3.5" stroke-dasharray="9 7" marker-end="url(#ahg)"/>
+</svg>

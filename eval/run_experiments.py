@@ -49,7 +49,10 @@ CI_KEYS = ("start_p50", "start_p95", "start_p99", "queue_delay_mean", "completio
            "occupancy", "throughput_per_min", "fairness_jain_share", "fairness_jain_slowdown", "warm_hit_rate",
            "prefetch_hit_rate", "evictions", "start_p95_inference", "start_p95_training", "start_p50_inference",
            "pred_log_mae", "pred_spearman", "slowdown_mean", "runs_failed", "retries", "q_runs_mean",
-           "restore_gb", "start_max", "start_p95_all", "start_p99_all", "wait_max_all", "runs_unstarted")
+           "restore_gb", "start_max", "start_p95_all", "start_p99_all", "wait_max_all", "runs_unstarted",
+           "start_mean", "burst_start_mean", "burst_start_p95", "burst_cold_rate", "other_start_mean",
+           "other_start_p95", "burst_delay_mean", "burst_delay_p95", "hold_slot_frac", "hold_hit_rate",
+           "restore_s_mean")
 
 
 def job(exp: str, policy: str, users: int, seed: int, *, gate: str = "native", reserve: int = 0,
@@ -282,9 +285,110 @@ def diag_aware_v1():
     return out
 
 
+# ----------------------------------------------------------------------
+# E12: the JuNE-timed workload (real notebook rhythm, eval/june_extract.py)
+# ----------------------------------------------------------------------
+JUNE = {"workload": "june", "june": os.path.join(ROOT, "data", "june_runs.jsonl")}
+
+# run-ahead arms: what happens to a session's worker when its cell ends
+HOLD_ARMS = {
+    "off": {},                                                       # evictable at once (today)
+    "hold 0.25s": {"hold_mode": "always", "hold_s": 0.25},           # covers a client round trip
+    "hold 1s": {"hold_mode": "always", "hold_s": 1.0},
+    "hold 2s": {"hold_mode": "always", "hold_s": 2.0},
+    "burst 2s": {"hold_mode": "burst", "hold_s": 2.0},               # only after a run that came within 2 s
+    "burst|rerun 2s": {"hold_mode": "burst_or_rerun", "hold_s": 2.0},
+    "hold 0.25s if next<=2s": {"hold_mode": "always", "hold_s": 0.25, "hold_next_max_s": 2.0},
+    "oracle 2s": {"hold_mode": "oracle", "hold_s": 2.0},             # knows the next arrival
+    "next-cell warm": {"runahead_warm": True},                       # no hold; restore the cell below
+    "recency eviction": {"victim_order": "recency"},                 # no hold; one LRU list
+}
+
+
+# prefetch-gate arms: label -> (gate, extra args)
+GATE_ARMS = {
+    "off": ("off", {}),
+    "always": ("always", {}),
+    "selective": ("selective", {}),
+    "quiet 0s": ("quiet", {"gate_quiet_s": 0.0}),      # may evict any keep-warm worker, never a prepared one
+    "quiet 10s": ("quiet", {"gate_quiet_s": 10.0}),
+    "quiet 30s": ("quiet", {"gate_quiet_s": 30.0}),
+    "quiet 60s": ("quiet", {"gate_quiet_s": 60.0}),
+    "quiet 120s": ("quiet", {"gate_quiet_s": 120.0}),
+}
+
+
+def _gate_job(exp: str, pol: str, u: int, s: int, arm: str, prefix: str = "", **extra) -> dict:
+    gate, kw = GATE_ARMS[arm]
+    return job(exp, pol, u, s, gate=gate, label=prefix + arm, **JUNE, **kw, **extra)
+
+
+def e12_june_load():
+    """Policies under real notebook rhythm, 4 GPUs: each with its own
+    prefetch gate ("native"), plus today's dispatcher and the aware policy
+    with the quiet gate."""
+    out = [job("e12_june_load", pol, u, s, label="native", **JUNE)
+           for pol in ("default", "fifo", "sjf", "fair", "aware")
+           for u in (8, 12, 16, 20, 24, 28, 32) for s in SEEDS]
+    out += [_gate_job("e12_june_load", pol, u, s, "quiet 30s")
+            for pol in ("default", "sjf", "aware") for u in (8, 12, 16, 20, 24, 28, 32) for s in SEEDS]
+    return out
+
+
+def e12_june_gates():
+    """Does edit-triggered prefetch pay on a contended pool, and when may it
+    evict? Gate off / always / selective / quiet (several thresholds)."""
+    return [_gate_job("e12_june_gates", pol, u, s, arm)
+            for pol in ("default", "fifo", "aware") for arm in GATE_ARMS
+            for u in (4, 6, 8, 12, 16, 24, 32) for s in SEEDS]
+
+
+def e12_june_gate_sens():
+    """Is the quiet gate's gain an artifact of one modelling choice? Larger
+    session state, fewer GPU cells per notebook, shorter or longer edit
+    windows, an 8-GPU pool, a second host."""
+    settings = (
+        ("state x5", {"restore_bw_gbps": 0.33}, (8, 16, 24)),
+        ("state x17", {"restore_bw_gbps": 0.1}, (8, 16, 24)),
+        ("35% GPU cells", {"p_gpu": 0.35}, (16, 32, 48)),
+        ("edit window x0.5", {"edit_frac": 0.35}, (8, 16, 24)),
+        ("edit window = whole gap", {"edit_frac": 1.0}, (8, 16, 24)),
+        ("8 GPUs", {"gpus": 8}, (16, 32, 48)),
+        ("2 hosts x 4 GPUs", {"gpus": 8, "hosts": 2}, (16, 32, 48)),
+    )
+    return [_gate_job("e12_june_gate_sens", pol, u, s, arm, prefix=f"{name}|", **extra)
+            for name, extra, users in settings for pol in ("fifo", "aware")
+            for arm in ("off", "always", "selective", "quiet 30s") for u in users for s in SEEDS]
+
+
+def e12_june_hold():
+    """Keep a session's worker across a run-through? Hold arms x policies x load."""
+    arms = ("off", "hold 0.25s", "hold 1s", "hold 2s", "burst 2s", "burst|rerun 2s",
+            "hold 0.25s if next<=2s", "oracle 2s")
+    return [job("e12_june_hold", pol, u, s, label=arm, **JUNE, **HOLD_ARMS[arm])
+            for pol in ("fifo", "sjf", "aware") for arm in arms for u in (12, 16, 24) for s in SEEDS]
+
+
+def e12_june_sens():
+    """Do the E12 conclusions survive larger session state, fewer GPU cells
+    per notebook, a slower client, and the two no-hold variants?"""
+    settings = (
+        ("base", {}, (16, 24)),
+        ("state x5", {"restore_bw_gbps": 0.33}, (16, 24)),           # calibrated 1.66 GB/s over 5
+        ("state x17", {"restore_bw_gbps": 0.1}, (16, 24)),
+        ("35% GPU cells", {"p_gpu": 0.35}, (32, 48)),
+        ("client rtt 0.2s", {"client_rtt": 0.2}, (16, 24)),
+    )
+    arms = ("off", "hold 0.25s", "oracle 2s", "next-cell warm", "recency eviction")
+    return [job("e12_june_sens", pol, u, s, label=f"{name}|{arm}", **JUNE, **extra, **HOLD_ARMS[arm])
+            for name, extra, users in settings for pol in ("fifo", "aware") for arm in arms
+            for u in users for s in SEEDS]
+
+
 EXPERIMENTS = {f.__name__: f for f in (e1_load, e1s_load_synthetic, e2_mix, e3_spec, e4_gates, e5_reserve,
                                         e6_pred, e7_sens, e8_fair, e11_consol, tune_aware, tune_cap, tune_fair,
-                                        diag_aware_v1)}
+                                        diag_aware_v1, e12_june_load, e12_june_gates, e12_june_gate_sens,
+                                        e12_june_hold, e12_june_sens)}
 
 
 # ----------------------------------------------------------------------

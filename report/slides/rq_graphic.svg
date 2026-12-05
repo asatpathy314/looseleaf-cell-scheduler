@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 850" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#1a1a1a">
+  <defs>
+    <marker id="ah" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L19,8 L0,16 z" fill="#1a1a1a"/>
+    </marker>
+    <marker id="ahb" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L19,8 L0,16 z" fill="#2E75B6"/>
+    </marker>
+    <marker id="ahg" markerWidth="15" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L15,7 L0,14 z" fill="#8a8a8a"/>
+    </marker>
+  </defs>
+
+  <!-- sessions: more notebooks than GPUs -->
+  <text x="20" y="62" font-size="30" font-weight="700">Sessions</text>
+  <g font-size="26" font-weight="700" fill="#fff" text-anchor="middle">
+    <g><rect x="200" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="240" cy="50" r="21" fill="#C0504D"/><text x="240" y="59">A</text></g>
+    <g><rect x="310" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="350" cy="50" r="21" fill="#D9730D"/><text x="350" y="59">B</text></g>
+    <g><rect x="420" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="460" cy="50" r="21" fill="#2E9C8F"/><text x="460" y="59">C</text></g>
+    <g><rect x="530" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="570" cy="50" r="21" fill="#7B5EA7"/><text x="570" y="59">D</text></g>
+    <g><rect x="640" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="680" cy="50" r="21" fill="#5B6ABF"/><text x="680" y="59">E</text></g>
+    <g><rect x="750" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="790" cy="50" r="21" fill="#3F8F5A"/><text x="790" y="59">F</text></g>
+    <g><rect x="860" y="18" width="80" height="64" rx="9" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/><circle cx="900" cy="50" r="21" fill="#A0522D"/><text x="900" y="59">G</text></g>
+  </g>
+
+  <!-- requests into the server -->
+  <path d="M200,88 v10 h740 v-10" fill="none" stroke="#9a9a9a" stroke-width="2.5"/>
+  <line x1="130" y1="98" x2="130" y2="186" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ah)"/>
+  <path d="M200,98 h-70" fill="none" stroke="#9a9a9a" stroke-width="2.5"/>
+  <text x="146" y="152" font-size="24" font-style="italic" font-weight="700">run</text>
+  <line x1="300" y1="98" x2="300" y2="186" stroke="#2E75B6" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahb)"/>
+  <text x="316" y="152" font-size="24" font-style="italic" font-weight="700" fill="#2E75B6">prefetch</text>
+
+  <!-- LooseLeaf server with the admission queue -->
+  <rect x="20" y="190" width="400" height="350" rx="14" fill="#fff" stroke="#C0504D" stroke-width="3"/>
+  <path d="M20,204 a14,14 0 0 1 14,-14 h372 a14,14 0 0 1 14,14 v42 h-400 z" fill="#F8C9C9" stroke="#C0504D" stroke-width="3"/>
+  <text x="220" y="229" font-size="28" font-weight="700" text-anchor="middle">LooseLeaf server</text>
+
+  <rect x="42" y="266" width="356" height="254" rx="11" fill="#FFF6D6" stroke="#B8962E" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text x="60" y="305" font-size="26" font-weight="700">Admission queue</text>
+  <g font-size="22" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="78" cy="350" r="18" fill="#5B6ABF"/><text x="78" y="358">E</text>
+    <rect x="106" y="332" width="120" height="36" rx="6" fill="#5B6ABF" opacity="0.8"/>
+    <circle cx="78" cy="408" r="18" fill="#3F8F5A"/><text x="78" y="416">F</text>
+    <rect x="106" y="390" width="216" height="36" rx="6" fill="#3F8F5A" opacity="0.8"/>
+    <circle cx="78" cy="466" r="18" fill="#A0522D"/><text x="78" y="474">G</text>
+    <rect x="106" y="448" width="56" height="36" rx="6" fill="#A0522D" opacity="0.8"/>
+  </g>
+  <line x1="362" y1="342" x2="362" y2="476" stroke="#8a8a8a" stroke-width="3.5" marker-start="url(#ahg)" marker-end="url(#ahg)"/>
+  <circle cx="366" cy="296" r="23" fill="#1a1a1a"/>
+  <text x="366" y="306" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+
+  <!-- GPU pool -->
+  <rect x="530" y="190" width="450" height="350" rx="14" fill="#FFF5F5" stroke="#C0504D" stroke-width="3" stroke-dasharray="11 7"/>
+  <text x="548" y="231" font-size="28" font-weight="700">GPU pool</text>
+  <text x="962" y="231" font-size="23" fill="#555" text-anchor="end">fixed size</text>
+
+  <g font-size="24">
+    <!-- A: running -->
+    <rect x="546" y="252" width="200" height="128" rx="10" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/>
+    <circle cx="580" cy="290" r="22" fill="#C0504D"/><text x="580" y="299" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+    <text x="612" y="298">running</text>
+    <rect x="656" y="330" width="76" height="36" rx="5" fill="#C6E0B4" stroke="#548235" stroke-width="2.5"/><text x="694" y="356" font-size="21" font-weight="700" text-anchor="middle">GPU</text>
+    <!-- D: reserved -->
+    <rect x="764" y="252" width="200" height="128" rx="10" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/>
+    <circle cx="798" cy="290" r="22" fill="#7B5EA7"/><text x="798" y="299" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+    <text x="830" y="298">reserved</text>
+    <rect x="874" y="330" width="76" height="36" rx="5" fill="#C6E0B4" stroke="#548235" stroke-width="2.5"/><text x="912" y="356" font-size="21" font-weight="700" text-anchor="middle">GPU</text>
+    <!-- B: idle 2 s -->
+    <rect x="546" y="394" width="200" height="128" rx="10" fill="#FBE6A2" stroke="#D9730D" stroke-width="4"/>
+    <circle cx="580" cy="432" r="22" fill="#D9730D"/><text x="580" y="441" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+    <text x="612" y="440">idle 2 s</text>
+    <rect x="656" y="472" width="76" height="36" rx="5" fill="#C6E0B4" stroke="#548235" stroke-width="2.5"/><text x="694" y="498" font-size="21" font-weight="700" text-anchor="middle">GPU</text>
+    <!-- C: idle 45 s -->
+    <rect x="764" y="394" width="200" height="128" rx="10" fill="#FBE6A2" stroke="#B8962E" stroke-width="2.5"/>
+    <circle cx="798" cy="432" r="22" fill="#2E9C8F"/><text x="798" y="441" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+    <text x="830" y="440">idle 45 s</text>
+    <rect x="874" y="472" width="76" height="36" rx="5" fill="#C6E0B4" stroke="#548235" stroke-width="2.5"/><text x="912" y="498" font-size="21" font-weight="700" text-anchor="middle">GPU</text>
+  </g>
+
+  <!-- dispatch, and a prefetch that wants a warm worker's slot -->
+  <line x1="420" y1="316" x2="527" y2="316" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ah)"/>
+  <line x1="420" y1="458" x2="541" y2="458" stroke="#2E75B6" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#ahb)"/>
+  <text x="475" y="444" font-size="24" font-style="italic" font-weight="700" fill="#2E75B6" text-anchor="middle">evict?</text>
+  <circle cx="475" cy="388" r="23" fill="#1a1a1a"/>
+  <text x="475" y="398" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <line x1="475" y1="470" x2="475" y2="560" stroke="#2E75B6" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+
+  <!-- the trade behind question 2 -->
+  <rect x="20" y="562" width="960" height="118" rx="14" fill="#F3F5F7"/>
+  <text x="78" y="643" font-size="62" font-weight="700" fill="#2E75B6">49%</text>
+  <text x="222" y="612" font-size="23" fill="#333">of prefetched runs</text>
+  <text x="222" y="642" font-size="23" fill="#333">arrive within 10 s</text>
+  <text x="475" y="631" font-size="27" font-style="italic" fill="#777" text-anchor="middle">vs</text>
+  <text x="530" y="643" font-size="62" font-weight="700" fill="#D9730D">46%</text>
+  <text x="674" y="612" font-size="23" fill="#333">of just-idle sessions</text>
+  <text x="674" y="642" font-size="23" fill="#333">run again within 10 s</text>
+
+  <!-- question 3: simulator against a real GPU -->
+  <circle cx="64" cy="768" r="23" fill="#1a1a1a"/>
+  <text x="64" y="778" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <rect x="150" y="718" width="270" height="100" rx="12" fill="#BDD7EE" stroke="#2E75B6" stroke-width="3"/>
+  <text x="285" y="779" font-size="30" font-weight="700" text-anchor="middle">Simulator</text>
+  <text x="500" y="760" font-size="30" font-weight="700" fill="#555" text-anchor="middle">?</text>
+  <text x="500" y="800" font-size="60" font-weight="700" fill="#555" text-anchor="middle">=</text>
+  <rect x="580" y="718" width="270" height="100" rx="12" fill="#C6E0B4" stroke="#548235" stroke-width="3"/>
+  <text x="715" y="779" font-size="30" font-weight="700" text-anchor="middle">Real GPU</text>
+</svg>
