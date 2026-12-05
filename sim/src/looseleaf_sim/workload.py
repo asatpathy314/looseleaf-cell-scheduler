@@ -1,5 +1,6 @@
-"""Workloads: closed-loop synthetic and corpus-driven generators, and
-JSONL trace replay.
+"""Workloads: closed-loop synthetic and corpus-driven generators, JSONL
+trace replay, and a JuNE-timed workload (real notebook rhythm over the
+measured GPU cells).
 
 Closed loop per user: cell done → think → (edit window opens: prefetch)
 → ``lead`` seconds later the run → wait for completion → repeat. A user
@@ -16,6 +17,7 @@ arm offered more load; see the report.)
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import random
@@ -326,3 +328,208 @@ class TraceWorkload(Workload):
             req = sim.new_request(kind, cell, str(r.get("session", user)), user, float(r["t"]),
                                   speculative=bool(r.get("speculative", False)))
             sim.schedule_at(float(r["t"]), sim.submit, req)
+
+
+# ----------------------------------------------------------------------
+# JuNE-timed workload: real notebook rhythm over measured GPU cells
+# ----------------------------------------------------------------------
+def load_june_runs(path: str) -> list:
+    """Per-run records written by ``eval/june_extract.py``."""
+    with open(path) as fh:
+        return [json.loads(ln) for ln in fh if ln.strip()]
+
+
+def _unit_hash(text: str) -> float:
+    """Deterministic uniform [0, 1) from a string (``hash()`` is salted)."""
+    return int(hashlib.sha1(text.encode()).hexdigest()[:8], 16) / float(1 << 32)
+
+
+def june_sessions(runs: list, *, p_gpu: float = 1.0, label_seed: int = 0, max_gap_s: Optional[float] = 600.0,
+                  min_runs: int = 30) -> dict:
+    """Group JuNE runs into sessions of *GPU-cell* runs.
+
+    JuNE's tasks are CPU data science, so which cells would be GPU cells is
+    unknown: each distinct cell is labelled a GPU cell with probability
+    ``p_gpu`` (the paper's corpus has a median of 20% GPU cells per
+    notebook; 1.0 keeps every cell). A kept run's ``gap`` is the time from
+    the previous kept run *finishing* to this one being requested in the
+    original session, so it includes whatever CPU cells ran in between; 0
+    means it was requested while the previous one was still running.
+    """
+    by_s: dict = {}
+    for r in runs:
+        by_s.setdefault(r["session"], []).append(r)
+    out: dict = {}
+    for sess in sorted(by_s):
+        fin = 0.0
+        prev_fin: Optional[float] = None
+        seq = []
+        for r in by_s[sess]:
+            start = max(float(r["t"]), fin)
+            fin = start + float(r.get("service_s") or 0.0)
+            if p_gpu < 1.0 and _unit_hash(f"{label_seed}|{sess}|{r['cell']}") >= p_gpu:
+                continue
+            gap = 0.0 if prev_fin is None else max(0.0, float(r["t"]) - prev_fin)
+            if max_gap_s is not None:
+                gap = min(gap, max_gap_s)
+            seq.append({"cell": r["cell"], "pos": r.get("pos"), "kind": r["kind"], "gap": gap})
+            prev_fin = fin
+        if len(seq) >= min_runs:
+            out[sess] = seq
+    return out
+
+
+class JuneWorkload(Workload):
+    """Closed-loop users who replay the rhythm of real notebook sessions.
+
+    *When* a user runs a cell, *which* cell (the same one again, the one
+    below, another), and whether its code changed since its last run come
+    from a JuNE session, replayed in a loop from a random starting point.
+    *What* the cell costs comes from the GPU-measured corpus. A user's
+    notebook holds ``n_cells`` pieces of GPU state (corpus templates, as in
+    ``CorpusWorkload``); every JuNE cell of the user reads one of them and
+    runs one of that template's variants. An edit switches the variant (new
+    code hash, same cell id), a re-run keeps it.
+
+    After a run completes, the next one is requested ``gap`` seconds later
+    (the recorded gap; at least ``client_rtt_s``, because the kernel adapter
+    sends a queued cell only once the previous one has returned). A run of
+    an edited or new cell is preceded by a prefetch, sent ``edit_frac`` of
+    the gap before it; JuNE has no keystroke events, and 0.7 puts the
+    median edit window at 9 s, the paper's figure. Re-runs of unchanged
+    code get no prefetch: nothing was edited, so LooseLeaf's edit trigger
+    does not fire.
+
+    Each run carries ``next_hint``, the frontend's guess at the next GPU
+    cell: the nearest one below it in the notebook.
+    """
+
+    def __init__(self, june_runs: list, cells: list, n_users: int, seed: int = 0, *, prefetch: bool = True,
+                 p_gpu: float = 1.0, edit_frac: float = 0.7, client_rtt_s: float = 0.05,
+                 max_gap_s: Optional[float] = 600.0, gap_scale: float = 1.0, p_training: float = 0.3,
+                 p_cold_import: float = 0.1, import_s: float = 3.9, exec_cv: float = 0.05,
+                 n_cells: int = 6, min_runs: int = 30) -> None:
+        self.sessions = june_sessions(june_runs, p_gpu=p_gpu, label_seed=seed, max_gap_s=max_gap_s,
+                                      min_runs=min_runs)
+        if not self.sessions:
+            raise ValueError("no JuNE session has enough GPU-cell runs")
+        by_tmpl: dict = {}
+        for r in cells:
+            by_tmpl.setdefault(r["template_id"], []).append(r)
+        if not by_tmpl:
+            raise ValueError("empty corpus")
+        self._by_tmpl = {t: sorted(rs, key=lambda r: r["cell_id"]) for t, rs in by_tmpl.items()}
+        self._train_t = sorted(t for t, rs in by_tmpl.items() if rs[0]["family"] in TRAINING_FAMILIES)
+        self._other_t = sorted(t for t, rs in by_tmpl.items() if rs[0]["family"] not in TRAINING_FAMILIES)
+        self.seed, self.prefetch = seed, prefetch
+        self.edit_frac, self.client_rtt_s, self.gap_scale = edit_frac, client_rtt_s, gap_scale
+        self.p_training, self.p_cold_import, self.import_s, self.exec_cv = p_training, p_cold_import, import_s, exec_cv
+        names = sorted(self.sessions)
+        random.Random(f"{seed}:sessions").shuffle(names)
+        self._profiles = [UserProfile(name=f"u{i}") for i in range(n_users)]
+        self._seq: dict = {}
+        self._idx: dict = {}
+        self._urng: dict = {}
+        self._nb: dict = {}             # user -> [{"tid", "cold"}] the notebook's GPU states
+        self._slots: dict = {}          # (user, june cell) -> {"i", "variant"}
+        self._pos: dict = {}            # user -> {june cell: last known position}
+        self._next_arrival: dict = {}   # session id -> when its next run will be requested
+        for i, u in enumerate(self._profiles):
+            rng = self._urng[u.name] = random.Random(f"{seed}:{u.name}")
+            seq = self.sessions[names[i % len(names)]]
+            self._seq[u.name] = seq
+            self._idx[u.name] = rng.randrange(len(seq))
+            self._pos[u.name] = {}
+            nb = []
+            for _ in range(max(1, n_cells)):
+                train = rng.random() < p_training and self._train_t
+                nb.append({"tid": rng.choice(self._train_t if train else (self._other_t or self._train_t)),
+                           "cold": rng.random() < p_cold_import})
+            self._nb[u.name] = nb
+        self._by_name = {u.name: u for u in self._profiles}
+
+    def profiles(self) -> list:
+        return self._profiles
+
+    # -- cells -----------------------------------------------------------
+    def state_templates(self) -> dict:
+        """state key -> corpus template, for every user's notebook (the
+        testbed checkpoints these before a run)."""
+        return {f"{u}:{i}:{st['tid']}": st["tid"] for u, nb in self._nb.items() for i, st in enumerate(nb)}
+
+    def _slot(self, user: str, jcell: str) -> dict:
+        slot = self._slots.get((user, jcell))
+        if slot is None:
+            rng = random.Random(f"{self.seed}:{user}:{jcell}")
+            i = rng.randrange(len(self._nb[user]))
+            tid = self._nb[user][i]["tid"]
+            slot = self._slots[(user, jcell)] = {"i": i, "tid": tid, "variant": rng.randrange(len(self._by_tmpl[tid])),
+                                                 "new": True}
+        return slot
+
+    def _cell(self, user: str, jcell: str, noise: float = 1.0) -> Cell:
+        slot = self._slot(user, jcell)
+        rec = self._by_tmpl[slot["tid"]][slot["variant"]]
+        return Cell(cell_id=f"{user}:{jcell}", code_hash=rec["cell_id"], cls=rec.get("cls", "other"),
+                    exec_s=float(rec["exec_s"]) * noise, restore_bytes=int(rec.get("restore_bytes") or 0),
+                    import_s=self.import_s if self._nb[user][slot["i"]]["cold"] else 0.0,
+                    defs_bytes=int(rec.get("defs_bytes") or 0), features=tuple(rec.get("features") or ()),
+                    state_key=f"{user}:{slot['i']}:{slot['tid']}")
+
+    def _hint(self, user: str, jcell: str, pos) -> Optional[Cell]:
+        """The nearest known GPU cell below ``jcell`` in the notebook."""
+        if pos is None:
+            return None
+        best = None
+        for c, p in self._pos[user].items():
+            if c != jcell and p is not None and p > pos and (best is None or p < best[0]):
+                best = (p, c)
+        return self._cell(user, best[1]) if best else None
+
+    # -- closed loop -----------------------------------------------------
+    def start(self, sim) -> None:
+        for u in self._profiles:
+            self._emit(sim, u, self._urng[u.name].uniform(0.0, 30.0), first=True)
+
+    def after_run(self, sim, req) -> None:
+        self._emit(sim, self._by_name[req.user], sim.now)
+
+    def peek_next_gap(self, sim, sid: str) -> Optional[float]:
+        t = self._next_arrival.get(sid)
+        return None if t is None else max(0.0, t - sim.now)
+
+    def _emit(self, sim, u: UserProfile, t_prev: float, first: bool = False) -> None:
+        rng = self._urng[u.name]
+        seq = self._seq[u.name]
+        i = self._idx[u.name]
+        self._idx[u.name] = (i + 1) % len(seq)
+        r = seq[i]
+        slot = self._slot(u.name, r["cell"])
+        fresh = slot.pop("new", False)
+        kind = r["kind"]
+        if fresh:
+            # the replay starts mid-session: this user's first run of the cell,
+            # whatever the record says about its earlier runs
+            kind = {"rerun": "first_old", "edited": "new"}.get(kind, kind)
+        elif kind == "edited":
+            n_var = len(self._by_tmpl[slot["tid"]])
+            if n_var > 1:
+                nxt = rng.randrange(n_var - 1)
+                slot["variant"] = nxt if nxt < slot["variant"] else nxt + 1
+        elif kind in ("new", "first_old"):
+            kind = "rerun"                  # the loop came round to a cell this user already ran
+        cell = self._cell(u.name, r["cell"], _lognormal(rng, 1.0, self.exec_cv) if self.exec_cv > 0 else 1.0)
+        self._pos[u.name][r["cell"]] = r.get("pos")
+        gap = 0.0 if first else max(r["gap"] * self.gap_scale, self.client_rtt_s)
+        t_run = t_prev + gap
+        if self.prefetch and kind in ("edited", "new") and not first:
+            lead = self.edit_frac * gap
+            if lead > 0:
+                pre = sim.new_request(PREFETCH, cell, u.sid, u.name, t_run - lead)
+                sim.schedule_at(t_run - lead, sim.submit, pre)
+        run = sim.new_request(RUN, cell, u.sid, u.name, t_run)
+        run.next_hint = self._hint(u.name, r["cell"], r.get("pos"))
+        run.june_kind = kind
+        run.june_gap = None if first else r["gap"]
+        self._next_arrival[u.sid] = t_run
+        sim.schedule_at(t_run, sim.submit, run)

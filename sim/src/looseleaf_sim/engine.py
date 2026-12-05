@@ -42,6 +42,7 @@ from looseleaf_sim.model import (
 )
 from looseleaf_sim.policies import Policy
 from looseleaf_sim.predictor import EwmaCellPredictor, Predictor
+from looseleaf_sim.runahead import RunAhead
 
 
 @dataclass
@@ -64,6 +65,12 @@ class SimConfig:
     interactive_reserve: int = 0            # available slots long runs may not take
     long_threshold_s: float = 10.0          # predicted exec above this = "long" for the reserve
     gpu_share_speedup: tuple = (1.0,)       # s(n), aggregate throughput of n co-running cells
+    hold_mode: str = "off"                  # run-ahead hold after a cell ends (runahead.HOLD_MODES)
+    hold_s: float = 2.0                     # how long a held worker stays non-evictable
+    hold_gap_s: float = 2.0                 # "burst": the run arrived within this of the previous cell
+    runahead_warm: bool = False             # while held, also warm the frontend's next-cell hint
+    hold_next_max_s: Optional[float] = None # hold only if the likely next cell is predicted this short
+    victim_order: str = "class"             # eviction order: "class" (IDLE before RESERVED) or "recency"
 
     @property
     def total_slots(self) -> int:
@@ -90,6 +97,10 @@ class SimResult:
     events: int
     users: list
     timeseries: list = field(default_factory=list)
+    holds: int = 0                  # run-ahead holds granted
+    hold_hits: int = 0              # ... that the session's next run arrived within
+    hold_slot_s: float = 0.0        # slot-seconds spent held
+    runahead_warms: int = 0         # next-cell warms issued when a cell ended
 
 
 class Simulator:
@@ -126,6 +137,11 @@ class Simulator:
         self._ps_run: dict = {h: {} for h in self.hosts}     # host -> rid -> [req, session, remaining work]
         self._ps_t: dict = {h: 0.0 for h in self.hosts}
         self._ps_ver: dict = {}                             # rid -> completion-event version
+        self.runahead = RunAhead(cfg.hold_mode, cfg.hold_s, cfg.hold_gap_s, cfg.hold_next_max_s)
+        self.runahead_warms = 0
+        self.holds = 0
+        self.hold_hits = 0
+        self.hold_slot_s = 0.0
 
     # ------------------------------------------------------------------
     # public API used by workloads
@@ -169,6 +185,7 @@ class Simulator:
             occupancy_slot_s=self._occ, evictions=self.evictions,
             prefetch_skipped=self.prefetch_skipped, end_time=self.now,
             events=self.events, users=users, timeseries=self.timeseries,
+            holds=self.holds, hold_hits=self.hold_hits, hold_slot_s=self.hold_slot_s, runahead_warms=self.runahead_warms,
         )
 
     # ------------------------------------------------------------------
@@ -176,18 +193,35 @@ class Simulator:
     # ------------------------------------------------------------------
     def submit(self, req: Request) -> None:
         s = self.session(req.session, req.user)
-        if req.kind == PREFETCH and not self.cfg.prefetch:
+        if req.kind == PREFETCH and not self.cfg.prefetch and not req.runahead:
             req.dropped = True
             return
         if req.attempts == 0:                      # first submission only
             if req.kind == PREFETCH:
-                self._pf(req.user)[1] += 1
-                self._last_pf.setdefault(req.user, set()).add(req.cell.cell_id)
+                if not req.runahead:               # usefulness statistics are about edit prefetches
+                    self._pf(req.user)[1] += 1
+                    self._last_pf.setdefault(req.user, set()).add(req.cell.cell_id)
             else:
                 recent = self._last_pf.pop(req.user, set())
                 if req.cell.cell_id in recent:
                     self._pf(req.user)[0] += 1
                 req.pred_s = float(self.predictor.predict(req.cell, req.user, req.session))
+                if not req.seen:
+                    # what the server observes about the session's rhythm (run-ahead);
+                    # once, at arrival: a request parked behind an eviction comes back here
+                    req.seen = True
+                    if s.status in (BUSY, STARTING, WARMING) and (s.status == BUSY or s.pending_run is not None):
+                        req.gap_before = 0.0
+                    elif s.last_finish is not None:
+                        req.gap_before = self.now - s.last_finish
+                    req.rerun = s.last_hash.get(req.cell.cell_id) == req.cell.code_hash
+        if req.kind == RUN and s.hold_until > self.now:
+            # the run the hold was waiting for
+            if s.has_worker and s.status != EVICTING:
+                req.hold_hit = True
+                self.hold_hits += 1
+            self.hold_slot_s += self.now - s.hold_start
+            s.hold_until = 0.0
         if req.kind == RUN:
             # a run supersedes its session's queued prefetch
             for p in [p for p in self.pending if p.kind == PREFETCH and p.session == req.session]:
@@ -292,7 +326,7 @@ class Simulator:
             reserve=self.cfg.reserve, queued_run_sessions=queued,
             prefetch_stats=self.prefetch_stats,
             interactive_reserve=self.cfg.interactive_reserve,
-            long_threshold_s=self.cfg.long_threshold_s,
+            long_threshold_s=self.cfg.long_threshold_s, victim_order=self.cfg.victim_order,
         )
 
     def _schedule(self) -> None:
@@ -427,7 +461,11 @@ class Simulator:
             s.pending_run = None
             self._run_on_worker(s, pr)
             return
-        self._set_reserved(s)
+        if req.runahead:
+            s.status = IDLE                   # opportunistic warm: no reservation, still a first-class victim
+            s.reserved_at = None
+        else:
+            self._set_reserved(s)
         self._schedule()                      # RESERVED workers are second-class victims
 
     def _set_reserved(self, s: SessionState) -> None:
@@ -544,11 +582,58 @@ class Simulator:
         s.anchor = self.hosts[s.worker_host].clock  # GreedyDual re-anchor on access
         self._usage_add(req.user, req.cell.exec_s)
         self.predictor.observe(req.cell, req.user, req.session, req.cell.exec_s)
+        s.last_finish = self.now
+        s.last_hash[req.cell.cell_id] = req.cell.code_hash
         if s.run_queue:
             nxt = s.run_queue.pop(0)
             self._run_on_worker(s, nxt)
         self.workload.after_run(self, req)
-        self._schedule()                          # an IDLE worker is a new victim
+        if s.status == IDLE:
+            self._maybe_hold(s, req)
+            self._maybe_warm_next(s, req)
+        self._schedule()                          # an IDLE worker is a new victim (unless held)
+
+    # ------------------------------------------------------------------
+    # run-ahead hold
+    # ------------------------------------------------------------------
+    def _maybe_hold(self, s: SessionState, req: Request) -> None:
+        """The cell just ended and the worker is idle: keep it out of the
+        victim list for a moment if the session looks mid-burst."""
+        peek = getattr(self.workload, "peek_next_gap", None)
+        next_gap = peek(self, s.sid) if (peek is not None and self.runahead.mode == "oracle") else None
+        pred_next = None
+        if self.runahead.next_max_s is not None:
+            # the likely next cell: the frontend's hint (the cell below), else this cell again
+            nxt = req.next_hint if req.next_hint is not None else req.cell
+            pred_next = float(self.predictor.predict(nxt, req.user, req.session))
+        h = self.runahead.hold_for(gap=req.gap_before, rerun=req.rerun, next_gap=next_gap, pred_next_s=pred_next)
+        if h <= 0:
+            return
+        s.hold_until = self.now + h
+        s.hold_start = self.now
+        self.holds += 1
+        self.schedule_at(s.hold_until, self._hold_expire, s, s.hold_until)
+
+    def _maybe_warm_next(self, s: SessionState, req: Request) -> None:
+        """Run-triggered prefetch: the cell just ended and its worker is
+        idle, so restore what the frontend's next-cell hint (the cell below)
+        needs onto that worker. Opportunistic: it takes no slot and makes no
+        reservation, the worker stays an ordinary eviction candidate."""
+        if not self.cfg.runahead_warm or req.next_hint is None:
+            return
+        if self._missing_bytes(s, req.next_hint) <= 0:
+            return
+        pre = self.new_request(PREFETCH, req.next_hint, s.sid, req.user, self.now)
+        pre.runahead = True
+        self.runahead_warms += 1
+        self.submit(pre)
+
+    def _hold_expire(self, s: SessionState, stamp: float) -> None:
+        if s.hold_until != stamp:
+            return                                # the run came, or a newer hold replaced this one
+        self.hold_slot_s += self.now - s.hold_start
+        s.hold_until = 0.0
+        self._schedule()                          # the worker is a victim again
 
     # ------------------------------------------------------------------
     # monitoring

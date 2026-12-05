@@ -67,6 +67,13 @@ class Request:
     restore_bytes: int = 0
     host: Optional[str] = None
     pred_s: Optional[float] = None     # predicted execution time at first submission (runs)
+    # run-ahead (runahead.py)
+    gap_before: Optional[float] = None # s since the session's previous cell finished (0 = arrived while busy)
+    rerun: bool = False                # same code as this cell's previous run in the session
+    hold_hit: bool = False             # arrived while its worker was held for it
+    runahead: bool = False             # prefetch issued by the run-ahead rule, not by an edit
+    next_hint: Optional[Cell] = None   # frontend's guess at the session's next GPU cell (the cell below)
+    seen: bool = False                 # the engine has recorded this request's arrival
 
     def __post_init__(self) -> None:
         if self.first_arrival < 0:
@@ -100,6 +107,10 @@ class SessionState:
     pending_run: Optional[Request] = None     # run attached to an in-flight transition
     run_queue: list = field(default_factory=list)   # runs waiting on a BUSY worker
     resident: set = field(default_factory=set)       # state keys restored or computed on the worker
+    hold_until: float = 0.0             # run-ahead: not evictable before this time
+    hold_start: float = 0.0
+    last_finish: Optional[float] = None # when the session's last cell finished
+    last_hash: dict = field(default_factory=dict)   # cell id -> code hash of its last run
 
     @property
     def L(self) -> float:
@@ -177,7 +188,9 @@ class SchedState:
     def __init__(self, *, now: float, hosts: dict, sessions: dict, cost: CostModel,
                  predictor, usage, priority: dict, reserve: int,
                  queued_run_sessions: set, prefetch_stats: dict,
-                 interactive_reserve: int = 0, long_threshold_s: float = 10.0) -> None:
+                 interactive_reserve: int = 0, long_threshold_s: float = 10.0,
+                 victim_order: str = "class") -> None:
+        self.victim_order = victim_order   # "class": IDLE before RESERVED; "recency": least recently active first
         self.now = now
         self.hosts = hosts
         self.sessions = sessions
@@ -222,7 +235,8 @@ class SchedState:
 
     def victims(self, host_id: str) -> list:
         """GreedyDual victim order on a host: keep-warm (IDLE) first by
-        ascending L with LRU tie-break, then RESERVED workers. Memoized:
+        ascending L with LRU tie-break, then RESERVED workers; a worker
+        under a run-ahead hold is not a victim. Memoized:
         a SchedState is built per decision and never mutated during one."""
         cache = self.__dict__.setdefault("_victims_cache", {})
         hit = cache.get(host_id)
@@ -235,10 +249,16 @@ class SchedState:
         idle, reserved = [], []
         for sid in self.hosts[host_id].sessions:
             s = self.sessions[sid]
+            if s.hold_until > self.now:        # run-ahead hold: the session is mid-burst
+                continue
             if s.status == IDLE:
                 idle.append(s)
             elif s.status == RESERVED:
                 reserved.append(s)
+        if self.victim_order == "recency":
+            # one list, least recently active first: a worker reserved by an
+            # edit long ago goes before one whose cell ended a moment ago
+            return sorted(idle + reserved, key=lambda s: (s.last_access, s.L))
         key = lambda s: (s.L, s.last_access)  # noqa: E731
         idle.sort(key=key)
         reserved.sort(key=key)

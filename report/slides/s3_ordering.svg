@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<defs><marker id="ahk" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#1a1a1a"/></marker><marker id="ahb" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#2E75B6"/></marker><marker id="ahg" markerWidth="19" markerHeight="16" refX="16" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L19,8 L0,16 z" fill="#8a8a8a"/></marker><pattern id="hA" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#C0504D" opacity="0.22"/><rect width="4.5" height="11" fill="#C0504D"/></pattern><pattern id="hB" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#D9730D" opacity="0.22"/><rect width="4.5" height="11" fill="#D9730D"/></pattern><pattern id="hC" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#2E9C8F" opacity="0.22"/><rect width="4.5" height="11" fill="#2E9C8F"/></pattern><pattern id="hD" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#7B5EA7" opacity="0.22"/><rect width="4.5" height="11" fill="#7B5EA7"/></pattern><pattern id="hE" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#5B6ABF" opacity="0.22"/><rect width="4.5" height="11" fill="#5B6ABF"/></pattern><pattern id="hF" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#3F8F5A" opacity="0.22"/><rect width="4.5" height="11" fill="#3F8F5A"/></pattern><pattern id="hG" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#A0522D" opacity="0.22"/><rect width="4.5" height="11" fill="#A0522D"/></pattern><pattern id="hkey" width="11" height="11" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#8a8f96" opacity="0.22"/><rect width="4.5" height="11" fill="#8a8f96"/></pattern></defs>
+<rect x="548" y="34" width="46" height="26" rx="5" fill="url(#hkey)"/><text x="606.0" y="55.0" font-size="23" font-weight="400" fill="#555" text-anchor="start" >cold start</text>
+<rect x="748" y="34" width="46" height="26" rx="5" fill="#8a8f96"/><text x="806.0" y="55.0" font-size="23" font-weight="400" fill="#555" text-anchor="start" >predicted run</text>
+<text x="38.0" y="92.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >first</text>
+<line x1="38" y1="106" x2="38" y2="770" stroke="#8a8a8a" stroke-width="3.5" marker-end="url(#ahg)"/>
+<text x="38.0" y="804.0" font-size="22" font-weight="400" fill="#555" text-anchor="middle" >last</text>
+<rect x="76" y="104" width="904" height="112" rx="12" fill="#fff" stroke="#D3D8DE" stroke-width="2"/>
+<circle cx="128" cy="160.0" r="24" fill="#A0522D"/><text x="128.0" y="169.1" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" >G</text>
+<rect x="172" y="137.0" width="56" height="46" rx="6" fill="url(#hG)"/>
+<rect x="231" y="137.0" width="250" height="46" rx="6" fill="#A0522D" opacity="0.88"/>
+<circle cx="511" cy="160.0" r="13" fill="none" stroke="#555" stroke-width="2.5"/><path d="M511,152.0 V160.0 H517" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533.0" y="168.0" font-size="22" font-weight="400" fill="#555" text-anchor="start" >2 min</text>
+<rect x="76" y="244" width="904" height="112" rx="12" fill="#fff" stroke="#D3D8DE" stroke-width="2"/>
+<circle cx="128" cy="300.0" r="24" fill="#5B6ABF"/><text x="128.0" y="309.1" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" >E</text>
+<rect x="172" y="277.0" width="70" height="46" rx="6" fill="#5B6ABF" opacity="0.88"/>
+<text x="262.0" y="308.0" font-size="21" font-weight="400" fill="#555" text-anchor="start" >worker already warm</text>
+<rect x="76" y="384" width="904" height="252" rx="12" fill="#fff" stroke="#D3D8DE" stroke-width="2"/>
+<circle cx="128" cy="440.0" r="24" fill="#D9730D"/><text x="128.0" y="449.1" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" >B</text>
+<rect x="172" y="417.0" width="56" height="46" rx="6" fill="url(#hB)"/>
+<rect x="231" y="417.0" width="110" height="46" rx="6" fill="#D9730D" opacity="0.88"/>
+<text x="361.0" y="448.0" font-size="21" font-weight="400" fill="#555" text-anchor="start" >used 2 GPU-min</text>
+<circle cx="128" cy="580.0" r="24" fill="#7B5EA7"/><text x="128.0" y="589.1" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" >D</text>
+<rect x="172" y="557.0" width="56" height="46" rx="6" fill="url(#hD)"/>
+<rect x="231" y="557.0" width="110" height="46" rx="6" fill="#7B5EA7" opacity="0.88"/>
+<text x="361.0" y="588.0" font-size="21" font-weight="400" fill="#555" text-anchor="start" >used 40 GPU-min</text>
+<rect x="76" y="664" width="904" height="112" rx="12" fill="#fff" stroke="#D3D8DE" stroke-width="2"/>
+<circle cx="128" cy="720.0" r="24" fill="#2E9C8F"/><text x="128.0" y="729.1" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" >C</text>
+<rect x="172" y="697.0" width="56" height="46" rx="6" fill="url(#hC)"/>
+<rect x="164" y="689.0" width="72" height="62" rx="10" fill="none" stroke="#2E75B6" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="254.0" y="728.0" font-size="24" font-weight="700" fill="#2E75B6" text-anchor="start" font-style="italic">prefetch</text>
+<text x="604.0" y="156.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="start" >Waited too long</text><text x="604.0" y="187.0" font-size="22" font-weight="400" fill="#444" text-anchor="start" >so nothing starves</text>
+<text x="604.0" y="296.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="start" >Shortest first</text><text x="604.0" y="327.0" font-size="22" font-weight="400" fill="#444" text-anchor="start" >cold start + predicted run</text>
+<path d="M566,440.0 h14 V580.0 h-14" fill="none" stroke="#8a8a8a" stroke-width="3"/>
+<text x="604.0" y="506.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="start" >Same size?</text><text x="604.0" y="537.0" font-size="22" font-weight="400" fill="#444" text-anchor="start" >lighter user goes first</text>
+<text x="604.0" y="716.0" font-size="28" font-weight="700" fill="#1a1a1a" text-anchor="start" >Prefetches last</text><text x="604.0" y="747.0" font-size="22" font-weight="400" fill="#444" text-anchor="start" >a guess never delays a run</text>
+</svg>

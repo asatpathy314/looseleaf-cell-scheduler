@@ -1,6 +1,8 @@
 """Run one testbed experiment on the local GPU.
 
   python -m testbed.run --policy sjf --users 6 --slots 3 --duration 900 --name sjf_u6
+  python -m testbed.run --workload june --policy aware --gate quiet --users 12 --slots 4 --name june_quiet
+  python -m testbed.run --workload june --policy aware --users 12 --slots 4 --duration 120 --warmup 20 --dry-run
 
 Steps:
  1. build the corpus workload (cells small enough for a shared 4 GB GPU),
@@ -31,7 +33,10 @@ from looseleaf_sim.monitor import request_rows, write_jsonl                     
 from looseleaf_sim.policies import make_policy                                  # noqa: E402
 from looseleaf_sim.predictor import make_predictor                              # noqa: E402
 from looseleaf_sim.prefetch_gate import make_gate                               # noqa: E402
-from looseleaf_sim.workload import CorpusWorkload, load_corpus, make_corpus_profiles  # noqa: E402
+from looseleaf_sim.runahead import HOLD_MODES                                   # noqa: E402
+from looseleaf_sim.workload import (                                            # noqa: E402
+    CorpusWorkload, JuneWorkload, load_corpus, load_june_runs, make_corpus_profiles,
+)
 
 # what the testbed's 4 GB GPU can hold with three slots resident at once
 TESTBED_MAX_PEAK_MB = 350.0
@@ -39,9 +44,10 @@ TESTBED_MAX_RESTORE = 150 * 2**20
 TESTBED_MAX_EXEC_S = 30.0
 
 
-def testbed_cells(path: str) -> list:
-    return [r for r in load_corpus(path, max_peak_mb=TESTBED_MAX_PEAK_MB)
-            if (r.get("restore_bytes") or 0) <= TESTBED_MAX_RESTORE and r["exec_s"] <= TESTBED_MAX_EXEC_S]
+def testbed_cells(path: str, max_peak_mb: float = TESTBED_MAX_PEAK_MB, max_restore: float = TESTBED_MAX_RESTORE,
+                  max_exec_s: float = TESTBED_MAX_EXEC_S) -> list:
+    return [r for r in load_corpus(path, max_peak_mb=max_peak_mb)
+            if (r.get("restore_bytes") or 0) <= max_restore and r["exec_s"] <= max_exec_s]
 
 
 def testbed_profiles(users: int, args) -> list:
@@ -64,7 +70,23 @@ def load_setups(paths: list) -> dict:
 
 def add_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--policy", default="sjf")
-    ap.add_argument("--gate", default="native", choices=("native", "off", "always", "selective"))
+    ap.add_argument("--gate", default="native", choices=("native", "off", "always", "selective", "quiet"))
+    ap.add_argument("--gate-quiet-s", type=float, default=30.0,
+                    help="quiet gate: a prefetch may evict only a worker idle at least this long")
+    ap.add_argument("--workload", default="corpus", choices=("corpus", "june"),
+                    help="june: real notebook rhythm (data/june_runs.jsonl) over the measured cells")
+    ap.add_argument("--june", default=os.path.join(ROOT, "data", "june_runs.jsonl"))
+    ap.add_argument("--p-gpu", type=float, default=1.0, help="june: share of notebook cells that are GPU cells")
+    ap.add_argument("--edit-frac", type=float, default=0.7, help="june: edit-prefetch lead as a share of the gap")
+    ap.add_argument("--client-rtt", type=float, default=0.05, help="june: minimum gap between two runs (s)")
+    ap.add_argument("--hold-mode", default="off", choices=HOLD_MODES, help="run-ahead hold after a cell ends")
+    ap.add_argument("--hold-s", type=float, default=0.25)
+    ap.add_argument("--runahead-warm", action="store_true", help="warm the next-cell hint on the idle worker")
+    ap.add_argument("--victim-order", default="class", choices=("class", "recency"))
+    ap.add_argument("--max-peak-mb", type=float, default=TESTBED_MAX_PEAK_MB,
+                    help="drop cells above this peak GPU memory (350: three slots on a 4 GB GPU)")
+    ap.add_argument("--max-restore-mb", type=float, default=TESTBED_MAX_RESTORE / 2**20)
+    ap.add_argument("--max-exec-s", type=float, default=TESTBED_MAX_EXEC_S)
     ap.add_argument("--predictor", default="hybrid")
     ap.add_argument("--users", type=int, default=6)
     ap.add_argument("--spec-users", type=int, default=0)
@@ -89,41 +111,65 @@ def main(argv=None) -> int:
     add_args(ap)
     ap.add_argument("--name", default=None)
     ap.add_argument("--keep-store", action="store_true")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="no GPU: a fake pool sleeps for the modelled durations (testbed/fake.py)")
     args = ap.parse_args(argv)
 
     cal = json.load(open(args.calibration))
     if args.import_s is None:
         args.import_s = float(cal.get("import_s", 2.7))
     cuda_init = float(cal["measured"]["cuda_init"]["median_s"])
-    name = args.name or f"{args.policy}_{args.gate}_u{args.users}_k{args.slots}_s{args.seed}"
+    name = args.name or (("june_" if args.workload == "june" else "")
+                         + f"{args.policy}_{args.gate}_u{args.users}_k{args.slots}_s{args.seed}")
     out_dir = os.path.join(ROOT, "results", "raw", "testbed", name)
     store = os.path.join(ROOT, "data", "store", name)
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(store, exist_ok=True)
 
-    cells = testbed_cells(args.cells)
+    cells = testbed_cells(args.cells, args.max_peak_mb, args.max_restore_mb * 2**20, args.max_exec_s)
     code = {r["cell_id"]: r["code"] for r in cells}
     setups = load_setups([os.path.join(ROOT, "data", "corpus.jsonl"), os.path.join(ROOT, "data", "corpus_long.jsonl")])
-    profiles = testbed_profiles(args.users, args)
-    wl = CorpusWorkload(cells, profiles, seed=args.seed, prefetch=args.gate != "off")
-    keys = {}
-    for u in profiles:
-        for i, slot in enumerate(wl._templates[u.name]):
-            keys[f"{u.name}:{i}:{slot['tid']}"] = slot["tid"]
+    if args.workload == "june":
+        wl = JuneWorkload(load_june_runs(args.june), cells, args.users, seed=args.seed, prefetch=args.gate != "off",
+                          p_gpu=args.p_gpu, edit_frac=args.edit_frac, client_rtt_s=args.client_rtt,
+                          p_training=args.p_training, p_cold_import=args.p_cold_import, import_s=args.import_s,
+                          n_cells=args.n_cells)
+        profiles = wl.profiles()
+        keys = wl.state_templates()
+    else:
+        profiles = testbed_profiles(args.users, args)
+        wl = CorpusWorkload(cells, profiles, seed=args.seed, prefetch=args.gate != "off")
+        keys = {}
+        for u in profiles:
+            for i, slot in enumerate(wl._templates[u.name]):
+                keys[f"{u.name}:{i}:{slot['tid']}"] = slot["tid"]
 
     def store_path(key: str) -> str:
         return os.path.join(store, key.replace(":", "__") + ".pt")
 
     cfg = SimConfig(hosts=(("h0", args.slots),), cost=CostModel.from_dict(cal), duration_s=args.duration,
-                    warmup_s=args.warmup, prefetch=args.gate != "off", seed=args.seed, monitor_interval_s=1.0)
+                    warmup_s=args.warmup, prefetch=args.gate != "off", seed=args.seed, monitor_interval_s=1.0,
+                    hold_mode=args.hold_mode, hold_s=args.hold_s, runahead_warm=args.runahead_warm,
+                    victim_order=args.victim_order)
     cfg.priorities = {u.name: u.priority for u in profiles}
-    gate = None if args.gate in ("native", "off") else make_gate(args.gate)
+    gate = None if args.gate in ("native", "off") else (
+        make_gate("quiet", min_idle_s=args.gate_quiet_s) if args.gate == "quiet" else make_gate(args.gate))
     policy = make_policy(args.policy, gate=gate)
 
-    from testbed.realtime import RealTimeSimulator, WorkerPool
+    from testbed.realtime import RealTimeSimulator
     done_q: queue.Queue = queue.Queue()
     print(f"[{name}] starting {args.slots} slot workers ...", flush=True)
-    pool = WorkerPool(args.slots, done_q)
+    if args.dry_run:
+        from testbed.fake import FakePool
+        bytes_of = {}
+        for r in cells:
+            bytes_of.setdefault(r["template_id"], int(r.get("restore_bytes") or 0))
+        pool = FakePool(args.slots, done_q, {r["code"]: float(r["exec_s"]) for r in cells}, assign_s=0.05,
+                        restore_s=lambda key: cfg.cost.restore_s(bytes_of.get(keys.get(key), 0), False),
+                        evict_s=cfg.cost.evict_s)
+    else:
+        from testbed.realtime import WorkerPool
+        pool = WorkerPool(args.slots, done_q)
     try:
         t = time.time()
         pending = []

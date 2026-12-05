@@ -47,6 +47,13 @@ python eval/run_testbed.py --quick          # 3-minute smoke run
 python eval/run_testbed.py                  # the matrix: 7 runs x 15 min, ~2 h of GPU time
 python -m testbed.run --policy sjf --users 6 --slots 3 --duration 900 --name sjf_u6
 python -m testbed.report --all              # dashboards + results/testbed_runs.csv
+
+# E12: real notebook rhythm (JuNE) and the quiet prefetch gate, 4 arms per seed
+python eval/run_testbed.py --matrix june --quick --users 16          # 3-minute pilot
+python eval/run_testbed.py --matrix june --users 16 --seeds 0,1 --duration 660 --warmup 60
+python eval/run_testbed.py --matrix june --collect                   # table + paired comparisons
+python eval/e9_validate.py --prefix june_ --rescale                  # simulator vs these runs
+python eval/run_testbed.py --matrix june --dry-run --duration 60 --warmup 10   # plumbing check, no GPU
 python eval/e9_validate.py                  # simulator vs testbed -> results/e9_validation.csv
 python -m pytest -q testbed/test_realtime.py   # the real-time engine with a fake pool (no GPU)
 ```

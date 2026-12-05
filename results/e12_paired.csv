@@ -1,0 +1,1423 @@
+exp,setting,policy,users,arm,baseline,metric,ratio_mean,ratio_ci95
+e12_june_gates,base,default,4.0,off,always,start_mean,1.592834405416977,0.8211494153318569
+e12_june_gates,base,default,4.0,selective,always,start_mean,1.0,0.0
+e12_june_gates,base,default,4.0,quiet 0s,always,start_mean,1.0,0.0
+e12_june_gates,base,default,4.0,quiet 10s,always,start_mean,1.0,0.0
+e12_june_gates,base,default,4.0,quiet 30s,always,start_mean,1.0,0.0
+e12_june_gates,base,default,4.0,quiet 60s,always,start_mean,1.0,0.0
+e12_june_gates,base,default,4.0,quiet 120s,always,start_mean,1.0,0.0
+e12_june_gates,base,default,6.0,off,always,start_mean,1.046255562056725,0.2103787408777267
+e12_june_gates,base,default,6.0,selective,always,start_mean,0.9736145700021718,0.11322536957005498
+e12_june_gates,base,default,6.0,quiet 0s,always,start_mean,0.9736145700021718,0.11322536957005498
+e12_june_gates,base,default,6.0,quiet 10s,always,start_mean,0.9241370660416383,0.04879762052896481
+e12_june_gates,base,default,6.0,quiet 30s,always,start_mean,0.8637922621531434,0.03421475838245567
+e12_june_gates,base,default,6.0,quiet 60s,always,start_mean,0.8703011820089065,0.09196464245631851
+e12_june_gates,base,default,6.0,quiet 120s,always,start_mean,0.8573527692969336,0.07160885882796493
+e12_june_gates,base,default,8.0,off,always,start_mean,1.0910427911006089,0.29753942674260164
+e12_june_gates,base,default,8.0,selective,always,start_mean,0.9712299967686006,0.11275262845668599
+e12_june_gates,base,default,8.0,quiet 0s,always,start_mean,0.9712299967686006,0.11275262845668599
+e12_june_gates,base,default,8.0,quiet 10s,always,start_mean,0.9450235726128493,0.0775863668763636
+e12_june_gates,base,default,8.0,quiet 30s,always,start_mean,0.9352826979420679,0.08454190078048426
+e12_june_gates,base,default,8.0,quiet 60s,always,start_mean,0.936833569503087,0.11672482913455665
+e12_june_gates,base,default,8.0,quiet 120s,always,start_mean,0.9674454035888,0.09082958222584558
+e12_june_gates,base,default,12.0,off,always,start_mean,0.921242449293352,0.11783367892330346
+e12_june_gates,base,default,12.0,selective,always,start_mean,0.9370999294697826,0.12719837172724774
+e12_june_gates,base,default,12.0,quiet 0s,always,start_mean,0.9370999294697826,0.12719837172724774
+e12_june_gates,base,default,12.0,quiet 10s,always,start_mean,0.8829006388373781,0.12321259398678419
+e12_june_gates,base,default,12.0,quiet 30s,always,start_mean,0.8504982414020372,0.09109024388228402
+e12_june_gates,base,default,12.0,quiet 60s,always,start_mean,0.8670365629761287,0.11073295082954324
+e12_june_gates,base,default,12.0,quiet 120s,always,start_mean,0.8498128240187164,0.0945506389068532
+e12_june_gates,base,default,16.0,off,always,start_mean,0.9101697930838177,0.05971414512688322
+e12_june_gates,base,default,16.0,selective,always,start_mean,0.9629505928510967,0.09717374910578706
+e12_june_gates,base,default,16.0,quiet 0s,always,start_mean,0.9629505928510967,0.09717374910578706
+e12_june_gates,base,default,16.0,quiet 10s,always,start_mean,0.9097887202695205,0.0746078492243893
+e12_june_gates,base,default,16.0,quiet 30s,always,start_mean,0.927231928810553,0.09127973758989202
+e12_june_gates,base,default,16.0,quiet 60s,always,start_mean,0.9314028318101037,0.06342132092053068
+e12_june_gates,base,default,16.0,quiet 120s,always,start_mean,0.9236301907680223,0.07606460691763134
+e12_june_gates,base,default,24.0,off,always,start_mean,0.8833001003321914,0.06564069019819754
+e12_june_gates,base,default,24.0,selective,always,start_mean,0.9605126500839466,0.03976199389542799
+e12_june_gates,base,default,24.0,quiet 0s,always,start_mean,0.9533040482116328,0.033806740701957584
+e12_june_gates,base,default,24.0,quiet 10s,always,start_mean,0.916435680804567,0.046481279582534216
+e12_june_gates,base,default,24.0,quiet 30s,always,start_mean,0.9036420533188035,0.06642262948675069
+e12_june_gates,base,default,24.0,quiet 60s,always,start_mean,0.9007479087272754,0.06339853529875385
+e12_june_gates,base,default,24.0,quiet 120s,always,start_mean,0.9007479087272754,0.06339853529875385
+e12_june_gates,base,default,32.0,off,always,start_mean,0.9336900870117117,0.01853647536498344
+e12_june_gates,base,default,32.0,selective,always,start_mean,0.9877544544146979,0.015194318221925308
+e12_june_gates,base,default,32.0,quiet 0s,always,start_mean,0.9877544544146979,0.015194318221925308
+e12_june_gates,base,default,32.0,quiet 10s,always,start_mean,0.9359256423316447,0.011901197933830933
+e12_june_gates,base,default,32.0,quiet 30s,always,start_mean,0.9446004617463817,0.023525933637017455
+e12_june_gates,base,default,32.0,quiet 60s,always,start_mean,0.9446004617463817,0.023525933637017455
+e12_june_gates,base,default,32.0,quiet 120s,always,start_mean,0.9446004617463817,0.023525933637017455
+e12_june_gates,base,fifo,4.0,off,always,start_mean,1.592834405416977,0.8211494153318569
+e12_june_gates,base,fifo,4.0,selective,always,start_mean,1.0,0.0
+e12_june_gates,base,fifo,4.0,quiet 0s,always,start_mean,1.0,0.0
+e12_june_gates,base,fifo,4.0,quiet 10s,always,start_mean,1.0,0.0
+e12_june_gates,base,fifo,4.0,quiet 30s,always,start_mean,1.0,0.0
+e12_june_gates,base,fifo,4.0,quiet 60s,always,start_mean,1.0,0.0
+e12_june_gates,base,fifo,4.0,quiet 120s,always,start_mean,1.0,0.0
+e12_june_gates,base,fifo,6.0,off,always,start_mean,1.056628420145114,0.18867552991241482
+e12_june_gates,base,fifo,6.0,selective,always,start_mean,1.0698662160302383,0.14645639411323177
+e12_june_gates,base,fifo,6.0,quiet 0s,always,start_mean,1.0707327568119236,0.14544797207857393
+e12_june_gates,base,fifo,6.0,quiet 10s,always,start_mean,0.9007898736547624,0.10611248681949711
+e12_june_gates,base,fifo,6.0,quiet 30s,always,start_mean,0.8233460298523205,0.046820521588619934
+e12_june_gates,base,fifo,6.0,quiet 60s,always,start_mean,0.888768028703549,0.08784930111375401
+e12_june_gates,base,fifo,6.0,quiet 120s,always,start_mean,0.9090187410475105,0.09980355836097485
+e12_june_gates,base,fifo,8.0,off,always,start_mean,1.0814142242267626,0.31354868461063035
+e12_june_gates,base,fifo,8.0,selective,always,start_mean,1.1003634201325132,0.06790162022628557
+e12_june_gates,base,fifo,8.0,quiet 0s,always,start_mean,1.0851501144306641,0.06245710697013456
+e12_june_gates,base,fifo,8.0,quiet 10s,always,start_mean,0.9250348890016122,0.06943999581784913
+e12_june_gates,base,fifo,8.0,quiet 30s,always,start_mean,0.920029025528542,0.06913016162196803
+e12_june_gates,base,fifo,8.0,quiet 60s,always,start_mean,0.9020227212892861,0.08138568767200148
+e12_june_gates,base,fifo,8.0,quiet 120s,always,start_mean,0.9053778259613751,0.022772747542204416
+e12_june_gates,base,fifo,12.0,off,always,start_mean,0.9591636202564731,0.11080137325136717
+e12_june_gates,base,fifo,12.0,selective,always,start_mean,1.056264518811681,0.0852262238800628
+e12_june_gates,base,fifo,12.0,quiet 0s,always,start_mean,1.0676064866414652,0.06280581213330681
+e12_june_gates,base,fifo,12.0,quiet 10s,always,start_mean,0.9022466215420687,0.08258066802458394
+e12_june_gates,base,fifo,12.0,quiet 30s,always,start_mean,0.8605943117061272,0.09436614039751125
+e12_june_gates,base,fifo,12.0,quiet 60s,always,start_mean,0.8521211900560364,0.062279990705497376
+e12_june_gates,base,fifo,12.0,quiet 120s,always,start_mean,0.8636872769854221,0.08336433870081708
+e12_june_gates,base,fifo,16.0,off,always,start_mean,0.9135572399340992,0.06902072253619908
+e12_june_gates,base,fifo,16.0,selective,always,start_mean,0.9565184267720998,0.030751319564275733
+e12_june_gates,base,fifo,16.0,quiet 0s,always,start_mean,0.9927830815642398,0.09704848706983522
+e12_june_gates,base,fifo,16.0,quiet 10s,always,start_mean,0.8624002678068342,0.08413716321314268
+e12_june_gates,base,fifo,16.0,quiet 30s,always,start_mean,0.9103521139559936,0.1361379755593602
+e12_june_gates,base,fifo,16.0,quiet 60s,always,start_mean,0.8884401646449724,0.1418746757193133
+e12_june_gates,base,fifo,16.0,quiet 120s,always,start_mean,0.8842831872113848,0.14563693455605287
+e12_june_gates,base,fifo,24.0,off,always,start_mean,0.8693276789809736,0.052882676232129874
+e12_june_gates,base,fifo,24.0,selective,always,start_mean,0.963005001454686,0.040334733100652644
+e12_june_gates,base,fifo,24.0,quiet 0s,always,start_mean,1.0098254462373624,0.04250738074126011
+e12_june_gates,base,fifo,24.0,quiet 10s,always,start_mean,0.8657274252962432,0.07358496652176323
+e12_june_gates,base,fifo,24.0,quiet 30s,always,start_mean,0.8589833789371303,0.051973501269005185
+e12_june_gates,base,fifo,24.0,quiet 60s,always,start_mean,0.86349864951254,0.052954544091191554
+e12_june_gates,base,fifo,24.0,quiet 120s,always,start_mean,0.86349864951254,0.052954544091191554
+e12_june_gates,base,fifo,32.0,off,always,start_mean,0.8992552542009827,0.029296106311921834
+e12_june_gates,base,fifo,32.0,selective,always,start_mean,0.9385932452780452,0.03783892962716616
+e12_june_gates,base,fifo,32.0,quiet 0s,always,start_mean,1.0094150838311329,0.01642217284329718
+e12_june_gates,base,fifo,32.0,quiet 10s,always,start_mean,0.8868446947044877,0.011742160769154481
+e12_june_gates,base,fifo,32.0,quiet 30s,always,start_mean,0.8932714146602627,0.032189334897476815
+e12_june_gates,base,fifo,32.0,quiet 60s,always,start_mean,0.8932714146602627,0.032189334897476815
+e12_june_gates,base,fifo,32.0,quiet 120s,always,start_mean,0.8932714146602627,0.032189334897476815
+e12_june_gates,base,aware,4.0,off,always,start_mean,1.592834405416977,0.8211494153318569
+e12_june_gates,base,aware,4.0,selective,always,start_mean,1.0,0.0
+e12_june_gates,base,aware,4.0,quiet 0s,always,start_mean,1.0,0.0
+e12_june_gates,base,aware,4.0,quiet 10s,always,start_mean,1.0,0.0
+e12_june_gates,base,aware,4.0,quiet 30s,always,start_mean,1.0,0.0
+e12_june_gates,base,aware,4.0,quiet 60s,always,start_mean,1.0,0.0
+e12_june_gates,base,aware,4.0,quiet 120s,always,start_mean,1.0,0.0
+e12_june_gates,base,aware,6.0,off,always,start_mean,1.056197684674109,0.18913020463219002
+e12_june_gates,base,aware,6.0,selective,always,start_mean,1.1007497469106942,0.12247735643584466
+e12_june_gates,base,aware,6.0,quiet 0s,always,start_mean,1.1007497469106942,0.12247735643584466
+e12_june_gates,base,aware,6.0,quiet 10s,always,start_mean,0.9219124537634729,0.10479076655359261
+e12_june_gates,base,aware,6.0,quiet 30s,always,start_mean,0.8358528160526635,0.11259959764808276
+e12_june_gates,base,aware,6.0,quiet 60s,always,start_mean,0.8900333071025234,0.09543560725152972
+e12_june_gates,base,aware,6.0,quiet 120s,always,start_mean,0.9161246087509285,0.09634770554495423
+e12_june_gates,base,aware,8.0,off,always,start_mean,1.1313927253379075,0.2918645885942668
+e12_june_gates,base,aware,8.0,selective,always,start_mean,1.0949306660889797,0.0724237839909537
+e12_june_gates,base,aware,8.0,quiet 0s,always,start_mean,1.0949306660889797,0.0724237839909537
+e12_june_gates,base,aware,8.0,quiet 10s,always,start_mean,0.9548516711580461,0.10766036847955776
+e12_june_gates,base,aware,8.0,quiet 30s,always,start_mean,0.9257102913241898,0.08767235123617925
+e12_june_gates,base,aware,8.0,quiet 60s,always,start_mean,0.9166276028961556,0.08482627528206911
+e12_june_gates,base,aware,8.0,quiet 120s,always,start_mean,0.9260383280268712,0.09145110942497685
+e12_june_gates,base,aware,12.0,off,always,start_mean,0.9722489498735907,0.14878362440477472
+e12_june_gates,base,aware,12.0,selective,always,start_mean,1.0910480615878022,0.08462748875373606
+e12_june_gates,base,aware,12.0,quiet 0s,always,start_mean,1.0910480615878022,0.08462748875373606
+e12_june_gates,base,aware,12.0,quiet 10s,always,start_mean,0.9384605127437808,0.04261089755789859
+e12_june_gates,base,aware,12.0,quiet 30s,always,start_mean,0.8998056285343337,0.04798631665526523
+e12_june_gates,base,aware,12.0,quiet 60s,always,start_mean,0.8905647360578473,0.05758463076848272
+e12_june_gates,base,aware,12.0,quiet 120s,always,start_mean,0.9059587849588467,0.08354724458466294
+e12_june_gates,base,aware,16.0,off,always,start_mean,0.9318428150933258,0.09393056845903561
+e12_june_gates,base,aware,16.0,selective,always,start_mean,1.0252521600507984,0.0620244028971924
+e12_june_gates,base,aware,16.0,quiet 0s,always,start_mean,1.0252521600507984,0.0620244028971924
+e12_june_gates,base,aware,16.0,quiet 10s,always,start_mean,0.8845314258888066,0.08082201023779477
+e12_june_gates,base,aware,16.0,quiet 30s,always,start_mean,0.8844526227467453,0.10837777334883851
+e12_june_gates,base,aware,16.0,quiet 60s,always,start_mean,0.8772493614088548,0.09546906019791367
+e12_june_gates,base,aware,16.0,quiet 120s,always,start_mean,0.8780359347134393,0.10443233953362208
+e12_june_gates,base,aware,24.0,off,always,start_mean,0.9260955082268703,0.031054285204746315
+e12_june_gates,base,aware,24.0,selective,always,start_mean,1.0392824874220046,0.08028810119093907
+e12_june_gates,base,aware,24.0,quiet 0s,always,start_mean,1.0392824874220046,0.08028810119093907
+e12_june_gates,base,aware,24.0,quiet 10s,always,start_mean,0.9489587879300551,0.0675543959327078
+e12_june_gates,base,aware,24.0,quiet 30s,always,start_mean,0.9304874134682122,0.059250020289722045
+e12_june_gates,base,aware,24.0,quiet 60s,always,start_mean,0.9459598820162001,0.050376619635566465
+e12_june_gates,base,aware,24.0,quiet 120s,always,start_mean,0.9459598820162001,0.050376619635566465
+e12_june_gates,base,aware,32.0,off,always,start_mean,0.9825337517762952,0.026873311801899145
+e12_june_gates,base,aware,32.0,selective,always,start_mean,0.9921359160945503,0.025624540614010847
+e12_june_gates,base,aware,32.0,quiet 0s,always,start_mean,0.9921359160945503,0.025624540614010847
+e12_june_gates,base,aware,32.0,quiet 10s,always,start_mean,0.992980439589366,0.010413574061589562
+e12_june_gates,base,aware,32.0,quiet 30s,always,start_mean,0.9829784831793698,0.012215854334531704
+e12_june_gates,base,aware,32.0,quiet 60s,always,start_mean,0.9829784831793698,0.012215854334531704
+e12_june_gates,base,aware,32.0,quiet 120s,always,start_mean,0.9829784831793698,0.012215854334531704
+e12_june_gates,base,default,4.0,off,always,start_p95,,
+e12_june_gates,base,default,4.0,selective,always,start_p95,,
+e12_june_gates,base,default,4.0,quiet 0s,always,start_p95,,
+e12_june_gates,base,default,4.0,quiet 10s,always,start_p95,,
+e12_june_gates,base,default,4.0,quiet 30s,always,start_p95,,
+e12_june_gates,base,default,4.0,quiet 60s,always,start_p95,,
+e12_june_gates,base,default,4.0,quiet 120s,always,start_p95,,
+e12_june_gates,base,default,6.0,off,always,start_p95,1.0271176568964573,0.05875628149714577
+e12_june_gates,base,default,6.0,selective,always,start_p95,0.9842066811898882,0.043782946439403066
+e12_june_gates,base,default,6.0,quiet 0s,always,start_p95,0.9842066811898882,0.043782946439403066
+e12_june_gates,base,default,6.0,quiet 10s,always,start_p95,0.9717576233046815,0.04673342210581484
+e12_june_gates,base,default,6.0,quiet 30s,always,start_p95,0.9874638531446495,0.03196134173126237
+e12_june_gates,base,default,6.0,quiet 60s,always,start_p95,0.9866055204554062,0.03139216033531229
+e12_june_gates,base,default,6.0,quiet 120s,always,start_p95,0.9823398421482988,0.031246636763654998
+e12_june_gates,base,default,8.0,off,always,start_p95,1.0328162619692498,0.03779095751913565
+e12_june_gates,base,default,8.0,selective,always,start_p95,1.0114334377752865,0.037701971860272354
+e12_june_gates,base,default,8.0,quiet 0s,always,start_p95,1.0114334377752865,0.037701971860272354
+e12_june_gates,base,default,8.0,quiet 10s,always,start_p95,0.9973231072321551,0.007431054320726589
+e12_june_gates,base,default,8.0,quiet 30s,always,start_p95,0.9910545787022403,0.013172618146139646
+e12_june_gates,base,default,8.0,quiet 60s,always,start_p95,0.9931236600913331,0.012157604855316358
+e12_june_gates,base,default,8.0,quiet 120s,always,start_p95,0.9958005528583354,0.011657665262450618
+e12_june_gates,base,default,12.0,off,always,start_p95,0.7952944303213341,0.4879317572666434
+e12_june_gates,base,default,12.0,selective,always,start_p95,0.7957068695410265,0.4886520066955344
+e12_june_gates,base,default,12.0,quiet 0s,always,start_p95,0.7957068695410265,0.4886520066955344
+e12_june_gates,base,default,12.0,quiet 10s,always,start_p95,0.7957056463777221,0.48865102152210577
+e12_june_gates,base,default,12.0,quiet 30s,always,start_p95,0.7903106005054968,0.48471429918106906
+e12_june_gates,base,default,12.0,quiet 60s,always,start_p95,0.7918468300996379,0.48592775484686324
+e12_june_gates,base,default,12.0,quiet 120s,always,start_p95,0.7903106005062199,0.4847142991815599
+e12_june_gates,base,default,16.0,off,always,start_p95,0.8977628799287574,0.11879890286168872
+e12_june_gates,base,default,16.0,selective,always,start_p95,0.9235291800757468,0.12699921892230168
+e12_june_gates,base,default,16.0,quiet 0s,always,start_p95,0.9235291800757468,0.12699921892230168
+e12_june_gates,base,default,16.0,quiet 10s,always,start_p95,0.864855146015468,0.2538559159894548
+e12_june_gates,base,default,16.0,quiet 30s,always,start_p95,0.9223277017186492,0.12581025115729716
+e12_june_gates,base,default,16.0,quiet 60s,always,start_p95,0.9195531089652718,0.13293395550617546
+e12_june_gates,base,default,16.0,quiet 120s,always,start_p95,0.9232234363698198,0.12676823156531417
+e12_june_gates,base,default,24.0,off,always,start_p95,0.9960663873303298,0.002830483976350613
+e12_june_gates,base,default,24.0,selective,always,start_p95,1.0132997315412147,0.04063462694871297
+e12_june_gates,base,default,24.0,quiet 0s,always,start_p95,1.013092143467622,0.040761797483764795
+e12_june_gates,base,default,24.0,quiet 10s,always,start_p95,0.9968716992698232,0.001837042499034104
+e12_june_gates,base,default,24.0,quiet 30s,always,start_p95,0.996851125002425,0.0031100353098882493
+e12_june_gates,base,default,24.0,quiet 60s,always,start_p95,0.9968439485227878,0.0031047252388599193
+e12_june_gates,base,default,24.0,quiet 120s,always,start_p95,0.9968439485227878,0.0031047252388599193
+e12_june_gates,base,default,32.0,off,always,start_p95,0.9581499538528764,0.07032650386858995
+e12_june_gates,base,default,32.0,selective,always,start_p95,0.9805081493850288,0.054082736891253945
+e12_june_gates,base,default,32.0,quiet 0s,always,start_p95,0.9805081493850288,0.054082736891253945
+e12_june_gates,base,default,32.0,quiet 10s,always,start_p95,0.9750008399599587,0.05361787113943552
+e12_june_gates,base,default,32.0,quiet 30s,always,start_p95,0.9800087105538738,0.05549479761655992
+e12_june_gates,base,default,32.0,quiet 60s,always,start_p95,0.9800087105538738,0.05549479761655992
+e12_june_gates,base,default,32.0,quiet 120s,always,start_p95,0.9800087105538738,0.05549479761655992
+e12_june_gates,base,fifo,4.0,off,always,start_p95,,
+e12_june_gates,base,fifo,4.0,selective,always,start_p95,,
+e12_june_gates,base,fifo,4.0,quiet 0s,always,start_p95,,
+e12_june_gates,base,fifo,4.0,quiet 10s,always,start_p95,,
+e12_june_gates,base,fifo,4.0,quiet 30s,always,start_p95,,
+e12_june_gates,base,fifo,4.0,quiet 60s,always,start_p95,,
+e12_june_gates,base,fifo,4.0,quiet 120s,always,start_p95,,
+e12_june_gates,base,fifo,6.0,off,always,start_p95,1.0446952312034365,0.07600974674875609
+e12_june_gates,base,fifo,6.0,selective,always,start_p95,1.021522622424094,0.04603652824048663
+e12_june_gates,base,fifo,6.0,quiet 0s,always,start_p95,1.0223680394030947,0.04532946674577991
+e12_june_gates,base,fifo,6.0,quiet 10s,always,start_p95,0.9733015257263856,0.03818968388672273
+e12_june_gates,base,fifo,6.0,quiet 30s,always,start_p95,0.9733015257275964,0.03818968388810713
+e12_june_gates,base,fifo,6.0,quiet 60s,always,start_p95,0.9825768357858348,0.030213782737441942
+e12_june_gates,base,fifo,6.0,quiet 120s,always,start_p95,0.9891772767807622,0.027385779942481082
+e12_june_gates,base,fifo,8.0,off,always,start_p95,1.0017622257259293,0.07301923799957896
+e12_june_gates,base,fifo,8.0,selective,always,start_p95,1.4508963674443618,1.2220527820233866
+e12_june_gates,base,fifo,8.0,quiet 0s,always,start_p95,1.4734663604957867,1.205008990922072
+e12_june_gates,base,fifo,8.0,quiet 10s,always,start_p95,0.9614334474730366,0.04904471507014943
+e12_june_gates,base,fifo,8.0,quiet 30s,always,start_p95,0.9608162303984343,0.04950250814749953
+e12_june_gates,base,fifo,8.0,quiet 60s,always,start_p95,0.9587184834174721,0.06304968662426357
+e12_june_gates,base,fifo,8.0,quiet 120s,always,start_p95,0.95813933763137,0.04584283578873899
+e12_june_gates,base,fifo,12.0,off,always,start_p95,0.9331505008526113,0.32136080045022697
+e12_june_gates,base,fifo,12.0,selective,always,start_p95,1.0644354133974399,0.09548092973219163
+e12_june_gates,base,fifo,12.0,quiet 0s,always,start_p95,1.1977761031897134,0.3158545184275916
+e12_june_gates,base,fifo,12.0,quiet 10s,always,start_p95,0.8878827998748762,0.330668869094123
+e12_june_gates,base,fifo,12.0,quiet 30s,always,start_p95,0.8229324469981766,0.23696750101916592
+e12_june_gates,base,fifo,12.0,quiet 60s,always,start_p95,0.8026295164978027,0.1831988521247729
+e12_june_gates,base,fifo,12.0,quiet 120s,always,start_p95,0.8165782148012506,0.21203400302209288
+e12_june_gates,base,fifo,16.0,off,always,start_p95,0.9949746138609955,0.13465826205450077
+e12_june_gates,base,fifo,16.0,selective,always,start_p95,0.9498087777744683,0.09697124152740362
+e12_june_gates,base,fifo,16.0,quiet 0s,always,start_p95,0.9548182278458951,0.09384265082356887
+e12_june_gates,base,fifo,16.0,quiet 10s,always,start_p95,0.9248828587253957,0.133502130733621
+e12_june_gates,base,fifo,16.0,quiet 30s,always,start_p95,0.9902042972016964,0.05083577659441988
+e12_june_gates,base,fifo,16.0,quiet 60s,always,start_p95,0.9953153399333431,0.0612430447859517
+e12_june_gates,base,fifo,16.0,quiet 120s,always,start_p95,0.995315339933408,0.06124304478595004
+e12_june_gates,base,fifo,24.0,off,always,start_p95,0.9379367723525911,0.08548424238182167
+e12_june_gates,base,fifo,24.0,selective,always,start_p95,0.9320271685107295,0.06618579443314593
+e12_june_gates,base,fifo,24.0,quiet 0s,always,start_p95,0.9886704467956505,0.07427259329083426
+e12_june_gates,base,fifo,24.0,quiet 10s,always,start_p95,0.915089794023799,0.11246164592704287
+e12_june_gates,base,fifo,24.0,quiet 30s,always,start_p95,0.9317357899809344,0.08889386705387345
+e12_june_gates,base,fifo,24.0,quiet 60s,always,start_p95,0.925699471385242,0.08666580372222035
+e12_june_gates,base,fifo,24.0,quiet 120s,always,start_p95,0.925699471385242,0.08666580372222035
+e12_june_gates,base,fifo,32.0,off,always,start_p95,0.9636058331650055,0.07837891689857149
+e12_june_gates,base,fifo,32.0,selective,always,start_p95,0.9838724507701884,0.06603658088908332
+e12_june_gates,base,fifo,32.0,quiet 0s,always,start_p95,0.9861954304924554,0.027310464796091803
+e12_june_gates,base,fifo,32.0,quiet 10s,always,start_p95,0.9536043092077431,0.0631154145016636
+e12_june_gates,base,fifo,32.0,quiet 30s,always,start_p95,0.9742020044171762,0.05122740308071831
+e12_june_gates,base,fifo,32.0,quiet 60s,always,start_p95,0.9742020044171762,0.05122740308071831
+e12_june_gates,base,fifo,32.0,quiet 120s,always,start_p95,0.9742020044171762,0.05122740308071831
+e12_june_gates,base,aware,4.0,off,always,start_p95,,
+e12_june_gates,base,aware,4.0,selective,always,start_p95,,
+e12_june_gates,base,aware,4.0,quiet 0s,always,start_p95,,
+e12_june_gates,base,aware,4.0,quiet 10s,always,start_p95,,
+e12_june_gates,base,aware,4.0,quiet 30s,always,start_p95,,
+e12_june_gates,base,aware,4.0,quiet 60s,always,start_p95,,
+e12_june_gates,base,aware,4.0,quiet 120s,always,start_p95,,
+e12_june_gates,base,aware,6.0,off,always,start_p95,1.0446952312034365,0.07600974674875609
+e12_june_gates,base,aware,6.0,selective,always,start_p95,1.0231199959661665,0.044794610653400256
+e12_june_gates,base,aware,6.0,quiet 0s,always,start_p95,1.0231199959661665,0.044794610653400256
+e12_june_gates,base,aware,6.0,quiet 10s,always,start_p95,0.9775843022167157,0.04021934812121288
+e12_june_gates,base,aware,6.0,quiet 30s,always,start_p95,0.9733715165145294,0.038269510642083115
+e12_june_gates,base,aware,6.0,quiet 60s,always,start_p95,0.9826812919375852,0.04279130403475198
+e12_june_gates,base,aware,6.0,quiet 120s,always,start_p95,0.988423131248123,0.026891701065590586
+e12_june_gates,base,aware,8.0,off,always,start_p95,1.0166591624998913,0.040282286223280776
+e12_june_gates,base,aware,8.0,selective,always,start_p95,1.0413502360926408,0.084749741081722
+e12_june_gates,base,aware,8.0,quiet 0s,always,start_p95,1.0413502360926408,0.084749741081722
+e12_june_gates,base,aware,8.0,quiet 10s,always,start_p95,0.9772869180447339,0.03222434335795494
+e12_june_gates,base,aware,8.0,quiet 30s,always,start_p95,0.9736534914787628,0.028673375383910998
+e12_june_gates,base,aware,8.0,quiet 60s,always,start_p95,0.9736534914794623,0.028673375385149347
+e12_june_gates,base,aware,8.0,quiet 120s,always,start_p95,0.9648396496169701,0.049377266365780985
+e12_june_gates,base,aware,12.0,off,always,start_p95,0.8086916320331717,0.24745232991903635
+e12_june_gates,base,aware,12.0,selective,always,start_p95,1.095557883613537,0.20130680918015936
+e12_june_gates,base,aware,12.0,quiet 0s,always,start_p95,1.095557883613537,0.20130680918015936
+e12_june_gates,base,aware,12.0,quiet 10s,always,start_p95,0.9442675079455929,0.10823229319426649
+e12_june_gates,base,aware,12.0,quiet 30s,always,start_p95,0.8588770348035775,0.16105038377298742
+e12_june_gates,base,aware,12.0,quiet 60s,always,start_p95,0.8267829239721834,0.23265759202847994
+e12_june_gates,base,aware,12.0,quiet 120s,always,start_p95,0.8632998729199622,0.22692589187355186
+e12_june_gates,base,aware,16.0,off,always,start_p95,0.9639132632853533,0.06134659350171095
+e12_june_gates,base,aware,16.0,selective,always,start_p95,1.0231083491675252,0.10547319381578803
+e12_june_gates,base,aware,16.0,quiet 0s,always,start_p95,1.0231083491675252,0.10547319381578803
+e12_june_gates,base,aware,16.0,quiet 10s,always,start_p95,0.9686322970749831,0.05300317279212939
+e12_june_gates,base,aware,16.0,quiet 30s,always,start_p95,0.9537623948113753,0.07766781210251857
+e12_june_gates,base,aware,16.0,quiet 60s,always,start_p95,0.9773092996451608,0.04822798910171768
+e12_june_gates,base,aware,16.0,quiet 120s,always,start_p95,0.9408169114424549,0.11027947728588489
+e12_june_gates,base,aware,24.0,off,always,start_p95,0.9577411711281953,0.03624479290185028
+e12_june_gates,base,aware,24.0,selective,always,start_p95,1.0169445269400827,0.069382643239202
+e12_june_gates,base,aware,24.0,quiet 0s,always,start_p95,1.0169445269400827,0.069382643239202
+e12_june_gates,base,aware,24.0,quiet 10s,always,start_p95,0.9963236168908454,0.0693862175988153
+e12_june_gates,base,aware,24.0,quiet 30s,always,start_p95,0.9798235392826887,0.053849378861353256
+e12_june_gates,base,aware,24.0,quiet 60s,always,start_p95,0.9930548341659178,0.0717403095465957
+e12_june_gates,base,aware,24.0,quiet 120s,always,start_p95,0.9930548341659178,0.0717403095465957
+e12_june_gates,base,aware,32.0,off,always,start_p95,0.9963569012255489,0.09972200879815765
+e12_june_gates,base,aware,32.0,selective,always,start_p95,0.9855755106398268,0.08253678719258674
+e12_june_gates,base,aware,32.0,quiet 0s,always,start_p95,0.9855755106398268,0.08253678719258674
+e12_june_gates,base,aware,32.0,quiet 10s,always,start_p95,1.0214973879448945,0.06686617802985483
+e12_june_gates,base,aware,32.0,quiet 30s,always,start_p95,1.0035712617656491,0.05435092390430001
+e12_june_gates,base,aware,32.0,quiet 60s,always,start_p95,1.0035712617656491,0.05435092390430001
+e12_june_gates,base,aware,32.0,quiet 120s,always,start_p95,1.0035712617656491,0.05435092390430001
+e12_june_gates,base,default,4.0,off,always,evictions,,
+e12_june_gates,base,default,4.0,selective,always,evictions,,
+e12_june_gates,base,default,4.0,quiet 0s,always,evictions,,
+e12_june_gates,base,default,4.0,quiet 10s,always,evictions,,
+e12_june_gates,base,default,4.0,quiet 30s,always,evictions,,
+e12_june_gates,base,default,4.0,quiet 60s,always,evictions,,
+e12_june_gates,base,default,4.0,quiet 120s,always,evictions,,
+e12_june_gates,base,default,6.0,off,always,evictions,0.6894497722019416,0.10952931865993429
+e12_june_gates,base,default,6.0,selective,always,evictions,0.8989752820493015,0.050097324606661164
+e12_june_gates,base,default,6.0,quiet 0s,always,evictions,0.8989752820493015,0.050097324606661164
+e12_june_gates,base,default,6.0,quiet 10s,always,evictions,0.6411240829581377,0.04705998603060088
+e12_june_gates,base,default,6.0,quiet 30s,always,evictions,0.5817853304853676,0.051281099642409574
+e12_june_gates,base,default,6.0,quiet 60s,always,evictions,0.5534645385488413,0.035642239105846595
+e12_june_gates,base,default,6.0,quiet 120s,always,evictions,0.5408119254553161,0.043250499653865425
+e12_june_gates,base,default,8.0,off,always,evictions,0.6428026525973759,0.06223510703073341
+e12_june_gates,base,default,8.0,selective,always,evictions,0.8462604055611498,0.02709441495874582
+e12_june_gates,base,default,8.0,quiet 0s,always,evictions,0.8462604055611498,0.02709441495874582
+e12_june_gates,base,default,8.0,quiet 10s,always,evictions,0.5909900672221615,0.022497041496546563
+e12_june_gates,base,default,8.0,quiet 30s,always,evictions,0.5424513326075734,0.020536644127272748
+e12_june_gates,base,default,8.0,quiet 60s,always,evictions,0.5410093702650423,0.029366934780969012
+e12_june_gates,base,default,8.0,quiet 120s,always,evictions,0.5258412388094242,0.026535982406260004
+e12_june_gates,base,default,12.0,off,always,evictions,0.6186246375482681,0.010704237957332757
+e12_june_gates,base,default,12.0,selective,always,evictions,0.8469712265622947,0.014981620880290699
+e12_june_gates,base,default,12.0,quiet 0s,always,evictions,0.8469712265622947,0.014981620880290699
+e12_june_gates,base,default,12.0,quiet 10s,always,evictions,0.5851808306830172,0.0128007171734135
+e12_june_gates,base,default,12.0,quiet 30s,always,evictions,0.5521773214008645,0.024275621614940245
+e12_june_gates,base,default,12.0,quiet 60s,always,evictions,0.5506100297550566,0.022360136632830305
+e12_june_gates,base,default,12.0,quiet 120s,always,evictions,0.5455453237258949,0.017582588610053865
+e12_june_gates,base,default,16.0,off,always,evictions,0.6344989902483419,0.009643963263128255
+e12_june_gates,base,default,16.0,selective,always,evictions,0.8567333628768186,0.014840777703624203
+e12_june_gates,base,default,16.0,quiet 0s,always,evictions,0.8567333628768186,0.014840777703624203
+e12_june_gates,base,default,16.0,quiet 10s,always,evictions,0.6099762512948158,0.016306471236847694
+e12_june_gates,base,default,16.0,quiet 30s,always,evictions,0.5889080882974114,0.015999069466494036
+e12_june_gates,base,default,16.0,quiet 60s,always,evictions,0.5872949614726104,0.017169372264581692
+e12_june_gates,base,default,16.0,quiet 120s,always,evictions,0.5874287077443486,0.01697539847469084
+e12_june_gates,base,default,24.0,off,always,evictions,0.6988296873567049,0.014652889606317977
+e12_june_gates,base,default,24.0,selective,always,evictions,0.904096266235122,0.011111322668251463
+e12_june_gates,base,default,24.0,quiet 0s,always,evictions,0.9078533865841706,0.008236887461568605
+e12_june_gates,base,default,24.0,quiet 10s,always,evictions,0.679070210069941,0.015243952305301258
+e12_june_gates,base,default,24.0,quiet 30s,always,evictions,0.6748122406541845,0.017375686932512093
+e12_june_gates,base,default,24.0,quiet 60s,always,evictions,0.6738064653005962,0.016188848229397687
+e12_june_gates,base,default,24.0,quiet 120s,always,evictions,0.6738064653005962,0.016188848229397687
+e12_june_gates,base,default,32.0,off,always,evictions,0.7699809533303673,0.02380542709450802
+e12_june_gates,base,default,32.0,selective,always,evictions,0.9383107678183901,0.013842654730135115
+e12_june_gates,base,default,32.0,quiet 0s,always,evictions,0.9383107678183901,0.013842654730135115
+e12_june_gates,base,default,32.0,quiet 10s,always,evictions,0.766782356387945,0.021487960787649796
+e12_june_gates,base,default,32.0,quiet 30s,always,evictions,0.7625045003596316,0.022769510956831957
+e12_june_gates,base,default,32.0,quiet 60s,always,evictions,0.7625045003596316,0.022769510956831957
+e12_june_gates,base,default,32.0,quiet 120s,always,evictions,0.7625045003596316,0.022769510956831957
+e12_june_gates,base,fifo,4.0,off,always,evictions,,
+e12_june_gates,base,fifo,4.0,selective,always,evictions,,
+e12_june_gates,base,fifo,4.0,quiet 0s,always,evictions,,
+e12_june_gates,base,fifo,4.0,quiet 10s,always,evictions,,
+e12_june_gates,base,fifo,4.0,quiet 30s,always,evictions,,
+e12_june_gates,base,fifo,4.0,quiet 60s,always,evictions,,
+e12_june_gates,base,fifo,4.0,quiet 120s,always,evictions,,
+e12_june_gates,base,fifo,6.0,off,always,evictions,0.6825790259541307,0.11027630471828959
+e12_june_gates,base,fifo,6.0,selective,always,evictions,1.0809062210535036,0.023957710260256115
+e12_june_gates,base,fifo,6.0,quiet 0s,always,evictions,1.0848962459911593,0.018808938987931133
+e12_june_gates,base,fifo,6.0,quiet 10s,always,evictions,0.7712934907737413,0.05650138419905076
+e12_june_gates,base,fifo,6.0,quiet 30s,always,evictions,0.6284113539889482,0.04581647199465566
+e12_june_gates,base,fifo,6.0,quiet 60s,always,evictions,0.5851381643826421,0.05201073454869757
+e12_june_gates,base,fifo,6.0,quiet 120s,always,evictions,0.5641194769686402,0.0496964401510033
+e12_june_gates,base,fifo,8.0,off,always,evictions,0.6392755772377172,0.06911927406596712
+e12_june_gates,base,fifo,8.0,selective,always,evictions,1.0686741795277015,0.03315322644116976
+e12_june_gates,base,fifo,8.0,quiet 0s,always,evictions,1.07192036754978,0.035371508137436364
+e12_june_gates,base,fifo,8.0,quiet 10s,always,evictions,0.7193737771746342,0.03139850604765023
+e12_june_gates,base,fifo,8.0,quiet 30s,always,evictions,0.5905997639077992,0.04131063475867167
+e12_june_gates,base,fifo,8.0,quiet 60s,always,evictions,0.5400696767750222,0.019791451124709973
+e12_june_gates,base,fifo,8.0,quiet 120s,always,evictions,0.5301603349407598,0.021119785332489666
+e12_june_gates,base,fifo,12.0,off,always,evictions,0.5935544549297024,0.010237035075151923
+e12_june_gates,base,fifo,12.0,selective,always,evictions,1.0558655122528742,0.02131981710880011
+e12_june_gates,base,fifo,12.0,quiet 0s,always,evictions,1.0631380471167886,0.026771379920698793
+e12_june_gates,base,fifo,12.0,quiet 10s,always,evictions,0.6484025842980821,0.024650882508600865
+e12_june_gates,base,fifo,12.0,quiet 30s,always,evictions,0.5555940742344573,0.01324587845360594
+e12_june_gates,base,fifo,12.0,quiet 60s,always,evictions,0.5346857073549767,0.022767862299038363
+e12_june_gates,base,fifo,12.0,quiet 120s,always,evictions,0.5392504974993025,0.017363776716937878
+e12_june_gates,base,fifo,16.0,off,always,evictions,0.6060119126707388,0.017180910482947877
+e12_june_gates,base,fifo,16.0,selective,always,evictions,1.0347320818469308,0.00811949106460464
+e12_june_gates,base,fifo,16.0,quiet 0s,always,evictions,1.0304353291973374,0.020922949009217495
+e12_june_gates,base,fifo,16.0,quiet 10s,always,evictions,0.6221947936100044,0.01600312694876176
+e12_june_gates,base,fifo,16.0,quiet 30s,always,evictions,0.5749501411535771,0.025514617741769958
+e12_june_gates,base,fifo,16.0,quiet 60s,always,evictions,0.5634945070276048,0.03514883531918487
+e12_june_gates,base,fifo,16.0,quiet 120s,always,evictions,0.5639604421222112,0.034412500837193286
+e12_june_gates,base,fifo,24.0,off,always,evictions,0.6383625096957589,0.015773509425151423
+e12_june_gates,base,fifo,24.0,selective,always,evictions,0.9929989849315806,0.012177588164907707
+e12_june_gates,base,fifo,24.0,quiet 0s,always,evictions,1.018495624334843,0.013981278906647292
+e12_june_gates,base,fifo,24.0,quiet 10s,always,evictions,0.6422838941058362,0.015444805672257863
+e12_june_gates,base,fifo,24.0,quiet 30s,always,evictions,0.6289562567396734,0.020062945680201852
+e12_june_gates,base,fifo,24.0,quiet 60s,always,evictions,0.6278146190843705,0.020083024010927316
+e12_june_gates,base,fifo,24.0,quiet 120s,always,evictions,0.6278146190843705,0.020083024010927316
+e12_june_gates,base,fifo,32.0,off,always,evictions,0.7224618253165049,0.029152458306498295
+e12_june_gates,base,fifo,32.0,selective,always,evictions,0.897407201412662,0.021946656543592666
+e12_june_gates,base,fifo,32.0,quiet 0s,always,evictions,0.9985746599535975,0.005521808243871245
+e12_june_gates,base,fifo,32.0,quiet 10s,always,evictions,0.7207251319796735,0.035686377935134364
+e12_june_gates,base,fifo,32.0,quiet 30s,always,evictions,0.7170281256547562,0.02832089006173001
+e12_june_gates,base,fifo,32.0,quiet 60s,always,evictions,0.7170152149324013,0.028332616804036714
+e12_june_gates,base,fifo,32.0,quiet 120s,always,evictions,0.7170152149324013,0.028332616804036714
+e12_june_gates,base,aware,4.0,off,always,evictions,,
+e12_june_gates,base,aware,4.0,selective,always,evictions,,
+e12_june_gates,base,aware,4.0,quiet 0s,always,evictions,,
+e12_june_gates,base,aware,4.0,quiet 10s,always,evictions,,
+e12_june_gates,base,aware,4.0,quiet 30s,always,evictions,,
+e12_june_gates,base,aware,4.0,quiet 60s,always,evictions,,
+e12_june_gates,base,aware,4.0,quiet 120s,always,evictions,,
+e12_june_gates,base,aware,6.0,off,always,evictions,0.6768136340810154,0.12078658395491997
+e12_june_gates,base,aware,6.0,selective,always,evictions,1.0756445011334748,0.040989205008763144
+e12_june_gates,base,aware,6.0,quiet 0s,always,evictions,1.0756445011334748,0.040989205008763144
+e12_june_gates,base,aware,6.0,quiet 10s,always,evictions,0.7662986181906131,0.06877086073806667
+e12_june_gates,base,aware,6.0,quiet 30s,always,evictions,0.6149741258252908,0.05223461766074809
+e12_june_gates,base,aware,6.0,quiet 60s,always,evictions,0.5716842970948773,0.04818599927739044
+e12_june_gates,base,aware,6.0,quiet 120s,always,evictions,0.5608472439259427,0.055477061235361315
+e12_june_gates,base,aware,8.0,off,always,evictions,0.6501806922147776,0.05375857671901487
+e12_june_gates,base,aware,8.0,selective,always,evictions,1.0925282217936465,0.02329102610014246
+e12_june_gates,base,aware,8.0,quiet 0s,always,evictions,1.0925282217936465,0.02329102610014246
+e12_june_gates,base,aware,8.0,quiet 10s,always,evictions,0.7181568079601354,0.03705066492407418
+e12_june_gates,base,aware,8.0,quiet 30s,always,evictions,0.5826189641137286,0.030916096761498913
+e12_june_gates,base,aware,8.0,quiet 60s,always,evictions,0.5405606936175407,0.021764806386891645
+e12_june_gates,base,aware,8.0,quiet 120s,always,evictions,0.5298656095686024,0.015732812634513458
+e12_june_gates,base,aware,12.0,off,always,evictions,0.5959664623194464,0.01892416047560776
+e12_june_gates,base,aware,12.0,selective,always,evictions,1.0724277394109791,0.022135720769849956
+e12_june_gates,base,aware,12.0,quiet 0s,always,evictions,1.0724277394109791,0.022135720769849956
+e12_june_gates,base,aware,12.0,quiet 10s,always,evictions,0.6267203597892852,0.015113185536806748
+e12_june_gates,base,aware,12.0,quiet 30s,always,evictions,0.5535843909865688,0.013821808087118637
+e12_june_gates,base,aware,12.0,quiet 60s,always,evictions,0.5371449596199438,0.023879265728015416
+e12_june_gates,base,aware,12.0,quiet 120s,always,evictions,0.5387383995088543,0.030059109445644248
+e12_june_gates,base,aware,16.0,off,always,evictions,0.6142569339771103,0.01338950229799153
+e12_june_gates,base,aware,16.0,selective,always,evictions,1.0424586590995957,0.01213530431191961
+e12_june_gates,base,aware,16.0,quiet 0s,always,evictions,1.0424586590995957,0.01213530431191961
+e12_june_gates,base,aware,16.0,quiet 10s,always,evictions,0.6195575702337651,0.016817629277711854
+e12_june_gates,base,aware,16.0,quiet 30s,always,evictions,0.576036447376456,0.026059180174881656
+e12_june_gates,base,aware,16.0,quiet 60s,always,evictions,0.5733786728118848,0.020238911270453196
+e12_june_gates,base,aware,16.0,quiet 120s,always,evictions,0.5733588728648449,0.023209549104393414
+e12_june_gates,base,aware,24.0,off,always,evictions,0.6730781941760353,0.034854004353137596
+e12_june_gates,base,aware,24.0,selective,always,evictions,1.013997134800365,0.009991082604180055
+e12_june_gates,base,aware,24.0,quiet 0s,always,evictions,1.013997134800365,0.009991082604180055
+e12_june_gates,base,aware,24.0,quiet 10s,always,evictions,0.6728936901751166,0.03528310413813146
+e12_june_gates,base,aware,24.0,quiet 30s,always,evictions,0.66334184454175,0.032930784777647416
+e12_june_gates,base,aware,24.0,quiet 60s,always,evictions,0.664091035856516,0.03526008671578634
+e12_june_gates,base,aware,24.0,quiet 120s,always,evictions,0.664091035856516,0.03526008671578634
+e12_june_gates,base,aware,32.0,off,always,evictions,0.8462166195669332,0.0683537288429302
+e12_june_gates,base,aware,32.0,selective,always,evictions,0.9952193241311674,0.011693520994883997
+e12_june_gates,base,aware,32.0,quiet 0s,always,evictions,0.9952193241311674,0.011693520994883997
+e12_june_gates,base,aware,32.0,quiet 10s,always,evictions,0.8411707788856401,0.0731322455334854
+e12_june_gates,base,aware,32.0,quiet 30s,always,evictions,0.8438639896308029,0.07302455916699227
+e12_june_gates,base,aware,32.0,quiet 60s,always,evictions,0.8438504054427977,0.07303873938055533
+e12_june_gates,base,aware,32.0,quiet 120s,always,evictions,0.8438504054427977,0.07303873938055533
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,16.0,off,always,start_mean,1.1325002589680992,0.15117272707828397
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,16.0,selective,always,start_mean,1.0812134572766545,0.11268595498553623
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,16.0,quiet 30s,always,start_mean,0.9401618394684099,0.06912324801373178
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,32.0,off,always,start_mean,0.956190936612812,0.06765804321355923
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,32.0,selective,always,start_mean,1.0133791529701612,0.06255730393279721
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,32.0,quiet 30s,always,start_mean,0.8828689226729616,0.04520215202409297
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,48.0,off,always,start_mean,0.8307455664049005,0.046720187814564426
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,48.0,selective,always,start_mean,0.909044515462688,0.02908106504475881
+e12_june_gate_sens,2 hosts x 4 GPUs,fifo,48.0,quiet 30s,always,start_mean,0.8204306146504047,0.042069672155305125
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,16.0,off,always,start_mean,1.1336913312844692,0.0870574074936779
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,16.0,selective,always,start_mean,1.115975882772981,0.10761713413586832
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,16.0,quiet 30s,always,start_mean,0.8936752387625466,0.07506995506766698
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,32.0,off,always,start_mean,0.9787460906938671,0.033311093186842215
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,32.0,selective,always,start_mean,1.0531871539078934,0.04148190906053802
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,32.0,quiet 30s,always,start_mean,0.9166049154840336,0.039171351679499804
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,48.0,off,always,start_mean,0.8972947146587916,0.0358653615133266
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,48.0,selective,always,start_mean,0.9869417392530156,0.033126787244115614
+e12_june_gate_sens,2 hosts x 4 GPUs,aware,48.0,quiet 30s,always,start_mean,0.9080975498910266,0.0632949219206112
+e12_june_gate_sens,35% GPU cells,fifo,16.0,off,always,start_mean,1.1025742670799432,0.08019288503471987
+e12_june_gate_sens,35% GPU cells,fifo,16.0,selective,always,start_mean,1.0093783002081957,0.05776682191539377
+e12_june_gate_sens,35% GPU cells,fifo,16.0,quiet 30s,always,start_mean,0.9488138165099358,0.044523516908130244
+e12_june_gate_sens,35% GPU cells,fifo,32.0,off,always,start_mean,0.9394870744064072,0.11161147892310472
+e12_june_gate_sens,35% GPU cells,fifo,32.0,selective,always,start_mean,0.942983673094024,0.06489884761862724
+e12_june_gate_sens,35% GPU cells,fifo,32.0,quiet 30s,always,start_mean,0.9112782850544731,0.08446229362894227
+e12_june_gate_sens,35% GPU cells,fifo,48.0,off,always,start_mean,0.8477076003115339,0.05205360770764606
+e12_june_gate_sens,35% GPU cells,fifo,48.0,selective,always,start_mean,0.9350641797310215,0.05008209730447477
+e12_june_gate_sens,35% GPU cells,fifo,48.0,quiet 30s,always,start_mean,0.8536839377360519,0.06743133199462913
+e12_june_gate_sens,35% GPU cells,aware,16.0,off,always,start_mean,1.098494658392686,0.08601556878707622
+e12_june_gate_sens,35% GPU cells,aware,16.0,selective,always,start_mean,1.0114979244821822,0.07555592793983047
+e12_june_gate_sens,35% GPU cells,aware,16.0,quiet 30s,always,start_mean,0.9824732834663947,0.09006727709873658
+e12_june_gate_sens,35% GPU cells,aware,32.0,off,always,start_mean,0.9981964079041618,0.06787269035004563
+e12_june_gate_sens,35% GPU cells,aware,32.0,selective,always,start_mean,1.0256854420812762,0.04670159496073725
+e12_june_gate_sens,35% GPU cells,aware,32.0,quiet 30s,always,start_mean,0.9259238208541655,0.05385563351284402
+e12_june_gate_sens,35% GPU cells,aware,48.0,off,always,start_mean,0.9333998873468803,0.02991984648008954
+e12_june_gate_sens,35% GPU cells,aware,48.0,selective,always,start_mean,0.9949107894628613,0.06673690100730714
+e12_june_gate_sens,35% GPU cells,aware,48.0,quiet 30s,always,start_mean,0.9526052391131831,0.038807459684840166
+e12_june_gate_sens,8 GPUs,fifo,16.0,off,always,start_mean,1.1749372496487707,0.13373291594541442
+e12_june_gate_sens,8 GPUs,fifo,16.0,selective,always,start_mean,1.0921362308106082,0.08187098362646951
+e12_june_gate_sens,8 GPUs,fifo,16.0,quiet 30s,always,start_mean,0.915479586358849,0.039791676524938514
+e12_june_gate_sens,8 GPUs,fifo,32.0,off,always,start_mean,0.9827158146747497,0.04509623938258278
+e12_june_gate_sens,8 GPUs,fifo,32.0,selective,always,start_mean,1.0653160379980207,0.02397194479136033
+e12_june_gate_sens,8 GPUs,fifo,32.0,quiet 30s,always,start_mean,0.8629930660388603,0.04053063235959642
+e12_june_gate_sens,8 GPUs,fifo,48.0,off,always,start_mean,0.8282388529189809,0.04438421236619977
+e12_june_gate_sens,8 GPUs,fifo,48.0,selective,always,start_mean,0.9089214943483546,0.033140704064593754
+e12_june_gate_sens,8 GPUs,fifo,48.0,quiet 30s,always,start_mean,0.8160234085248268,0.05149590503233872
+e12_june_gate_sens,8 GPUs,aware,16.0,off,always,start_mean,1.1756622791946616,0.13350204822423728
+e12_june_gate_sens,8 GPUs,aware,16.0,selective,always,start_mean,1.1062108868837908,0.08898842519329654
+e12_june_gate_sens,8 GPUs,aware,16.0,quiet 30s,always,start_mean,0.8923958575402304,0.10298323190124489
+e12_june_gate_sens,8 GPUs,aware,32.0,off,always,start_mean,0.9961868795550919,0.059561855116762825
+e12_june_gate_sens,8 GPUs,aware,32.0,selective,always,start_mean,1.0613912714871605,0.07074759362327271
+e12_june_gate_sens,8 GPUs,aware,32.0,quiet 30s,always,start_mean,0.8900264909367396,0.034297199263238036
+e12_june_gate_sens,8 GPUs,aware,48.0,off,always,start_mean,0.9133005551077881,0.029085325558482072
+e12_june_gate_sens,8 GPUs,aware,48.0,selective,always,start_mean,0.9854485759913976,0.041362158746495
+e12_june_gate_sens,8 GPUs,aware,48.0,quiet 30s,always,start_mean,0.8717312435510275,0.0384403897804041
+e12_june_gate_sens,edit window = whole gap,fifo,8.0,off,always,start_mean,0.9456956445841541,0.17839485460524865
+e12_june_gate_sens,edit window = whole gap,fifo,8.0,selective,always,start_mean,0.9804865579857525,0.035841717649011624
+e12_june_gate_sens,edit window = whole gap,fifo,8.0,quiet 30s,always,start_mean,0.9873892458833613,0.062405470483247495
+e12_june_gate_sens,edit window = whole gap,fifo,16.0,off,always,start_mean,0.954139127727584,0.05592490503271998
+e12_june_gate_sens,edit window = whole gap,fifo,16.0,selective,always,start_mean,1.025917918117106,0.03392884690936696
+e12_june_gate_sens,edit window = whole gap,fifo,16.0,quiet 30s,always,start_mean,0.9630084951357943,0.06193840585762044
+e12_june_gate_sens,edit window = whole gap,fifo,24.0,off,always,start_mean,0.8514526250449641,0.043486605617812125
+e12_june_gate_sens,edit window = whole gap,fifo,24.0,selective,always,start_mean,0.9443767772544271,0.04393094842156128
+e12_june_gate_sens,edit window = whole gap,fifo,24.0,quiet 30s,always,start_mean,0.8831631463098617,0.0473068325135881
+e12_june_gate_sens,edit window = whole gap,aware,8.0,off,always,start_mean,0.9817023893953325,0.13646777856424328
+e12_june_gate_sens,edit window = whole gap,aware,8.0,selective,always,start_mean,0.9881668669157397,0.042754452743470964
+e12_june_gate_sens,edit window = whole gap,aware,8.0,quiet 30s,always,start_mean,1.0145283091696835,0.06127194429297828
+e12_june_gate_sens,edit window = whole gap,aware,16.0,off,always,start_mean,0.9653571233155654,0.04686277013316144
+e12_june_gate_sens,edit window = whole gap,aware,16.0,selective,always,start_mean,1.052730062598021,0.07523924580408639
+e12_june_gate_sens,edit window = whole gap,aware,16.0,quiet 30s,always,start_mean,0.9940251949073321,0.028458091893084143
+e12_june_gate_sens,edit window = whole gap,aware,24.0,off,always,start_mean,0.9158820372484131,0.08135662324846978
+e12_june_gate_sens,edit window = whole gap,aware,24.0,selective,always,start_mean,0.9765831163800612,0.04398189068404066
+e12_june_gate_sens,edit window = whole gap,aware,24.0,quiet 30s,always,start_mean,0.9286706353252946,0.07529684558973844
+e12_june_gate_sens,edit window x0.5,fifo,8.0,off,always,start_mean,1.5041870130669406,0.6386079537701176
+e12_june_gate_sens,edit window x0.5,fifo,8.0,selective,always,start_mean,1.0689637108236352,0.05616482212438
+e12_june_gate_sens,edit window x0.5,fifo,8.0,quiet 30s,always,start_mean,1.2103309495485532,0.2442917581123339
+e12_june_gate_sens,edit window x0.5,fifo,16.0,off,always,start_mean,1.0244867900931396,0.08607509844574095
+e12_june_gate_sens,edit window x0.5,fifo,16.0,selective,always,start_mean,1.0025786148482656,0.07396446526414653
+e12_june_gate_sens,edit window x0.5,fifo,16.0,quiet 30s,always,start_mean,0.9954243338371878,0.09158605769491684
+e12_june_gate_sens,edit window x0.5,fifo,24.0,off,always,start_mean,0.9041531188564302,0.035948250793965277
+e12_june_gate_sens,edit window x0.5,fifo,24.0,selective,always,start_mean,0.9987041880519432,0.05360940399263138
+e12_june_gate_sens,edit window x0.5,fifo,24.0,quiet 30s,always,start_mean,0.9095441848842551,0.060973689568890516
+e12_june_gate_sens,edit window x0.5,aware,8.0,off,always,start_mean,1.5252384375764805,0.6123466871360762
+e12_june_gate_sens,edit window x0.5,aware,8.0,selective,always,start_mean,1.0493431781017284,0.09597740239032988
+e12_june_gate_sens,edit window x0.5,aware,8.0,quiet 30s,always,start_mean,1.2425378063505963,0.31151910200979244
+e12_june_gate_sens,edit window x0.5,aware,16.0,off,always,start_mean,1.0059580227969553,0.04861063035565513
+e12_june_gate_sens,edit window x0.5,aware,16.0,selective,always,start_mean,1.029415170047122,0.07137631046478846
+e12_june_gate_sens,edit window x0.5,aware,16.0,quiet 30s,always,start_mean,0.9410732507210822,0.05796021107899222
+e12_june_gate_sens,edit window x0.5,aware,24.0,off,always,start_mean,0.9451754851257788,0.046480863235653695
+e12_june_gate_sens,edit window x0.5,aware,24.0,selective,always,start_mean,1.0031838172182468,0.02155931949126241
+e12_june_gate_sens,edit window x0.5,aware,24.0,quiet 30s,always,start_mean,0.9435940978718236,0.0332998699594395
+e12_june_gate_sens,state x17,fifo,8.0,off,always,start_mean,1.0450830513651173,0.1583639637518898
+e12_june_gate_sens,state x17,fifo,8.0,selective,always,start_mean,1.1004938960686008,0.090932120310292
+e12_june_gate_sens,state x17,fifo,8.0,quiet 30s,always,start_mean,0.9061457650325562,0.06685636283790362
+e12_june_gate_sens,state x17,fifo,16.0,off,always,start_mean,0.8697246676396047,0.08976556939859692
+e12_june_gate_sens,state x17,fifo,16.0,selective,always,start_mean,1.0041054385830626,0.07948907637638082
+e12_june_gate_sens,state x17,fifo,16.0,quiet 30s,always,start_mean,0.8467923066688231,0.07567431142905823
+e12_june_gate_sens,state x17,fifo,24.0,off,always,start_mean,0.827487381108152,0.027196586944288312
+e12_june_gate_sens,state x17,fifo,24.0,selective,always,start_mean,0.8999790944679912,0.026803502706765066
+e12_june_gate_sens,state x17,fifo,24.0,quiet 30s,always,start_mean,0.8047373985210534,0.034831311980236285
+e12_june_gate_sens,state x17,aware,8.0,off,always,start_mean,1.0608075351309618,0.16162743106756763
+e12_june_gate_sens,state x17,aware,8.0,selective,always,start_mean,1.1335411793227201,0.08218542674061573
+e12_june_gate_sens,state x17,aware,8.0,quiet 30s,always,start_mean,0.91332795122367,0.08727997796251773
+e12_june_gate_sens,state x17,aware,16.0,off,always,start_mean,0.8986488155409507,0.09314724476956139
+e12_june_gate_sens,state x17,aware,16.0,selective,always,start_mean,1.056676915176388,0.07301942334195032
+e12_june_gate_sens,state x17,aware,16.0,quiet 30s,always,start_mean,0.8743767009824067,0.11081167038935198
+e12_june_gate_sens,state x17,aware,24.0,off,always,start_mean,0.9203306268868149,0.05634095972212964
+e12_june_gate_sens,state x17,aware,24.0,selective,always,start_mean,1.035630109820975,0.03720621461827079
+e12_june_gate_sens,state x17,aware,24.0,quiet 30s,always,start_mean,0.9369874557064207,0.0651512108915634
+e12_june_gate_sens,state x5,fifo,8.0,off,always,start_mean,1.073474571550222,0.20187819165250995
+e12_june_gate_sens,state x5,fifo,8.0,selective,always,start_mean,1.0924347218760095,0.03163380956621496
+e12_june_gate_sens,state x5,fifo,8.0,quiet 30s,always,start_mean,0.9204052395665034,0.09279846126848519
+e12_june_gate_sens,state x5,fifo,16.0,off,always,start_mean,0.955557286620446,0.06609986390068673
+e12_june_gate_sens,state x5,fifo,16.0,selective,always,start_mean,1.013404891413187,0.058736074754583846
+e12_june_gate_sens,state x5,fifo,16.0,quiet 30s,always,start_mean,0.9068486029564011,0.08988766591548521
+e12_june_gate_sens,state x5,fifo,24.0,off,always,start_mean,0.8649115196271098,0.06686102019223561
+e12_june_gate_sens,state x5,fifo,24.0,selective,always,start_mean,0.9593763283397655,0.030788584994780543
+e12_june_gate_sens,state x5,fifo,24.0,quiet 30s,always,start_mean,0.8646250563613427,0.059942970104192535
+e12_june_gate_sens,state x5,aware,8.0,off,always,start_mean,1.0841980521381234,0.17754288330231693
+e12_june_gate_sens,state x5,aware,8.0,selective,always,start_mean,1.106275429991816,0.08087079990635875
+e12_june_gate_sens,state x5,aware,8.0,quiet 30s,always,start_mean,0.926165690173949,0.07699285388038295
+e12_june_gate_sens,state x5,aware,16.0,off,always,start_mean,0.94578034004811,0.08976323626876903
+e12_june_gate_sens,state x5,aware,16.0,selective,always,start_mean,1.0166581152882919,0.0627669686237711
+e12_june_gate_sens,state x5,aware,16.0,quiet 30s,always,start_mean,0.9069335976102902,0.054789127225084555
+e12_june_gate_sens,state x5,aware,24.0,off,always,start_mean,0.9277674954638497,0.02108921795629289
+e12_june_gate_sens,state x5,aware,24.0,selective,always,start_mean,1.0379158385761085,0.028127964305332535
+e12_june_gate_sens,state x5,aware,24.0,quiet 30s,always,start_mean,0.9190590208171819,0.02307451935957135
+e12_june_load,base,fifo,8.0,native,default,start_mean,0.8963171982319948,0.11542955961476367
+e12_june_load,base,sjf,8.0,native,default,start_mean,0.8717835308234305,0.12497242875452858
+e12_june_load,base,fair,8.0,native,default,start_mean,0.8818602578760542,0.10789446151937754
+e12_june_load,base,aware,8.0,native,default,start_mean,0.9527608459042074,0.1892363645311585
+e12_june_load,base,default+quiet,8.0,quiet 30s,default,start_mean,0.9352826979420679,0.08454190078048426
+e12_june_load,base,sjf+quiet,8.0,quiet 30s,default,start_mean,0.8043996008525605,0.09736390707822065
+e12_june_load,base,aware+quiet,8.0,quiet 30s,default,start_mean,0.8009438131653575,0.11583457034459542
+e12_june_load,base,fifo,12.0,native,default,start_mean,0.7704445411482016,0.10085442361932868
+e12_june_load,base,sjf,12.0,native,default,start_mean,0.7642755874192639,0.11341882392187246
+e12_june_load,base,fair,12.0,native,default,start_mean,0.7647267718448862,0.10433605833577966
+e12_june_load,base,aware,12.0,native,default,start_mean,0.778841281971537,0.14922550147316832
+e12_june_load,base,default+quiet,12.0,quiet 30s,default,start_mean,0.8504982414020372,0.09109024388228402
+e12_june_load,base,sjf+quiet,12.0,quiet 30s,default,start_mean,0.6528844377886188,0.12551230958171947
+e12_june_load,base,aware+quiet,12.0,quiet 30s,default,start_mean,0.643632497213546,0.12853540744748512
+e12_june_load,base,fifo,16.0,native,default,start_mean,0.7117091662442196,0.11128256882636842
+e12_june_load,base,sjf,16.0,native,default,start_mean,0.6330683867434237,0.1162443503659163
+e12_june_load,base,fair,16.0,native,default,start_mean,0.6846608552727291,0.078076249352952
+e12_june_load,base,aware,16.0,native,default,start_mean,0.6626402033737788,0.09303355367379033
+e12_june_load,base,default+quiet,16.0,quiet 30s,default,start_mean,0.927231928810553,0.09127973758989202
+e12_june_load,base,sjf+quiet,16.0,quiet 30s,default,start_mean,0.5801660585250163,0.1157471835139494
+e12_june_load,base,aware+quiet,16.0,quiet 30s,default,start_mean,0.5707965309870082,0.09285966950591547
+e12_june_load,base,fifo,20.0,native,default,start_mean,0.6941904751434376,0.07666166486409752
+e12_june_load,base,sjf,20.0,native,default,start_mean,0.620228075776972,0.10816387012905465
+e12_june_load,base,fair,20.0,native,default,start_mean,0.6599542884972559,0.07621186998622895
+e12_june_load,base,aware,20.0,native,default,start_mean,0.6131229041680427,0.08175671278528007
+e12_june_load,base,default+quiet,20.0,quiet 30s,default,start_mean,0.9335546735448261,0.0721955659656393
+e12_june_load,base,sjf+quiet,20.0,quiet 30s,default,start_mean,0.5602154395679599,0.060624272077236065
+e12_june_load,base,aware+quiet,20.0,quiet 30s,default,start_mean,0.5330697252374861,0.07161889664156978
+e12_june_load,base,fifo,24.0,native,default,start_mean,0.6986749364254241,0.1054657052617261
+e12_june_load,base,sjf,24.0,native,default,start_mean,0.6158683621493919,0.1030320822726507
+e12_june_load,base,fair,24.0,native,default,start_mean,0.6731596017060507,0.09938702406387748
+e12_june_load,base,aware,24.0,native,default,start_mean,0.5759878535361468,0.10472573059357122
+e12_june_load,base,default+quiet,24.0,quiet 30s,default,start_mean,0.9036420533188035,0.06642262948675069
+e12_june_load,base,sjf+quiet,24.0,quiet 30s,default,start_mean,0.5198239875213432,0.03718356819238936
+e12_june_load,base,aware+quiet,24.0,quiet 30s,default,start_mean,0.5133837497702993,0.05534874144634044
+e12_june_load,base,fifo,28.0,native,default,start_mean,0.772705601552893,0.058986430748085975
+e12_june_load,base,sjf,28.0,native,default,start_mean,0.6544300701746144,0.06444760754266407
+e12_june_load,base,fair,28.0,native,default,start_mean,0.6773456411771465,0.06397874991458541
+e12_june_load,base,aware,28.0,native,default,start_mean,0.5893654655864177,0.04926751750248269
+e12_june_load,base,default+quiet,28.0,quiet 30s,default,start_mean,0.9342249398339252,0.05128387498883503
+e12_june_load,base,sjf+quiet,28.0,quiet 30s,default,start_mean,0.5700908180116212,0.04443109996031773
+e12_june_load,base,aware+quiet,28.0,quiet 30s,default,start_mean,0.5519728873816648,0.04926010964093692
+e12_june_load,base,fifo,32.0,native,default,start_mean,0.8586151026738307,0.04894145891520668
+e12_june_load,base,sjf,32.0,native,default,start_mean,0.7118892000883295,0.0938699169853213
+e12_june_load,base,fair,32.0,native,default,start_mean,0.7165277839632649,0.11858075261117496
+e12_june_load,base,aware,32.0,native,default,start_mean,0.5992825504869386,0.07127198457610294
+e12_june_load,base,default+quiet,32.0,quiet 30s,default,start_mean,0.9446004617463817,0.023525933637017455
+e12_june_load,base,sjf+quiet,32.0,quiet 30s,default,start_mean,0.6236117945044284,0.07197193043699973
+e12_june_load,base,aware+quiet,32.0,quiet 30s,default,start_mean,0.594254808132361,0.07609426084261546
+e12_june_load,base,fifo,8.0,native,default,start_p95,1.0415332908984491,0.05364048561089577
+e12_june_load,base,sjf,8.0,native,default,start_p95,1.01563288491736,0.03213385010971024
+e12_june_load,base,fair,8.0,native,default,start_p95,1.0405841733165686,0.05355652705994516
+e12_june_load,base,aware,8.0,native,default,start_p95,1.06809229383967,0.11393575090120404
+e12_june_load,base,default+quiet,8.0,quiet 30s,default,start_p95,0.9910545787022403,0.013172618146139646
+e12_june_load,base,sjf+quiet,8.0,quiet 30s,default,start_p95,1.0003697231744828,0.014310894834237932
+e12_june_load,base,aware+quiet,8.0,quiet 30s,default,start_p95,0.9973231072320152,0.007431054320629492
+e12_june_load,base,fifo,12.0,native,default,start_p95,1.0808360985566838,0.9655145865048156
+e12_june_load,base,sjf,12.0,native,default,start_p95,1.1551912456073312,1.070099511604291
+e12_june_load,base,fair,12.0,native,default,start_p95,1.1888919410838934,1.2484801285279807
+e12_june_load,base,aware,12.0,native,default,start_p95,1.1228576585066046,1.1642559914818778
+e12_june_load,base,default+quiet,12.0,quiet 30s,default,start_p95,0.7903106005054968,0.48471429918106906
+e12_june_load,base,sjf+quiet,12.0,quiet 30s,default,start_p95,0.8422972424274546,0.7614458019624293
+e12_june_load,base,aware+quiet,12.0,quiet 30s,default,start_p95,0.8642360734218881,0.7368602604852508
+e12_june_load,base,fifo,16.0,native,default,start_p95,0.7180733753351001,0.14971667636972696
+e12_june_load,base,sjf,16.0,native,default,start_p95,0.6630063627566974,0.22405832417267682
+e12_june_load,base,fair,16.0,native,default,start_p95,0.678243660661678,0.2050182172317129
+e12_june_load,base,aware,16.0,native,default,start_p95,0.6886851130745676,0.19899441943045515
+e12_june_load,base,default+quiet,16.0,quiet 30s,default,start_p95,0.9223277017186492,0.12581025115729716
+e12_june_load,base,sjf+quiet,16.0,quiet 30s,default,start_p95,0.636369483237061,0.26429969727681074
+e12_june_load,base,aware+quiet,16.0,quiet 30s,default,start_p95,0.6512736681601037,0.23885387766201244
+e12_june_load,base,fifo,20.0,native,default,start_p95,0.6537751945400613,0.1704862539172279
+e12_june_load,base,sjf,20.0,native,default,start_p95,0.5477283550153841,0.19112120301245206
+e12_june_load,base,fair,20.0,native,default,start_p95,0.5772881606948257,0.17361208251400598
+e12_june_load,base,aware,20.0,native,default,start_p95,0.5389102367662119,0.19164853997123937
+e12_june_load,base,default+quiet,20.0,quiet 30s,default,start_p95,1.072673990670495,0.2817504647394604
+e12_june_load,base,sjf+quiet,20.0,quiet 30s,default,start_p95,0.5257214176402598,0.18692773884363809
+e12_june_load,base,aware+quiet,20.0,quiet 30s,default,start_p95,0.5088309450129094,0.19871609616432584
+e12_june_load,base,fifo,24.0,native,default,start_p95,0.5771720396156407,0.05516404645541924
+e12_june_load,base,sjf,24.0,native,default,start_p95,0.4617252612572176,0.051331376019254915
+e12_june_load,base,fair,24.0,native,default,start_p95,0.5338770173673965,0.08366394345391144
+e12_june_load,base,aware,24.0,native,default,start_p95,0.4266261563501038,0.05012461661690218
+e12_june_load,base,default+quiet,24.0,quiet 30s,default,start_p95,0.996851125002425,0.0031100353098882493
+e12_june_load,base,sjf+quiet,24.0,quiet 30s,default,start_p95,0.4106682115506553,0.024380127097789556
+e12_june_load,base,aware+quiet,24.0,quiet 30s,default,start_p95,0.41000409250789865,0.01959224162785854
+e12_june_load,base,fifo,28.0,native,default,start_p95,0.5421713968323877,0.03461872800661731
+e12_june_load,base,sjf,28.0,native,default,start_p95,0.4662071681554024,0.05573867259394049
+e12_june_load,base,fair,28.0,native,default,start_p95,0.5458611714082265,0.08828908522120027
+e12_june_load,base,aware,28.0,native,default,start_p95,0.419470519201561,0.04484436739407855
+e12_june_load,base,default+quiet,28.0,quiet 30s,default,start_p95,0.959895273527423,0.10804241579699503
+e12_june_load,base,sjf+quiet,28.0,quiet 30s,default,start_p95,0.4176812532860404,0.04630240434944188
+e12_june_load,base,aware+quiet,28.0,quiet 30s,default,start_p95,0.411285658252907,0.02921141126030252
+e12_june_load,base,fifo,32.0,native,default,start_p95,0.5548159844461791,0.051505662051560284
+e12_june_load,base,sjf,32.0,native,default,start_p95,0.4792161554667783,0.05200162019869225
+e12_june_load,base,fair,32.0,native,default,start_p95,0.6026332724829815,0.12638456154005737
+e12_june_load,base,aware,32.0,native,default,start_p95,0.43611111370034694,0.049764435611431526
+e12_june_load,base,default+quiet,32.0,quiet 30s,default,start_p95,0.9800087105538738,0.05549479761655992
+e12_june_load,base,sjf+quiet,32.0,quiet 30s,default,start_p95,0.4386582346741606,0.07413793795357658
+e12_june_load,base,aware+quiet,32.0,quiet 30s,default,start_p95,0.4464638691377151,0.07374441366057433
+e12_june_load,base,aware+quiet,8.0,quiet 30s,fifo,start_mean,0.8929560703716671,0.0319859654716875
+e12_june_load,base,aware+quiet,8.0,quiet 30s,fifo,start_p95,0.9587565547050751,0.04541825096583849
+e12_june_load,base,aware+quiet,8.0,quiet 30s,sjf,start_mean,0.9195181420655667,0.05841646828655732
+e12_june_load,base,aware+quiet,8.0,quiet 30s,sjf,start_p95,0.9824292620528381,0.02868469231057918
+e12_june_load,base,aware+quiet,8.0,quiet 30s,aware,start_mean,0.8464486814249046,0.07945047010629498
+e12_june_load,base,aware+quiet,8.0,quiet 30s,aware,start_p95,0.9386349518778282,0.08862539324459821
+e12_june_load,base,aware+quiet,12.0,quiet 30s,fifo,start_mean,0.8326420175933164,0.08567311192733416
+e12_june_load,base,aware+quiet,12.0,quiet 30s,fifo,start_p95,0.7722050086890662,0.23545078761701366
+e12_june_load,base,aware+quiet,12.0,quiet 30s,sjf,start_mean,0.8388673994297937,0.05296435122952472
+e12_june_load,base,aware+quiet,12.0,quiet 30s,sjf,start_p95,0.7323993287671591,0.2685730654364902
+e12_june_load,base,aware+quiet,12.0,quiet 30s,aware,start_mean,0.8259662568578248,0.04185289659097615
+e12_june_load,base,aware+quiet,12.0,quiet 30s,aware,start_p95,0.7953234098724453,0.190266532134262
+e12_june_load,base,aware+quiet,16.0,quiet 30s,fifo,start_mean,0.803587295995017,0.07634226906039342
+e12_june_load,base,aware+quiet,16.0,quiet 30s,fifo,start_p95,0.8926168086127915,0.17763735316282314
+e12_june_load,base,aware+quiet,16.0,quiet 30s,sjf,start_mean,0.905549479257002,0.08981405922985965
+e12_june_load,base,aware+quiet,16.0,quiet 30s,sjf,start_p95,0.9769572091837508,0.04232704493623057
+e12_june_load,base,aware+quiet,16.0,quiet 30s,aware,start_mean,0.8612532399824531,0.06528274294433832
+e12_june_load,base,aware+quiet,16.0,quiet 30s,aware,start_p95,0.9387582770743992,0.1365566524122707
+e12_june_load,base,aware+quiet,20.0,quiet 30s,fifo,start_mean,0.7676042516445906,0.048129068164545805
+e12_june_load,base,aware+quiet,20.0,quiet 30s,fifo,start_p95,0.770518455943672,0.11920935541486156
+e12_june_load,base,aware+quiet,20.0,quiet 30s,sjf,start_mean,0.862786798621349,0.04225565942178486
+e12_june_load,base,aware+quiet,20.0,quiet 30s,sjf,start_p95,0.9243949048860272,0.04388479617838814
+e12_june_load,base,aware+quiet,20.0,quiet 30s,aware,start_mean,0.869410267863587,0.01715163362542918
+e12_june_load,base,aware+quiet,20.0,quiet 30s,aware,start_p95,0.9407036022572512,0.05586708136218959
+e12_june_load,base,aware+quiet,24.0,quiet 30s,fifo,start_mean,0.7374525996017943,0.04303539117709803
+e12_june_load,base,aware+quiet,24.0,quiet 30s,fifo,start_p95,0.7128989071796207,0.059328792818705116
+e12_june_load,base,aware+quiet,24.0,quiet 30s,sjf,start_mean,0.8382402824245354,0.06423102781607488
+e12_june_load,base,aware+quiet,24.0,quiet 30s,sjf,start_p95,0.8921474077603498,0.07959782522542651
+e12_june_load,base,aware+quiet,24.0,quiet 30s,aware,start_mean,0.8995905934208807,0.11569109764068027
+e12_june_load,base,aware+quiet,24.0,quiet 30s,aware,start_p95,0.9659263675600659,0.08586685429723113
+e12_june_load,base,aware+quiet,28.0,quiet 30s,fifo,start_mean,0.7143617728198255,0.034404303013558894
+e12_june_load,base,aware+quiet,28.0,quiet 30s,fifo,start_p95,0.7585664677231111,0.021722494034703495
+e12_june_load,base,aware+quiet,28.0,quiet 30s,sjf,start_mean,0.8439766023250762,0.025556732552582055
+e12_june_load,base,aware+quiet,28.0,quiet 30s,sjf,start_p95,0.8852819804711796,0.057969371485561846
+e12_june_load,base,aware+quiet,28.0,quiet 30s,aware,start_mean,0.9364162590759249,0.018281167612908638
+e12_june_load,base,aware+quiet,28.0,quiet 30s,aware,start_p95,0.9830735186080691,0.05939565317824164
+e12_june_load,base,aware+quiet,32.0,quiet 30s,fifo,start_mean,0.6907896625510498,0.054872494762133094
+e12_june_load,base,aware+quiet,32.0,quiet 30s,fifo,start_p95,0.8050558156312997,0.1184123973889772
+e12_june_load,base,aware+quiet,32.0,quiet 30s,sjf,start_mean,0.836053171462525,0.06090065108149394
+e12_june_load,base,aware+quiet,32.0,quiet 30s,sjf,start_p95,0.9304565200075912,0.104561021715216
+e12_june_load,base,aware+quiet,32.0,quiet 30s,aware,start_mean,0.991131662594092,0.02951211151262189
+e12_june_load,base,aware+quiet,32.0,quiet 30s,aware,start_p95,1.0211784816859513,0.08368885912059926
+e12_june_hold,base,aware,12.0,burst 2s,off,burst_delay_mean,0.6996673622488004,0.1537608846050012
+e12_june_hold,base,aware,12.0,burst 2s,off,other_start_mean,1.163639458359132,0.12383706932898245
+e12_june_hold,base,aware,12.0,burst 2s,off,start_mean,0.9955551821796126,0.04781623121449876
+e12_june_hold,base,aware,12.0,burst 2s,off,start_p95,0.8526401675814391,0.3802010664920879
+e12_june_hold,base,aware,12.0,burst 2s,off,evictions,0.90472773836613,0.05788450836685498
+e12_june_hold,base,aware,12.0,burst|rerun 2s,off,burst_delay_mean,0.6412160371862786,0.1381717342992361
+e12_june_hold,base,aware,12.0,burst|rerun 2s,off,other_start_mean,1.202383397828151,0.11083644373630419
+e12_june_hold,base,aware,12.0,burst|rerun 2s,off,start_mean,0.9987981016384527,0.05536212135896413
+e12_june_hold,base,aware,12.0,burst|rerun 2s,off,start_p95,0.9424607632317255,0.3074685509682605
+e12_june_hold,base,aware,12.0,burst|rerun 2s,off,evictions,0.8856068610979578,0.04973127168091467
+e12_june_hold,base,aware,12.0,hold 0.25s,off,burst_delay_mean,0.6919720461016778,0.14794152896143187
+e12_june_hold,base,aware,12.0,hold 0.25s,off,other_start_mean,1.1124940439877684,0.11578842086748957
+e12_june_hold,base,aware,12.0,hold 0.25s,off,start_mean,0.9450766998312166,0.07807830149018628
+e12_june_hold,base,aware,12.0,hold 0.25s,off,start_p95,0.8725985507041136,0.33449055966569796
+e12_june_hold,base,aware,12.0,hold 0.25s,off,evictions,0.8997287408561153,0.06317021331148849
+e12_june_hold,base,aware,12.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7371285262081166,0.1709361740036393
+e12_june_hold,base,aware,12.0,hold 0.25s if next<=2s,off,other_start_mean,1.0928870815438403,0.15691055811218835
+e12_june_hold,base,aware,12.0,hold 0.25s if next<=2s,off,start_mean,0.9695080685894087,0.1417540553884205
+e12_june_hold,base,aware,12.0,hold 0.25s if next<=2s,off,start_p95,1.045335269935706,0.529060583342047
+e12_june_hold,base,aware,12.0,hold 0.25s if next<=2s,off,evictions,0.9267141454505797,0.03879558027387896
+e12_june_hold,base,aware,12.0,hold 1s,off,burst_delay_mean,0.6099297340225038,0.19044919312491584
+e12_june_hold,base,aware,12.0,hold 1s,off,other_start_mean,1.3236945097586865,0.2803363461090856
+e12_june_hold,base,aware,12.0,hold 1s,off,start_mean,1.0756244260968448,0.12836679674767804
+e12_june_hold,base,aware,12.0,hold 1s,off,start_p95,1.0804019997535979,0.2588522101663896
+e12_june_hold,base,aware,12.0,hold 1s,off,evictions,0.8631544480515633,0.06048005878108151
+e12_june_hold,base,aware,12.0,hold 2s,off,burst_delay_mean,0.6471256963869219,0.15049984287727378
+e12_june_hold,base,aware,12.0,hold 2s,off,other_start_mean,1.695308361265652,0.3718576066902674
+e12_june_hold,base,aware,12.0,hold 2s,off,start_mean,1.3186081028413856,0.23822458337261623
+e12_june_hold,base,aware,12.0,hold 2s,off,start_p95,1.9538108449236191,0.9472591014741321
+e12_june_hold,base,aware,12.0,hold 2s,off,evictions,0.805365103596098,0.05147948699298794
+e12_june_hold,base,aware,12.0,oracle 2s,off,burst_delay_mean,0.46921674438170813,0.09932803965840528
+e12_june_hold,base,aware,12.0,oracle 2s,off,other_start_mean,1.1706801760142862,0.2198146437673783
+e12_june_hold,base,aware,12.0,oracle 2s,off,start_mean,0.915981723163366,0.11931050882800194
+e12_june_hold,base,aware,12.0,oracle 2s,off,start_p95,0.7623504563661905,0.42755999108100845
+e12_june_hold,base,aware,12.0,oracle 2s,off,evictions,0.8696804145073884,0.060660117906376224
+e12_june_hold,base,aware,16.0,burst 2s,off,burst_delay_mean,0.6930782732848908,0.11236389866476493
+e12_june_hold,base,aware,16.0,burst 2s,off,other_start_mean,1.337128791761987,0.18178986084838203
+e12_june_hold,base,aware,16.0,burst 2s,off,start_mean,1.0719384512871943,0.08954190563340493
+e12_june_hold,base,aware,16.0,burst 2s,off,start_p95,1.0881943550390125,0.16342454048893001
+e12_june_hold,base,aware,16.0,burst 2s,off,evictions,0.8592196960062889,0.0373183509735452
+e12_june_hold,base,aware,16.0,burst|rerun 2s,off,burst_delay_mean,0.6398390029968245,0.12351352587026766
+e12_june_hold,base,aware,16.0,burst|rerun 2s,off,other_start_mean,1.5116075692422244,0.2237494345575158
+e12_june_hold,base,aware,16.0,burst|rerun 2s,off,start_mean,1.1650816236082346,0.13517177922442133
+e12_june_hold,base,aware,16.0,burst|rerun 2s,off,start_p95,1.1192337064660496,0.2106142275902799
+e12_june_hold,base,aware,16.0,burst|rerun 2s,off,evictions,0.8289881863233252,0.04196646520543261
+e12_june_hold,base,aware,16.0,hold 0.25s,off,burst_delay_mean,0.5934798335993128,0.06549800102770786
+e12_june_hold,base,aware,16.0,hold 0.25s,off,other_start_mean,1.2853898904872862,0.16600938273267338
+e12_june_hold,base,aware,16.0,hold 0.25s,off,start_mean,1.014681872214832,0.11373078784205964
+e12_june_hold,base,aware,16.0,hold 0.25s,off,start_p95,1.043229614871099,0.0909679554552945
+e12_june_hold,base,aware,16.0,hold 0.25s,off,evictions,0.8542655523625886,0.03517671805641309
+e12_june_hold,base,aware,16.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7403044309781379,0.15929705090866142
+e12_june_hold,base,aware,16.0,hold 0.25s if next<=2s,off,other_start_mean,1.1904955265962425,0.15103288443299204
+e12_june_hold,base,aware,16.0,hold 0.25s if next<=2s,off,start_mean,1.0049871315447017,0.11949941759235115
+e12_june_hold,base,aware,16.0,hold 0.25s if next<=2s,off,start_p95,1.0350299306943498,0.06229250679943281
+e12_june_hold,base,aware,16.0,hold 0.25s if next<=2s,off,evictions,0.8927386243095778,0.03309479805119078
+e12_june_hold,base,aware,16.0,hold 1s,off,burst_delay_mean,0.6380066940200926,0.1348095767865382
+e12_june_hold,base,aware,16.0,hold 1s,off,other_start_mean,1.5620811530619239,0.16882174411494758
+e12_june_hold,base,aware,16.0,hold 1s,off,start_mean,1.191246696378934,0.14739789267591846
+e12_june_hold,base,aware,16.0,hold 1s,off,start_p95,1.1011043348438954,0.1328312172294308
+e12_june_hold,base,aware,16.0,hold 1s,off,evictions,0.8038971776803508,0.04839660387394019
+e12_june_hold,base,aware,16.0,hold 2s,off,burst_delay_mean,0.6865803786387854,0.10150098121549622
+e12_june_hold,base,aware,16.0,hold 2s,off,other_start_mean,2.1415230093039317,0.34753440003856695
+e12_june_hold,base,aware,16.0,hold 2s,off,start_mean,1.5593804591560274,0.25680457788697886
+e12_june_hold,base,aware,16.0,hold 2s,off,start_p95,1.3073868160354798,0.4110988159573653
+e12_june_hold,base,aware,16.0,hold 2s,off,evictions,0.7376994848462021,0.053428546234915365
+e12_june_hold,base,aware,16.0,oracle 2s,off,burst_delay_mean,0.3957395514696268,0.03951893079788746
+e12_june_hold,base,aware,16.0,oracle 2s,off,other_start_mean,1.2441010814678184,0.27723155880628464
+e12_june_hold,base,aware,16.0,oracle 2s,off,start_mean,0.9043830254852008,0.17414154332912435
+e12_june_hold,base,aware,16.0,oracle 2s,off,start_p95,0.9711774123013062,0.13548192506205228
+e12_june_hold,base,aware,16.0,oracle 2s,off,evictions,0.803656016118171,0.04175021882774851
+e12_june_hold,base,aware,24.0,burst 2s,off,burst_delay_mean,0.6324186954061686,0.07825407474347619
+e12_june_hold,base,aware,24.0,burst 2s,off,other_start_mean,1.5645011159012552,0.21333284753226608
+e12_june_hold,base,aware,24.0,burst 2s,off,start_mean,1.1170933176793032,0.16147796564622452
+e12_june_hold,base,aware,24.0,burst 2s,off,start_p95,1.3438984542496186,0.20660464905848053
+e12_june_hold,base,aware,24.0,burst 2s,off,evictions,0.7473163192611612,0.032462205411072344
+e12_june_hold,base,aware,24.0,burst|rerun 2s,off,burst_delay_mean,0.6266159199779219,0.10286102925189072
+e12_june_hold,base,aware,24.0,burst|rerun 2s,off,other_start_mean,1.7983182627799235,0.23722657588482857
+e12_june_hold,base,aware,24.0,burst|rerun 2s,off,start_mean,1.2264116070868256,0.21137084191042654
+e12_june_hold,base,aware,24.0,burst|rerun 2s,off,start_p95,1.490511220381363,0.23277907010488108
+e12_june_hold,base,aware,24.0,burst|rerun 2s,off,evictions,0.6955670730301418,0.035207568177050834
+e12_june_hold,base,aware,24.0,hold 0.25s,off,burst_delay_mean,0.5666230923846443,0.07162300187958547
+e12_june_hold,base,aware,24.0,hold 0.25s,off,other_start_mean,1.4772988054158744,0.17493266689894735
+e12_june_hold,base,aware,24.0,hold 0.25s,off,start_mean,1.0356677517567623,0.1506947508674834
+e12_june_hold,base,aware,24.0,hold 0.25s,off,start_p95,1.2222750258554902,0.18528491833122765
+e12_june_hold,base,aware,24.0,hold 0.25s,off,evictions,0.7503012600319489,0.030021420287951697
+e12_june_hold,base,aware,24.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.725269833108463,0.10943223449249602
+e12_june_hold,base,aware,24.0,hold 0.25s if next<=2s,off,other_start_mean,1.3180075813169752,0.2084766614414742
+e12_june_hold,base,aware,24.0,hold 0.25s if next<=2s,off,start_mean,1.0279511367442087,0.1660740141508371
+e12_june_hold,base,aware,24.0,hold 0.25s if next<=2s,off,start_p95,1.1714827182797598,0.18628358034473655
+e12_june_hold,base,aware,24.0,hold 0.25s if next<=2s,off,evictions,0.8098402075748099,0.053004955125720864
+e12_june_hold,base,aware,24.0,hold 1s,off,burst_delay_mean,0.6682678111303118,0.152043122736098
+e12_june_hold,base,aware,24.0,hold 1s,off,other_start_mean,2.1282275647897952,0.27588799722216084
+e12_june_hold,base,aware,24.0,hold 1s,off,start_mean,1.4174719993430975,0.23818041984300645
+e12_june_hold,base,aware,24.0,hold 1s,off,start_p95,1.712072117836738,0.23235772981339406
+e12_june_hold,base,aware,24.0,hold 1s,off,evictions,0.6557334597689799,0.035449021075720795
+e12_june_hold,base,aware,24.0,hold 2s,off,burst_delay_mean,0.8236971345752915,0.2551779619744045
+e12_june_hold,base,aware,24.0,hold 2s,off,other_start_mean,3.2210668858154676,0.42935839311035845
+e12_june_hold,base,aware,24.0,hold 2s,off,start_mean,2.0542469167064024,0.3722806729817468
+e12_june_hold,base,aware,24.0,hold 2s,off,start_p95,2.474847538821442,0.4060133918342488
+e12_june_hold,base,aware,24.0,hold 2s,off,evictions,0.5501028666349524,0.03563282378127568
+e12_june_hold,base,aware,24.0,oracle 2s,off,burst_delay_mean,0.35648002040367405,0.04510411138761075
+e12_june_hold,base,aware,24.0,oracle 2s,off,other_start_mean,1.4952563570912,0.1603144610949255
+e12_june_hold,base,aware,24.0,oracle 2s,off,start_mean,0.9484885625292305,0.13082478951340176
+e12_june_hold,base,aware,24.0,oracle 2s,off,start_p95,1.1773404262510778,0.21977163967763083
+e12_june_hold,base,aware,24.0,oracle 2s,off,evictions,0.6871274829721343,0.026037142941227803
+e12_june_hold,base,fifo,12.0,burst 2s,off,burst_delay_mean,0.7603166203918961,0.21033291410250912
+e12_june_hold,base,fifo,12.0,burst 2s,off,other_start_mean,1.1465877336604016,0.15926405607511507
+e12_june_hold,base,fifo,12.0,burst 2s,off,start_mean,1.0169319435575968,0.0823320777192091
+e12_june_hold,base,fifo,12.0,burst 2s,off,start_p95,0.9177601200886449,0.25380938464490904
+e12_june_hold,base,fifo,12.0,burst 2s,off,evictions,0.9420823522000807,0.03354716010493483
+e12_june_hold,base,fifo,12.0,burst|rerun 2s,off,burst_delay_mean,0.747926354219582,0.2535774158250202
+e12_june_hold,base,fifo,12.0,burst|rerun 2s,off,other_start_mean,1.3336091067217124,0.30657571258786936
+e12_june_hold,base,fifo,12.0,burst|rerun 2s,off,start_mean,1.1331554946466584,0.1305018622765406
+e12_june_hold,base,fifo,12.0,burst|rerun 2s,off,start_p95,1.1039805159531721,0.1714120203173359
+e12_june_hold,base,fifo,12.0,burst|rerun 2s,off,evictions,0.9264642273306428,0.038319578134625956
+e12_june_hold,base,fifo,12.0,hold 0.25s,off,burst_delay_mean,0.7126461310494625,0.23486728851185995
+e12_june_hold,base,fifo,12.0,hold 0.25s,off,other_start_mean,1.1823590438108322,0.22298639319932592
+e12_june_hold,base,fifo,12.0,hold 0.25s,off,start_mean,1.0291463230038966,0.07519494286419487
+e12_june_hold,base,fifo,12.0,hold 0.25s,off,start_p95,0.8304776992772703,0.2779855627801183
+e12_june_hold,base,fifo,12.0,hold 0.25s,off,evictions,0.9379455591991255,0.03461931610649675
+e12_june_hold,base,fifo,12.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7242394201990854,0.179823768923322
+e12_june_hold,base,fifo,12.0,hold 0.25s if next<=2s,off,other_start_mean,1.0596269477845714,0.05971096253142088
+e12_june_hold,base,fifo,12.0,hold 0.25s if next<=2s,off,start_mean,0.9549277687088896,0.0494058851782424
+e12_june_hold,base,fifo,12.0,hold 0.25s if next<=2s,off,start_p95,0.8793473068308568,0.13466699285625763
+e12_june_hold,base,fifo,12.0,hold 0.25s if next<=2s,off,evictions,0.9560177938482741,0.03055334922446199
+e12_june_hold,base,fifo,12.0,hold 1s,off,burst_delay_mean,0.7490407834956123,0.2089450590595191
+e12_june_hold,base,fifo,12.0,hold 1s,off,other_start_mean,1.4050897297603762,0.2953045053348434
+e12_june_hold,base,fifo,12.0,hold 1s,off,start_mean,1.192502804102574,0.13167882712871698
+e12_june_hold,base,fifo,12.0,hold 1s,off,start_p95,1.3246071149375775,0.3166483621971343
+e12_june_hold,base,fifo,12.0,hold 1s,off,evictions,0.9130105845304387,0.037942357045989916
+e12_june_hold,base,fifo,12.0,hold 2s,off,burst_delay_mean,0.7523141348885464,0.18043304980249636
+e12_june_hold,base,fifo,12.0,hold 2s,off,other_start_mean,1.6736743747965233,0.41674106479048845
+e12_june_hold,base,fifo,12.0,hold 2s,off,start_mean,1.376063895069319,0.2052328706987284
+e12_june_hold,base,fifo,12.0,hold 2s,off,start_p95,2.07402531368668,1.0495208087634411
+e12_june_hold,base,fifo,12.0,hold 2s,off,evictions,0.8772127585714573,0.03664196941822858
+e12_june_hold,base,fifo,12.0,oracle 2s,off,burst_delay_mean,0.5455787350673433,0.21111264512818959
+e12_june_hold,base,fifo,12.0,oracle 2s,off,other_start_mean,1.195835446071781,0.24074195747494287
+e12_june_hold,base,fifo,12.0,oracle 2s,off,start_mean,0.9914984627537613,0.0931566709788091
+e12_june_hold,base,fifo,12.0,oracle 2s,off,start_p95,0.6975589259015023,0.36292191809096214
+e12_june_hold,base,fifo,12.0,oracle 2s,off,evictions,0.9295392167980914,0.044781647196879916
+e12_june_hold,base,fifo,16.0,burst 2s,off,burst_delay_mean,0.706851894699847,0.20453387446347757
+e12_june_hold,base,fifo,16.0,burst 2s,off,other_start_mean,1.291113045408982,0.2691734575208936
+e12_june_hold,base,fifo,16.0,burst 2s,off,start_mean,1.0756931233796758,0.1639956416813535
+e12_june_hold,base,fifo,16.0,burst 2s,off,start_p95,1.066552871348578,0.13382630088942374
+e12_june_hold,base,fifo,16.0,burst 2s,off,evictions,0.9006709033744972,0.018747158277960148
+e12_june_hold,base,fifo,16.0,burst|rerun 2s,off,burst_delay_mean,0.7359455836548545,0.18914008917810077
+e12_june_hold,base,fifo,16.0,burst|rerun 2s,off,other_start_mean,1.465684108207817,0.236217865002617
+e12_june_hold,base,fifo,16.0,burst|rerun 2s,off,start_mean,1.1865705248516747,0.15587087163455024
+e12_june_hold,base,fifo,16.0,burst|rerun 2s,off,start_p95,1.1280586331160958,0.21689295292759747
+e12_june_hold,base,fifo,16.0,burst|rerun 2s,off,evictions,0.8859629909361357,0.023981690730554964
+e12_june_hold,base,fifo,16.0,hold 0.25s,off,burst_delay_mean,0.6322726814982319,0.10900944753353389
+e12_june_hold,base,fifo,16.0,hold 0.25s,off,other_start_mean,1.2663021288742353,0.2304560982881958
+e12_june_hold,base,fifo,16.0,hold 0.25s,off,start_mean,1.0324947783251446,0.1433296904208008
+e12_june_hold,base,fifo,16.0,hold 0.25s,off,start_p95,1.0740774331606078,0.13779832645473777
+e12_june_hold,base,fifo,16.0,hold 0.25s,off,evictions,0.8997909831800948,0.018396746690279082
+e12_june_hold,base,fifo,16.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.8295524632842686,0.18058481880779886
+e12_june_hold,base,fifo,16.0,hold 0.25s if next<=2s,off,other_start_mean,1.2087624423583176,0.20802574450924177
+e12_june_hold,base,fifo,16.0,hold 0.25s if next<=2s,off,start_mean,1.063322238463479,0.17553716027155147
+e12_june_hold,base,fifo,16.0,hold 0.25s if next<=2s,off,start_p95,1.0749518498731494,0.13440240189332237
+e12_june_hold,base,fifo,16.0,hold 0.25s if next<=2s,off,evictions,0.9202977148038498,0.01854784571581081
+e12_june_hold,base,fifo,16.0,hold 1s,off,burst_delay_mean,0.7578637798439344,0.14205079558810807
+e12_june_hold,base,fifo,16.0,hold 1s,off,other_start_mean,1.5826929974595616,0.20593100955810686
+e12_june_hold,base,fifo,16.0,hold 1s,off,start_mean,1.263035527203683,0.12166221105788567
+e12_june_hold,base,fifo,16.0,hold 1s,off,start_p95,1.162696524820365,0.21609296114758825
+e12_june_hold,base,fifo,16.0,hold 1s,off,evictions,0.8690153231335636,0.018062163616598105
+e12_june_hold,base,fifo,16.0,hold 2s,off,burst_delay_mean,0.8419415253928649,0.19357313235496376
+e12_june_hold,base,fifo,16.0,hold 2s,off,other_start_mean,2.237204601129405,0.33858940182144726
+e12_june_hold,base,fifo,16.0,hold 2s,off,start_mean,1.7136075632007148,0.27543977677803233
+e12_june_hold,base,fifo,16.0,hold 2s,off,start_p95,1.6048431982210647,0.388908663809438
+e12_june_hold,base,fifo,16.0,hold 2s,off,evictions,0.820787811954012,0.020995359580883683
+e12_june_hold,base,fifo,16.0,oracle 2s,off,burst_delay_mean,0.46663533507247557,0.040841085768332064
+e12_june_hold,base,fifo,16.0,oracle 2s,off,other_start_mean,1.255839374069154,0.2031906155371609
+e12_june_hold,base,fifo,16.0,oracle 2s,off,start_mean,0.9598583159852156,0.10037329683876434
+e12_june_hold,base,fifo,16.0,oracle 2s,off,start_p95,0.9439422551903517,0.15951932925486237
+e12_june_hold,base,fifo,16.0,oracle 2s,off,evictions,0.8722909583657741,0.01908012471530045
+e12_june_hold,base,fifo,24.0,burst 2s,off,burst_delay_mean,0.7070828891474831,0.1081429591076453
+e12_june_hold,base,fifo,24.0,burst 2s,off,other_start_mean,1.5619015591990801,0.14859270628086066
+e12_june_hold,base,fifo,24.0,burst 2s,off,start_mean,1.1552363422584624,0.1285212585269075
+e12_june_hold,base,fifo,24.0,burst 2s,off,start_p95,1.4085523481161544,0.20772749717415892
+e12_june_hold,base,fifo,24.0,burst 2s,off,evictions,0.8155488598108589,0.026278095410103
+e12_june_hold,base,fifo,24.0,burst|rerun 2s,off,burst_delay_mean,0.7208377113763011,0.0948562154425948
+e12_june_hold,base,fifo,24.0,burst|rerun 2s,off,other_start_mean,1.9600177493354856,0.16013279707933492
+e12_june_hold,base,fifo,24.0,burst|rerun 2s,off,start_mean,1.3661468105032297,0.1279107644801952
+e12_june_hold,base,fifo,24.0,burst|rerun 2s,off,start_p95,1.7281443856453618,0.18059170396199578
+e12_june_hold,base,fifo,24.0,burst|rerun 2s,off,evictions,0.7679814807222117,0.026215889038147467
+e12_june_hold,base,fifo,24.0,hold 0.25s,off,burst_delay_mean,0.6787332649034713,0.08672498487111481
+e12_june_hold,base,fifo,24.0,hold 0.25s,off,other_start_mean,1.5653823382850143,0.12671514642053375
+e12_june_hold,base,fifo,24.0,hold 0.25s,off,start_mean,1.1355212116869853,0.1137209893989986
+e12_june_hold,base,fifo,24.0,hold 0.25s,off,start_p95,1.4232679681156144,0.14776475858997376
+e12_june_hold,base,fifo,24.0,hold 0.25s,off,evictions,0.8119847809848693,0.027571005751912056
+e12_june_hold,base,fifo,24.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7648870094083664,0.16529086042750407
+e12_june_hold,base,fifo,24.0,hold 0.25s if next<=2s,off,other_start_mean,1.3653899391120397,0.1864017620961683
+e12_june_hold,base,fifo,24.0,hold 0.25s if next<=2s,off,start_mean,1.0818551728202623,0.1520455209921445
+e12_june_hold,base,fifo,24.0,hold 0.25s if next<=2s,off,start_p95,1.2824207343315452,0.22155543187546023
+e12_june_hold,base,fifo,24.0,hold 0.25s if next<=2s,off,evictions,0.8648665567977364,0.03595869957182991
+e12_june_hold,base,fifo,24.0,hold 1s,off,burst_delay_mean,0.7490796181309711,0.12299170423687332
+e12_june_hold,base,fifo,24.0,hold 1s,off,other_start_mean,2.21311411572941,0.220890120766027
+e12_june_hold,base,fifo,24.0,hold 1s,off,start_mean,1.5148778991144671,0.19005496105919853
+e12_june_hold,base,fifo,24.0,hold 1s,off,start_p95,1.8019222215050654,0.15246898217687258
+e12_june_hold,base,fifo,24.0,hold 1s,off,evictions,0.7434336882521786,0.03109274599518466
+e12_june_hold,base,fifo,24.0,hold 2s,off,burst_delay_mean,0.8324779873056667,0.138453769420919
+e12_june_hold,base,fifo,24.0,hold 2s,off,other_start_mean,3.236933001877074,0.34573356459294124
+e12_june_hold,base,fifo,24.0,hold 2s,off,start_mean,2.0867855278532814,0.2678400911485422
+e12_june_hold,base,fifo,24.0,hold 2s,off,start_p95,2.3164072895555288,0.24183799660155558
+e12_june_hold,base,fifo,24.0,hold 2s,off,evictions,0.6586758432178572,0.02845021014605886
+e12_june_hold,base,fifo,24.0,oracle 2s,off,burst_delay_mean,0.4109323695123857,0.07667878479617331
+e12_june_hold,base,fifo,24.0,oracle 2s,off,other_start_mean,1.6051537986011528,0.20114262127656368
+e12_june_hold,base,fifo,24.0,oracle 2s,off,start_mean,1.0410906816988272,0.15244784890248878
+e12_june_hold,base,fifo,24.0,oracle 2s,off,start_p95,1.4002855099970524,0.21602379204813338
+e12_june_hold,base,fifo,24.0,oracle 2s,off,evictions,0.7636297960893733,0.02166393244006907
+e12_june_hold,base,sjf,12.0,burst 2s,off,burst_delay_mean,0.7047566267030143,0.23933268180663186
+e12_june_hold,base,sjf,12.0,burst 2s,off,other_start_mean,1.170367529098702,0.17607019072214716
+e12_june_hold,base,sjf,12.0,burst 2s,off,start_mean,1.0200964945384765,0.06940387170993824
+e12_june_hold,base,sjf,12.0,burst 2s,off,start_p95,0.7904417486378151,0.30386412409954816
+e12_june_hold,base,sjf,12.0,burst 2s,off,evictions,0.9452474412168094,0.030683906473390123
+e12_june_hold,base,sjf,12.0,burst|rerun 2s,off,burst_delay_mean,0.6246382963381453,0.1625525602122324
+e12_june_hold,base,sjf,12.0,burst|rerun 2s,off,other_start_mean,1.2060113136940858,0.21861791931454047
+e12_june_hold,base,sjf,12.0,burst|rerun 2s,off,start_mean,1.0230109523836624,0.10139744725782014
+e12_june_hold,base,sjf,12.0,burst|rerun 2s,off,start_p95,0.887714981900659,0.312602154712643
+e12_june_hold,base,sjf,12.0,burst|rerun 2s,off,evictions,0.9181662297705209,0.03036130708753954
+e12_june_hold,base,sjf,12.0,hold 0.25s,off,burst_delay_mean,0.6010707065513319,0.18670675946368884
+e12_june_hold,base,sjf,12.0,hold 0.25s,off,other_start_mean,1.1509213511672935,0.18565100397474732
+e12_june_hold,base,sjf,12.0,hold 0.25s,off,start_mean,0.9838524087180165,0.07251318537633283
+e12_june_hold,base,sjf,12.0,hold 0.25s,off,start_p95,0.7555255538642556,0.4014680121353454
+e12_june_hold,base,sjf,12.0,hold 0.25s,off,evictions,0.929525233187773,0.026601503770183135
+e12_june_hold,base,sjf,12.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7260713961905372,0.18623204961294335
+e12_june_hold,base,sjf,12.0,hold 0.25s if next<=2s,off,other_start_mean,1.0456631263450233,0.07201537140589377
+e12_june_hold,base,sjf,12.0,hold 0.25s if next<=2s,off,start_mean,0.9374256047211265,0.051236090733350774
+e12_june_hold,base,sjf,12.0,hold 0.25s if next<=2s,off,start_p95,0.750268084103545,0.2678670714947787
+e12_june_hold,base,sjf,12.0,hold 0.25s if next<=2s,off,evictions,0.9569667315322968,0.022212227484937473
+e12_june_hold,base,sjf,12.0,hold 1s,off,burst_delay_mean,0.6126161885455114,0.1179456470884434
+e12_june_hold,base,sjf,12.0,hold 1s,off,other_start_mean,1.3424670414169433,0.3268085827297458
+e12_june_hold,base,sjf,12.0,hold 1s,off,start_mean,1.1182144974443435,0.1500592599205987
+e12_june_hold,base,sjf,12.0,hold 1s,off,start_p95,1.0848642017156949,0.08733785973829027
+e12_june_hold,base,sjf,12.0,hold 1s,off,evictions,0.9039432009529781,0.027762674004661363
+e12_june_hold,base,sjf,12.0,hold 2s,off,burst_delay_mean,0.7417663866487233,0.19499580253805732
+e12_june_hold,base,sjf,12.0,hold 2s,off,other_start_mean,1.7888474872989124,0.5134838358638901
+e12_june_hold,base,sjf,12.0,hold 2s,off,start_mean,1.4440297173121979,0.282053496248318
+e12_june_hold,base,sjf,12.0,hold 2s,off,start_p95,1.803504312575258,0.8576414333464157
+e12_june_hold,base,sjf,12.0,hold 2s,off,evictions,0.8712438323440234,0.0378572364489028
+e12_june_hold,base,sjf,12.0,oracle 2s,off,burst_delay_mean,0.4804641606568105,0.1601708689557241
+e12_june_hold,base,sjf,12.0,oracle 2s,off,other_start_mean,1.1198550096983237,0.19153494430644358
+e12_june_hold,base,sjf,12.0,oracle 2s,off,start_mean,0.9160008570348275,0.06642406923265387
+e12_june_hold,base,sjf,12.0,oracle 2s,off,start_p95,0.6972312570813546,0.41678404866512
+e12_june_hold,base,sjf,12.0,oracle 2s,off,evictions,0.9206504511752502,0.02780424929890359
+e12_june_hold,base,sjf,16.0,burst 2s,off,burst_delay_mean,0.7486342217106192,0.11461738044973571
+e12_june_hold,base,sjf,16.0,burst 2s,off,other_start_mean,1.3571167077701416,0.2900851730735252
+e12_june_hold,base,sjf,16.0,burst 2s,off,start_mean,1.1350569063480551,0.19793112573132124
+e12_june_hold,base,sjf,16.0,burst 2s,off,start_p95,1.1057266043329932,0.18056580418591195
+e12_june_hold,base,sjf,16.0,burst 2s,off,evictions,0.9094908245416466,0.034774376769437676
+e12_june_hold,base,sjf,16.0,burst|rerun 2s,off,burst_delay_mean,0.7525974907328059,0.08573858754845602
+e12_june_hold,base,sjf,16.0,burst|rerun 2s,off,other_start_mean,1.5871808085445736,0.3176896405821316
+e12_june_hold,base,sjf,16.0,burst|rerun 2s,off,start_mean,1.2866186358145018,0.2059305960512379
+e12_june_hold,base,sjf,16.0,burst|rerun 2s,off,start_p95,1.1657206896203296,0.2728930963744379
+e12_june_hold,base,sjf,16.0,burst|rerun 2s,off,evictions,0.8829337645996075,0.040704191713644346
+e12_june_hold,base,sjf,16.0,hold 0.25s,off,burst_delay_mean,0.6693263944960817,0.09839358516745471
+e12_june_hold,base,sjf,16.0,hold 0.25s,off,other_start_mean,1.278247279200781,0.24145253748976866
+e12_june_hold,base,sjf,16.0,hold 0.25s,off,start_mean,1.055221266062252,0.16816724782067918
+e12_june_hold,base,sjf,16.0,hold 0.25s,off,start_p95,1.0620831906796686,0.15770321034510432
+e12_june_hold,base,sjf,16.0,hold 0.25s,off,evictions,0.9105851725453746,0.028639914764682854
+e12_june_hold,base,sjf,16.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7708718973006574,0.08670698799241486
+e12_june_hold,base,sjf,16.0,hold 0.25s if next<=2s,off,other_start_mean,1.2358099573642676,0.2004762468513511
+e12_june_hold,base,sjf,16.0,hold 0.25s if next<=2s,off,start_mean,1.0636260169241605,0.14065375421306095
+e12_june_hold,base,sjf,16.0,hold 0.25s if next<=2s,off,start_p95,1.0839251993554728,0.22704296949747763
+e12_june_hold,base,sjf,16.0,hold 0.25s if next<=2s,off,evictions,0.9274886621082971,0.0249196618898702
+e12_june_hold,base,sjf,16.0,hold 1s,off,burst_delay_mean,0.709966601548407,0.07434511146849651
+e12_june_hold,base,sjf,16.0,hold 1s,off,other_start_mean,1.6865664387741397,0.3822973703159357
+e12_june_hold,base,sjf,16.0,hold 1s,off,start_mean,1.340288562086519,0.2485677643918936
+e12_june_hold,base,sjf,16.0,hold 1s,off,start_p95,1.23367279642373,0.309236498683579
+e12_june_hold,base,sjf,16.0,hold 1s,off,evictions,0.8733361749595412,0.03567776017997646
+e12_june_hold,base,sjf,16.0,hold 2s,off,burst_delay_mean,0.8541344362925811,0.17840572001897514
+e12_june_hold,base,sjf,16.0,hold 2s,off,other_start_mean,2.334480325083973,0.641149510698525
+e12_june_hold,base,sjf,16.0,hold 2s,off,start_mean,1.7857359546183165,0.42655316632827645
+e12_june_hold,base,sjf,16.0,hold 2s,off,start_p95,1.4453091852964168,0.5348220027453827
+e12_june_hold,base,sjf,16.0,hold 2s,off,evictions,0.8262734983893004,0.04131889670397878
+e12_june_hold,base,sjf,16.0,oracle 2s,off,burst_delay_mean,0.4898733294848109,0.06128971676993602
+e12_june_hold,base,sjf,16.0,oracle 2s,off,other_start_mean,1.3406898063579091,0.2584989442254405
+e12_june_hold,base,sjf,16.0,oracle 2s,off,start_mean,1.0306461079646398,0.16110370107068503
+e12_june_hold,base,sjf,16.0,oracle 2s,off,start_p95,1.0331511767268613,0.08902492436523429
+e12_june_hold,base,sjf,16.0,oracle 2s,off,evictions,0.8716311726673839,0.028545885552464983
+e12_june_hold,base,sjf,24.0,burst 2s,off,burst_delay_mean,0.7024982063727754,0.1599200854407449
+e12_june_hold,base,sjf,24.0,burst 2s,off,other_start_mean,1.6269829423357627,0.1771303142524585
+e12_june_hold,base,sjf,24.0,burst 2s,off,start_mean,1.2019280083520902,0.18485004679659905
+e12_june_hold,base,sjf,24.0,burst 2s,off,start_p95,1.4101654666659202,0.2269071372775595
+e12_june_hold,base,sjf,24.0,burst 2s,off,evictions,0.8028267686249159,0.025986029607614897
+e12_june_hold,base,sjf,24.0,burst|rerun 2s,off,burst_delay_mean,0.6870256126926723,0.1990346648125054
+e12_june_hold,base,sjf,24.0,burst|rerun 2s,off,other_start_mean,1.903056633881852,0.2990188935225597
+e12_june_hold,base,sjf,24.0,burst|rerun 2s,off,start_mean,1.3500334570677621,0.27338418294255973
+e12_june_hold,base,sjf,24.0,burst|rerun 2s,off,start_p95,1.5744831880018197,0.34519730610745636
+e12_june_hold,base,sjf,24.0,burst|rerun 2s,off,evictions,0.7648673817639775,0.02363033829440944
+e12_june_hold,base,sjf,24.0,hold 0.25s,off,burst_delay_mean,0.6641548579256068,0.11335058756780086
+e12_june_hold,base,sjf,24.0,hold 0.25s,off,other_start_mean,1.5432145284095022,0.18729702709673454
+e12_june_hold,base,sjf,24.0,hold 0.25s,off,start_mean,1.1414404304412564,0.16580441140421354
+e12_june_hold,base,sjf,24.0,hold 0.25s,off,start_p95,1.3667617003515407,0.29183793406155695
+e12_june_hold,base,sjf,24.0,hold 0.25s,off,evictions,0.8091542167532573,0.019472914058679677
+e12_june_hold,base,sjf,24.0,hold 0.25s if next<=2s,off,burst_delay_mean,0.7866633415644578,0.1731670995106227
+e12_june_hold,base,sjf,24.0,hold 0.25s if next<=2s,off,other_start_mean,1.3425327187503358,0.19887296241648436
+e12_june_hold,base,sjf,24.0,hold 0.25s if next<=2s,off,start_mean,1.0869545655683923,0.18704371024876798
+e12_june_hold,base,sjf,24.0,hold 0.25s if next<=2s,off,start_p95,1.2158628525977349,0.23028150110240392
+e12_june_hold,base,sjf,24.0,hold 0.25s if next<=2s,off,evictions,0.8570701778569461,0.041531617701016134
+e12_june_hold,base,sjf,24.0,hold 1s,off,burst_delay_mean,0.7786769239200828,0.2552934149268604
+e12_june_hold,base,sjf,24.0,hold 1s,off,other_start_mean,2.1421888735227865,0.2320273231018662
+e12_june_hold,base,sjf,24.0,hold 1s,off,start_mean,1.4957828564226823,0.2411707182367824
+e12_june_hold,base,sjf,24.0,hold 1s,off,start_p95,1.738479959353267,0.2973130835602295
+e12_june_hold,base,sjf,24.0,hold 1s,off,evictions,0.7519523918232873,0.030911516472104654
+e12_june_hold,base,sjf,24.0,hold 2s,off,burst_delay_mean,0.847155444824787,0.23403759186668371
+e12_june_hold,base,sjf,24.0,hold 2s,off,other_start_mean,3.2238794910358344,0.3778521215240565
+e12_june_hold,base,sjf,24.0,hold 2s,off,start_mean,2.1391790347111574,0.34068780067920706
+e12_june_hold,base,sjf,24.0,hold 2s,off,start_p95,2.458120064332169,0.3545033679697092
+e12_june_hold,base,sjf,24.0,hold 2s,off,evictions,0.6712010883273466,0.03585164071252932
+e12_june_hold,base,sjf,24.0,oracle 2s,off,burst_delay_mean,0.3924963753817662,0.028760018803563995
+e12_june_hold,base,sjf,24.0,oracle 2s,off,other_start_mean,1.5385241416694015,0.06143685258235153
+e12_june_hold,base,sjf,24.0,oracle 2s,off,start_mean,1.0207566876811975,0.07988722471441605
+e12_june_hold,base,sjf,24.0,oracle 2s,off,start_p95,1.2989061497655898,0.15813923437595678
+e12_june_hold,base,sjf,24.0,oracle 2s,off,evictions,0.754387118772941,0.019803738704001195
+e12_june_sens,35% GPU cells,aware,32.0,hold 0.25s,off,burst_delay_mean,0.6543988934885903,0.07674221995222409
+e12_june_sens,35% GPU cells,aware,32.0,hold 0.25s,off,other_start_mean,1.1219337443688933,0.11478578360204013
+e12_june_sens,35% GPU cells,aware,32.0,hold 0.25s,off,start_mean,0.9945933051813199,0.09650697935332192
+e12_june_sens,35% GPU cells,aware,32.0,hold 0.25s,off,start_p95,0.9983099855562847,0.009038847243953204
+e12_june_sens,35% GPU cells,aware,32.0,hold 0.25s,off,evictions,0.9371710301383365,0.014292497804652398
+e12_june_sens,35% GPU cells,aware,32.0,next-cell warm,off,burst_delay_mean,0.9736321304657821,0.11029936238852145
+e12_june_sens,35% GPU cells,aware,32.0,next-cell warm,off,other_start_mean,1.0541020994566523,0.09194358993810393
+e12_june_sens,35% GPU cells,aware,32.0,next-cell warm,off,start_mean,1.03645479364883,0.08106007893027335
+e12_june_sens,35% GPU cells,aware,32.0,next-cell warm,off,start_p95,1.0073238200361552,0.012985482651433898
+e12_june_sens,35% GPU cells,aware,32.0,next-cell warm,off,evictions,0.9969681916971714,0.011234945540313752
+e12_june_sens,35% GPU cells,aware,32.0,oracle 2s,off,burst_delay_mean,0.4795811643767053,0.13491684731354703
+e12_june_sens,35% GPU cells,aware,32.0,oracle 2s,off,other_start_mean,1.1275409189975263,0.09799750486393119
+e12_june_sens,35% GPU cells,aware,32.0,oracle 2s,off,start_mean,0.9475361489692599,0.07419494103936498
+e12_june_sens,35% GPU cells,aware,32.0,oracle 2s,off,start_p95,0.9966630863755933,0.003918929901552655
+e12_june_sens,35% GPU cells,aware,32.0,oracle 2s,off,evictions,0.9053635651712868,0.020656944354677898
+e12_june_sens,35% GPU cells,aware,32.0,recency eviction,off,burst_delay_mean,0.8950715824180302,0.11928346941615964
+e12_june_sens,35% GPU cells,aware,32.0,recency eviction,off,other_start_mean,1.057792691803755,0.0605908694723111
+e12_june_sens,35% GPU cells,aware,32.0,recency eviction,off,start_mean,1.0166519388173267,0.06400582333646292
+e12_june_sens,35% GPU cells,aware,32.0,recency eviction,off,start_p95,1.007658737769667,0.013960725224469223
+e12_june_sens,35% GPU cells,aware,32.0,recency eviction,off,evictions,0.9247361208871341,0.015643371200637007
+e12_june_sens,35% GPU cells,aware,48.0,hold 0.25s,off,burst_delay_mean,0.6536533268761463,0.12951507228108
+e12_june_sens,35% GPU cells,aware,48.0,hold 0.25s,off,other_start_mean,1.2963812578370706,0.2264115415545929
+e12_june_sens,35% GPU cells,aware,48.0,hold 0.25s,off,start_mean,1.0876853104955768,0.19054899351583865
+e12_june_sens,35% GPU cells,aware,48.0,hold 0.25s,off,start_p95,1.1831265178113282,0.17437965942345515
+e12_june_sens,35% GPU cells,aware,48.0,hold 0.25s,off,evictions,0.8621611488911236,0.05510177738387688
+e12_june_sens,35% GPU cells,aware,48.0,next-cell warm,off,burst_delay_mean,0.9608508848160525,0.08587971458393275
+e12_june_sens,35% GPU cells,aware,48.0,next-cell warm,off,other_start_mean,1.0594645187060734,0.026627910358687026
+e12_june_sens,35% GPU cells,aware,48.0,next-cell warm,off,start_mean,1.031754693226299,0.043927940643681815
+e12_june_sens,35% GPU cells,aware,48.0,next-cell warm,off,start_p95,1.0689732081074568,0.07111012497839607
+e12_june_sens,35% GPU cells,aware,48.0,next-cell warm,off,evictions,0.9816571111620302,0.014699630669227647
+e12_june_sens,35% GPU cells,aware,48.0,oracle 2s,off,burst_delay_mean,0.43546055850245385,0.06532270234281386
+e12_june_sens,35% GPU cells,aware,48.0,oracle 2s,off,other_start_mean,1.3376995830592118,0.22574790880153642
+e12_june_sens,35% GPU cells,aware,48.0,oracle 2s,off,start_mean,1.0527148141100497,0.16278612779721768
+e12_june_sens,35% GPU cells,aware,48.0,oracle 2s,off,start_p95,1.1612616358557142,0.1639072772552122
+e12_june_sens,35% GPU cells,aware,48.0,oracle 2s,off,evictions,0.8276998412911544,0.05725054876851251
+e12_june_sens,35% GPU cells,aware,48.0,recency eviction,off,burst_delay_mean,0.9546072397743961,0.10816551656838495
+e12_june_sens,35% GPU cells,aware,48.0,recency eviction,off,other_start_mean,1.018447375662221,0.05414745504378083
+e12_june_sens,35% GPU cells,aware,48.0,recency eviction,off,start_mean,1.0067674501008468,0.06253291547775336
+e12_june_sens,35% GPU cells,aware,48.0,recency eviction,off,start_p95,1.0358287986296835,0.05245874761037351
+e12_june_sens,35% GPU cells,aware,48.0,recency eviction,off,evictions,0.9620205341917171,0.013645659405768416
+e12_june_sens,35% GPU cells,fifo,32.0,hold 0.25s,off,burst_delay_mean,0.7272355547843781,0.09202136947540109
+e12_june_sens,35% GPU cells,fifo,32.0,hold 0.25s,off,other_start_mean,1.0948397783434038,0.05720243710828934
+e12_june_sens,35% GPU cells,fifo,32.0,hold 0.25s,off,start_mean,0.9979579476135898,0.06964667782962788
+e12_june_sens,35% GPU cells,fifo,32.0,hold 0.25s,off,start_p95,0.9883053636057232,0.025365726816199346
+e12_june_sens,35% GPU cells,fifo,32.0,hold 0.25s,off,evictions,0.9644340064252674,0.015521047321048129
+e12_june_sens,35% GPU cells,fifo,32.0,next-cell warm,off,burst_delay_mean,1.0334353564197902,0.08365089952760932
+e12_june_sens,35% GPU cells,fifo,32.0,next-cell warm,off,other_start_mean,0.9745428546498305,0.06493184336511493
+e12_june_sens,35% GPU cells,fifo,32.0,next-cell warm,off,start_mean,0.981520628870031,0.05082875473648461
+e12_june_sens,35% GPU cells,fifo,32.0,next-cell warm,off,start_p95,0.9836524991335971,0.034148247824693154
+e12_june_sens,35% GPU cells,fifo,32.0,next-cell warm,off,evictions,1.000056023630802,0.01389343416480869
+e12_june_sens,35% GPU cells,fifo,32.0,oracle 2s,off,burst_delay_mean,0.5697571242659365,0.0851611464681314
+e12_june_sens,35% GPU cells,fifo,32.0,oracle 2s,off,other_start_mean,1.124046173987431,0.04005132600781205
+e12_june_sens,35% GPU cells,fifo,32.0,oracle 2s,off,start_mean,0.9758517478307775,0.01251940830609136
+e12_june_sens,35% GPU cells,fifo,32.0,oracle 2s,off,start_p95,0.9657325334075992,0.0837584456553536
+e12_june_sens,35% GPU cells,fifo,32.0,oracle 2s,off,evictions,0.9435216228659078,0.017379287001596393
+e12_june_sens,35% GPU cells,fifo,32.0,recency eviction,off,burst_delay_mean,1.0108745825288605,0.13831545198054115
+e12_june_sens,35% GPU cells,fifo,32.0,recency eviction,off,other_start_mean,1.0305572626678543,0.07976975788878692
+e12_june_sens,35% GPU cells,fifo,32.0,recency eviction,off,start_mean,1.0280040586820012,0.07399426966478334
+e12_june_sens,35% GPU cells,fifo,32.0,recency eviction,off,start_p95,1.004649570260512,0.026433746839386974
+e12_june_sens,35% GPU cells,fifo,32.0,recency eviction,off,evictions,0.9791911949592202,0.00821669195890459
+e12_june_sens,35% GPU cells,fifo,48.0,hold 0.25s,off,burst_delay_mean,0.7053608076109569,0.09895546241251642
+e12_june_sens,35% GPU cells,fifo,48.0,hold 0.25s,off,other_start_mean,1.3932774590530466,0.06854917780096799
+e12_june_sens,35% GPU cells,fifo,48.0,hold 0.25s,off,start_mean,1.1736580456606005,0.07408834727651861
+e12_june_sens,35% GPU cells,fifo,48.0,hold 0.25s,off,start_p95,1.3053400106639947,0.12074396761537137
+e12_june_sens,35% GPU cells,fifo,48.0,hold 0.25s,off,evictions,0.8961008769523634,0.03716536941885914
+e12_june_sens,35% GPU cells,fifo,48.0,next-cell warm,off,burst_delay_mean,0.9829801399877869,0.06005839361735727
+e12_june_sens,35% GPU cells,fifo,48.0,next-cell warm,off,other_start_mean,1.0228933245845435,0.03690362372742393
+e12_june_sens,35% GPU cells,fifo,48.0,next-cell warm,off,start_mean,1.010686327116974,0.04134264490819544
+e12_june_sens,35% GPU cells,fifo,48.0,next-cell warm,off,start_p95,1.0236608223370722,0.09184368915836934
+e12_june_sens,35% GPU cells,fifo,48.0,next-cell warm,off,evictions,0.987234221015415,0.007091176435125162
+e12_june_sens,35% GPU cells,fifo,48.0,oracle 2s,off,burst_delay_mean,0.46690770849732105,0.03507004084792806
+e12_june_sens,35% GPU cells,fifo,48.0,oracle 2s,off,other_start_mean,1.3305811951839672,0.11876173414129183
+e12_june_sens,35% GPU cells,fifo,48.0,oracle 2s,off,start_mean,1.0537822903818712,0.04282818296200266
+e12_june_sens,35% GPU cells,fifo,48.0,oracle 2s,off,start_p95,1.2341618998970278,0.08527480800635959
+e12_june_sens,35% GPU cells,fifo,48.0,oracle 2s,off,evictions,0.8698426500097891,0.04415502076283935
+e12_june_sens,35% GPU cells,fifo,48.0,recency eviction,off,burst_delay_mean,1.0116468320633223,0.0932271816138456
+e12_june_sens,35% GPU cells,fifo,48.0,recency eviction,off,other_start_mean,1.026360997529805,0.08119754255013713
+e12_june_sens,35% GPU cells,fifo,48.0,recency eviction,off,start_mean,1.0269203785606853,0.08213543433413274
+e12_june_sens,35% GPU cells,fifo,48.0,recency eviction,off,start_p95,1.0255856154512237,0.13258436639330795
+e12_june_sens,35% GPU cells,fifo,48.0,recency eviction,off,evictions,0.9930874976578838,0.00891804188654026
+e12_june_sens,base,aware,16.0,hold 0.25s,off,burst_delay_mean,0.5934798335993128,0.06549800102770786
+e12_june_sens,base,aware,16.0,hold 0.25s,off,other_start_mean,1.2853898904872862,0.16600938273267338
+e12_june_sens,base,aware,16.0,hold 0.25s,off,start_mean,1.014681872214832,0.11373078784205964
+e12_june_sens,base,aware,16.0,hold 0.25s,off,start_p95,1.043229614871099,0.0909679554552945
+e12_june_sens,base,aware,16.0,hold 0.25s,off,evictions,0.8542655523625886,0.03517671805641309
+e12_june_sens,base,aware,16.0,next-cell warm,off,burst_delay_mean,0.9913686880590632,0.04383477745011457
+e12_june_sens,base,aware,16.0,next-cell warm,off,other_start_mean,1.0258883933041374,0.04582391061778852
+e12_june_sens,base,aware,16.0,next-cell warm,off,start_mean,1.0095943469800148,0.03049474841878047
+e12_june_sens,base,aware,16.0,next-cell warm,off,start_p95,0.9979893906049971,0.0299310994613193
+e12_june_sens,base,aware,16.0,next-cell warm,off,evictions,0.9917342322925992,0.02102593295272714
+e12_june_sens,base,aware,16.0,oracle 2s,off,burst_delay_mean,0.3957395514696268,0.03951893079788746
+e12_june_sens,base,aware,16.0,oracle 2s,off,other_start_mean,1.2441010814678184,0.27723155880628464
+e12_june_sens,base,aware,16.0,oracle 2s,off,start_mean,0.9043830254852008,0.17414154332912435
+e12_june_sens,base,aware,16.0,oracle 2s,off,start_p95,0.9711774123013062,0.13548192506205228
+e12_june_sens,base,aware,16.0,oracle 2s,off,evictions,0.803656016118171,0.04175021882774851
+e12_june_sens,base,aware,16.0,recency eviction,off,burst_delay_mean,0.8626539363664871,0.013617488235400847
+e12_june_sens,base,aware,16.0,recency eviction,off,other_start_mean,1.0018869360632419,0.08082980942569125
+e12_june_sens,base,aware,16.0,recency eviction,off,start_mean,0.9463937409336614,0.042986653028267624
+e12_june_sens,base,aware,16.0,recency eviction,off,start_p95,0.9689411751482396,0.07946233667923773
+e12_june_sens,base,aware,16.0,recency eviction,off,evictions,0.8984085275328534,0.017290140447250923
+e12_june_sens,base,aware,24.0,hold 0.25s,off,burst_delay_mean,0.5666230923846443,0.07162300187958547
+e12_june_sens,base,aware,24.0,hold 0.25s,off,other_start_mean,1.4772988054158744,0.17493266689894735
+e12_june_sens,base,aware,24.0,hold 0.25s,off,start_mean,1.0356677517567623,0.1506947508674834
+e12_june_sens,base,aware,24.0,hold 0.25s,off,start_p95,1.2222750258554902,0.18528491833122765
+e12_june_sens,base,aware,24.0,hold 0.25s,off,evictions,0.7503012600319489,0.030021420287951697
+e12_june_sens,base,aware,24.0,next-cell warm,off,burst_delay_mean,0.9745854836819421,0.067183658667814
+e12_june_sens,base,aware,24.0,next-cell warm,off,other_start_mean,1.0323062200823694,0.08111935434181786
+e12_june_sens,base,aware,24.0,next-cell warm,off,start_mean,1.005343177921803,0.06173673911489868
+e12_june_sens,base,aware,24.0,next-cell warm,off,start_p95,1.0401384477452311,0.08953676483659885
+e12_june_sens,base,aware,24.0,next-cell warm,off,evictions,0.9747282285823017,0.01847805686350365
+e12_june_sens,base,aware,24.0,oracle 2s,off,burst_delay_mean,0.35648002040367405,0.04510411138761075
+e12_june_sens,base,aware,24.0,oracle 2s,off,other_start_mean,1.4952563570912,0.1603144610949255
+e12_june_sens,base,aware,24.0,oracle 2s,off,start_mean,0.9484885625292305,0.13082478951340176
+e12_june_sens,base,aware,24.0,oracle 2s,off,start_p95,1.1773404262510778,0.21977163967763083
+e12_june_sens,base,aware,24.0,oracle 2s,off,evictions,0.6871274829721343,0.026037142941227803
+e12_june_sens,base,aware,24.0,recency eviction,off,burst_delay_mean,0.9710147659753181,0.1734303828303912
+e12_june_sens,base,aware,24.0,recency eviction,off,other_start_mean,1.000186831617928,0.0530126954090079
+e12_june_sens,base,aware,24.0,recency eviction,off,start_mean,0.9838469786245925,0.09957796118277601
+e12_june_sens,base,aware,24.0,recency eviction,off,start_p95,1.0006671298666592,0.09210977008732132
+e12_june_sens,base,aware,24.0,recency eviction,off,evictions,0.9454927136079643,0.011389517133036962
+e12_june_sens,base,fifo,16.0,hold 0.25s,off,burst_delay_mean,0.6322726814982319,0.10900944753353389
+e12_june_sens,base,fifo,16.0,hold 0.25s,off,other_start_mean,1.2663021288742353,0.2304560982881958
+e12_june_sens,base,fifo,16.0,hold 0.25s,off,start_mean,1.0324947783251446,0.1433296904208008
+e12_june_sens,base,fifo,16.0,hold 0.25s,off,start_p95,1.0740774331606078,0.13779832645473777
+e12_june_sens,base,fifo,16.0,hold 0.25s,off,evictions,0.8997909831800948,0.018396746690279082
+e12_june_sens,base,fifo,16.0,next-cell warm,off,burst_delay_mean,0.9249041417847128,0.133078339570067
+e12_june_sens,base,fifo,16.0,next-cell warm,off,other_start_mean,0.9742506957282272,0.05465246012667584
+e12_june_sens,base,fifo,16.0,next-cell warm,off,start_mean,0.9548805097918178,0.072975979829647
+e12_june_sens,base,fifo,16.0,next-cell warm,off,start_p95,1.0157842406441528,0.09567212688113627
+e12_june_sens,base,fifo,16.0,next-cell warm,off,evictions,0.9896890561184449,0.011886373823887825
+e12_june_sens,base,fifo,16.0,oracle 2s,off,burst_delay_mean,0.46663533507247557,0.040841085768332064
+e12_june_sens,base,fifo,16.0,oracle 2s,off,other_start_mean,1.255839374069154,0.2031906155371609
+e12_june_sens,base,fifo,16.0,oracle 2s,off,start_mean,0.9598583159852156,0.10037329683876434
+e12_june_sens,base,fifo,16.0,oracle 2s,off,start_p95,0.9439422551903517,0.15951932925486237
+e12_june_sens,base,fifo,16.0,oracle 2s,off,evictions,0.8722909583657741,0.01908012471530045
+e12_june_sens,base,fifo,16.0,recency eviction,off,burst_delay_mean,0.9705389316743138,0.12855838136748468
+e12_june_sens,base,fifo,16.0,recency eviction,off,other_start_mean,1.0184329660198395,0.054111153705257015
+e12_june_sens,base,fifo,16.0,recency eviction,off,start_mean,1.0115404696220276,0.06516499621668764
+e12_june_sens,base,fifo,16.0,recency eviction,off,start_p95,1.0026294145487333,0.021371616660768852
+e12_june_sens,base,fifo,16.0,recency eviction,off,evictions,0.9681904721182027,0.028306716966601756
+e12_june_sens,base,fifo,24.0,hold 0.25s,off,burst_delay_mean,0.6787332649034713,0.08672498487111481
+e12_june_sens,base,fifo,24.0,hold 0.25s,off,other_start_mean,1.5653823382850143,0.12671514642053375
+e12_june_sens,base,fifo,24.0,hold 0.25s,off,start_mean,1.1355212116869853,0.1137209893989986
+e12_june_sens,base,fifo,24.0,hold 0.25s,off,start_p95,1.4232679681156144,0.14776475858997376
+e12_june_sens,base,fifo,24.0,hold 0.25s,off,evictions,0.8119847809848693,0.027571005751912056
+e12_june_sens,base,fifo,24.0,next-cell warm,off,burst_delay_mean,0.9570577254353893,0.05862049267171525
+e12_june_sens,base,fifo,24.0,next-cell warm,off,other_start_mean,1.0150258509673549,0.041548772399500424
+e12_june_sens,base,fifo,24.0,next-cell warm,off,start_mean,0.9906305588489623,0.04493138737706948
+e12_june_sens,base,fifo,24.0,next-cell warm,off,start_p95,0.9780622808590984,0.0663117943945367
+e12_june_sens,base,fifo,24.0,next-cell warm,off,evictions,0.9881236790874356,0.008013062521821369
+e12_june_sens,base,fifo,24.0,oracle 2s,off,burst_delay_mean,0.4109323695123857,0.07667878479617331
+e12_june_sens,base,fifo,24.0,oracle 2s,off,other_start_mean,1.6051537986011528,0.20114262127656368
+e12_june_sens,base,fifo,24.0,oracle 2s,off,start_mean,1.0410906816988272,0.15244784890248878
+e12_june_sens,base,fifo,24.0,oracle 2s,off,start_p95,1.4002855099970524,0.21602379204813338
+e12_june_sens,base,fifo,24.0,oracle 2s,off,evictions,0.7636297960893733,0.02166393244006907
+e12_june_sens,base,fifo,24.0,recency eviction,off,burst_delay_mean,0.9825015332891418,0.019153785876688204
+e12_june_sens,base,fifo,24.0,recency eviction,off,other_start_mean,1.0193644659143122,0.021180360494785798
+e12_june_sens,base,fifo,24.0,recency eviction,off,start_mean,1.0022993074978024,0.014866068631866913
+e12_june_sens,base,fifo,24.0,recency eviction,off,start_p95,0.9846744499111828,0.06325922772652888
+e12_june_sens,base,fifo,24.0,recency eviction,off,evictions,0.9909972272632794,0.011811867499660428
+e12_june_sens,client rtt 0.2s,aware,16.0,hold 0.25s,off,burst_delay_mean,0.6279581283299387,0.08359550816650035
+e12_june_sens,client rtt 0.2s,aware,16.0,hold 0.25s,off,other_start_mean,1.3386854448581986,0.22984314109081422
+e12_june_sens,client rtt 0.2s,aware,16.0,hold 0.25s,off,start_mean,1.055137503180529,0.16337726319074036
+e12_june_sens,client rtt 0.2s,aware,16.0,hold 0.25s,off,start_p95,1.0730418967632798,0.15831442578422952
+e12_june_sens,client rtt 0.2s,aware,16.0,hold 0.25s,off,evictions,0.8416613213917167,0.037404346310543256
+e12_june_sens,client rtt 0.2s,aware,16.0,next-cell warm,off,burst_delay_mean,1.0050484803329787,0.09650515913573775
+e12_june_sens,client rtt 0.2s,aware,16.0,next-cell warm,off,other_start_mean,1.013095661145478,0.07048648480661666
+e12_june_sens,client rtt 0.2s,aware,16.0,next-cell warm,off,start_mean,1.007864559492061,0.08616217025475159
+e12_june_sens,client rtt 0.2s,aware,16.0,next-cell warm,off,start_p95,1.0237214004105473,0.06622842939156924
+e12_june_sens,client rtt 0.2s,aware,16.0,next-cell warm,off,evictions,1.0013336385141094,0.009888442857833961
+e12_june_sens,client rtt 0.2s,aware,16.0,oracle 2s,off,burst_delay_mean,0.4427206554157988,0.05219631809331677
+e12_june_sens,client rtt 0.2s,aware,16.0,oracle 2s,off,other_start_mean,1.3544118009550872,0.25516808021713666
+e12_june_sens,client rtt 0.2s,aware,16.0,oracle 2s,off,start_mean,0.9843245691934099,0.17899929807877157
+e12_june_sens,client rtt 0.2s,aware,16.0,oracle 2s,off,start_p95,1.0648830878297324,0.1343039027053322
+e12_june_sens,client rtt 0.2s,aware,16.0,oracle 2s,off,evictions,0.7903364277136671,0.04170857823372583
+e12_june_sens,client rtt 0.2s,aware,16.0,recency eviction,off,burst_delay_mean,0.8983483556340106,0.04220334676869837
+e12_june_sens,client rtt 0.2s,aware,16.0,recency eviction,off,other_start_mean,1.0512826393129817,0.09630717897947635
+e12_june_sens,client rtt 0.2s,aware,16.0,recency eviction,off,start_mean,0.9837261895616324,0.08051725164092488
+e12_june_sens,client rtt 0.2s,aware,16.0,recency eviction,off,start_p95,0.9861085023007238,0.03707792575901438
+e12_june_sens,client rtt 0.2s,aware,16.0,recency eviction,off,evictions,0.9002217099896491,0.02062490438182287
+e12_june_sens,client rtt 0.2s,aware,24.0,hold 0.25s,off,burst_delay_mean,0.58837897610303,0.07443764112472083
+e12_june_sens,client rtt 0.2s,aware,24.0,hold 0.25s,off,other_start_mean,1.494318308076609,0.16718194746221657
+e12_june_sens,client rtt 0.2s,aware,24.0,hold 0.25s,off,start_mean,1.0613829345168502,0.1320580597348901
+e12_june_sens,client rtt 0.2s,aware,24.0,hold 0.25s,off,start_p95,1.270607501052172,0.15021225439761896
+e12_june_sens,client rtt 0.2s,aware,24.0,hold 0.25s,off,evictions,0.7370201672645446,0.031651345747282345
+e12_june_sens,client rtt 0.2s,aware,24.0,next-cell warm,off,burst_delay_mean,1.021139101945956,0.05133947423669041
+e12_june_sens,client rtt 0.2s,aware,24.0,next-cell warm,off,other_start_mean,0.9878536304599852,0.028374235030606633
+e12_june_sens,client rtt 0.2s,aware,24.0,next-cell warm,off,start_mean,1.003431722503574,0.015887465243259583
+e12_june_sens,client rtt 0.2s,aware,24.0,next-cell warm,off,start_p95,0.9999896081969851,0.03367287522194166
+e12_june_sens,client rtt 0.2s,aware,24.0,next-cell warm,off,evictions,0.9940574391382875,0.007990857209815717
+e12_june_sens,client rtt 0.2s,aware,24.0,oracle 2s,off,burst_delay_mean,0.3693828554692554,0.046708051919104446
+e12_june_sens,client rtt 0.2s,aware,24.0,oracle 2s,off,other_start_mean,1.5371995608931919,0.2215806589777972
+e12_june_sens,client rtt 0.2s,aware,24.0,oracle 2s,off,start_mean,0.9854146000388837,0.15935506722209372
+e12_june_sens,client rtt 0.2s,aware,24.0,oracle 2s,off,start_p95,1.2612815850527315,0.23254522266465272
+e12_june_sens,client rtt 0.2s,aware,24.0,oracle 2s,off,evictions,0.6732567353710327,0.02800140543626712
+e12_june_sens,client rtt 0.2s,aware,24.0,recency eviction,off,burst_delay_mean,0.98122228789482,0.03592453326825793
+e12_june_sens,client rtt 0.2s,aware,24.0,recency eviction,off,other_start_mean,0.9716404208910638,0.05785681272613677
+e12_june_sens,client rtt 0.2s,aware,24.0,recency eviction,off,start_mean,0.97832681753572,0.04694553819514088
+e12_june_sens,client rtt 0.2s,aware,24.0,recency eviction,off,start_p95,0.9926230035985155,0.03048981554438892
+e12_june_sens,client rtt 0.2s,aware,24.0,recency eviction,off,evictions,0.9509195127867403,0.007839306602566511
+e12_june_sens,client rtt 0.2s,fifo,16.0,hold 0.25s,off,burst_delay_mean,0.6963336064897676,0.17251300221767846
+e12_june_sens,client rtt 0.2s,fifo,16.0,hold 0.25s,off,other_start_mean,1.3492712643930316,0.25046007928241687
+e12_june_sens,client rtt 0.2s,fifo,16.0,hold 0.25s,off,start_mean,1.0861437593768843,0.1555527801783506
+e12_june_sens,client rtt 0.2s,fifo,16.0,hold 0.25s,off,start_p95,1.0817186577893214,0.14592837173882692
+e12_june_sens,client rtt 0.2s,fifo,16.0,hold 0.25s,off,evictions,0.8839673443540998,0.036024152676113606
+e12_june_sens,client rtt 0.2s,fifo,16.0,next-cell warm,off,burst_delay_mean,0.9540070245671238,0.12187894735769761
+e12_june_sens,client rtt 0.2s,fifo,16.0,next-cell warm,off,other_start_mean,0.9901801713036338,0.06789501206840202
+e12_june_sens,client rtt 0.2s,fifo,16.0,next-cell warm,off,start_mean,0.9783529355007097,0.07861496746472225
+e12_june_sens,client rtt 0.2s,fifo,16.0,next-cell warm,off,start_p95,0.9972299560966057,0.11319941648511789
+e12_june_sens,client rtt 0.2s,fifo,16.0,next-cell warm,off,evictions,1.0020608270574904,0.010623951856458714
+e12_june_sens,client rtt 0.2s,fifo,16.0,oracle 2s,off,burst_delay_mean,0.5093373083365479,0.108456294654653
+e12_june_sens,client rtt 0.2s,fifo,16.0,oracle 2s,off,other_start_mean,1.3943301096248963,0.2765622356405357
+e12_june_sens,client rtt 0.2s,fifo,16.0,oracle 2s,off,start_mean,1.0438059328371085,0.16229140351672153
+e12_june_sens,client rtt 0.2s,fifo,16.0,oracle 2s,off,start_p95,1.078785000806454,0.15317710051746686
+e12_june_sens,client rtt 0.2s,fifo,16.0,oracle 2s,off,evictions,0.8584404015988394,0.03657857549898405
+e12_june_sens,client rtt 0.2s,fifo,16.0,recency eviction,off,burst_delay_mean,0.9180041546369795,0.17309166849453803
+e12_june_sens,client rtt 0.2s,fifo,16.0,recency eviction,off,other_start_mean,1.0270208738141908,0.08283669192819886
+e12_june_sens,client rtt 0.2s,fifo,16.0,recency eviction,off,start_mean,0.9861911978746196,0.08596574868383564
+e12_june_sens,client rtt 0.2s,fifo,16.0,recency eviction,off,start_p95,0.9892107913254573,0.08465237122002386
+e12_june_sens,client rtt 0.2s,fifo,16.0,recency eviction,off,evictions,0.9589930719669029,0.022824577535346113
+e12_june_sens,client rtt 0.2s,fifo,24.0,hold 0.25s,off,burst_delay_mean,0.693719747999652,0.09838833939913942
+e12_june_sens,client rtt 0.2s,fifo,24.0,hold 0.25s,off,other_start_mean,1.6061155549099546,0.1290563659045623
+e12_june_sens,client rtt 0.2s,fifo,24.0,hold 0.25s,off,start_mean,1.1752905935164477,0.12981253186622635
+e12_june_sens,client rtt 0.2s,fifo,24.0,hold 0.25s,off,start_p95,1.4960619708003795,0.1803299226525039
+e12_june_sens,client rtt 0.2s,fifo,24.0,hold 0.25s,off,evictions,0.7970873376762964,0.02515641990458375
+e12_june_sens,client rtt 0.2s,fifo,24.0,next-cell warm,off,burst_delay_mean,1.0473646350545063,0.0679345698006584
+e12_june_sens,client rtt 0.2s,fifo,24.0,next-cell warm,off,other_start_mean,1.0092015184274206,0.07324091066807525
+e12_june_sens,client rtt 0.2s,fifo,24.0,next-cell warm,off,start_mean,1.0220983767178513,0.06064112517517753
+e12_june_sens,client rtt 0.2s,fifo,24.0,next-cell warm,off,start_p95,1.0184767030271948,0.08145421953642214
+e12_june_sens,client rtt 0.2s,fifo,24.0,next-cell warm,off,evictions,1.0062047872682718,0.013751136498714577
+e12_june_sens,client rtt 0.2s,fifo,24.0,oracle 2s,off,burst_delay_mean,0.44676495436475905,0.06284826239519137
+e12_june_sens,client rtt 0.2s,fifo,24.0,oracle 2s,off,other_start_mean,1.6464769956778045,0.14058706519309389
+e12_june_sens,client rtt 0.2s,fifo,24.0,oracle 2s,off,start_mean,1.0840932158544212,0.10735826744392313
+e12_june_sens,client rtt 0.2s,fifo,24.0,oracle 2s,off,start_p95,1.520018465237063,0.20777246936930935
+e12_june_sens,client rtt 0.2s,fifo,24.0,oracle 2s,off,evictions,0.7508220488887675,0.028736897574125442
+e12_june_sens,client rtt 0.2s,fifo,24.0,recency eviction,off,burst_delay_mean,1.0414577561444822,0.07973319091852968
+e12_june_sens,client rtt 0.2s,fifo,24.0,recency eviction,off,other_start_mean,1.0361882359648273,0.08172168211438258
+e12_june_sens,client rtt 0.2s,fifo,24.0,recency eviction,off,start_mean,1.0394285736328541,0.08588756504997416
+e12_june_sens,client rtt 0.2s,fifo,24.0,recency eviction,off,start_p95,1.0563228647459846,0.12999552319734853
+e12_june_sens,client rtt 0.2s,fifo,24.0,recency eviction,off,evictions,0.9792199293863094,0.01019915558223809
+e12_june_sens,state x17,aware,16.0,hold 0.25s,off,burst_delay_mean,0.5839287228011738,0.08791885649708533
+e12_june_sens,state x17,aware,16.0,hold 0.25s,off,other_start_mean,1.1731591873061,0.09149255187427068
+e12_june_sens,state x17,aware,16.0,hold 0.25s,off,start_mean,0.8836355991129878,0.08282702207315781
+e12_june_sens,state x17,aware,16.0,hold 0.25s,off,start_p95,0.9678283926617723,0.037894974456011914
+e12_june_sens,state x17,aware,16.0,hold 0.25s,off,evictions,0.8261341097965846,0.04026937365278496
+e12_june_sens,state x17,aware,16.0,next-cell warm,off,burst_delay_mean,1.0226675225459207,0.12283924976713956
+e12_june_sens,state x17,aware,16.0,next-cell warm,off,other_start_mean,1.0953541748421096,0.06208943515204156
+e12_june_sens,state x17,aware,16.0,next-cell warm,off,start_mean,1.063442203904459,0.07330845819126931
+e12_june_sens,state x17,aware,16.0,next-cell warm,off,start_p95,1.0213413007857135,0.02399437802480166
+e12_june_sens,state x17,aware,16.0,next-cell warm,off,evictions,0.9575034759499491,0.03063644718344393
+e12_june_sens,state x17,aware,16.0,oracle 2s,off,burst_delay_mean,0.44109913640127746,0.08350922743340447
+e12_june_sens,state x17,aware,16.0,oracle 2s,off,other_start_mean,1.2102094795180274,0.1067838018534291
+e12_june_sens,state x17,aware,16.0,oracle 2s,off,start_mean,0.8426982482885274,0.07951097780629374
+e12_june_sens,state x17,aware,16.0,oracle 2s,off,start_p95,0.9293976218845016,0.04779766355295403
+e12_june_sens,state x17,aware,16.0,oracle 2s,off,evictions,0.7711736800270392,0.04782356691938419
+e12_june_sens,state x17,aware,16.0,recency eviction,off,burst_delay_mean,0.9116350980342893,0.09319862224432637
+e12_june_sens,state x17,aware,16.0,recency eviction,off,other_start_mean,1.0116880453320902,0.043157842774363804
+e12_june_sens,state x17,aware,16.0,recency eviction,off,start_mean,0.9662584775458987,0.061521837268838406
+e12_june_sens,state x17,aware,16.0,recency eviction,off,start_p95,0.9770436410114307,0.044874843465563155
+e12_june_sens,state x17,aware,16.0,recency eviction,off,evictions,0.9127142205955057,0.01970296717762944
+e12_june_sens,state x17,aware,24.0,hold 0.25s,off,burst_delay_mean,0.529217266036065,0.04070101368490127
+e12_june_sens,state x17,aware,24.0,hold 0.25s,off,other_start_mean,1.3492380719792099,0.12558492121236414
+e12_june_sens,state x17,aware,24.0,hold 0.25s,off,start_mean,0.916738937431762,0.07109870806225232
+e12_june_sens,state x17,aware,24.0,hold 0.25s,off,start_p95,1.1389806305725356,0.10331940595557496
+e12_june_sens,state x17,aware,24.0,hold 0.25s,off,evictions,0.7289391652536847,0.02278709487863972
+e12_june_sens,state x17,aware,24.0,next-cell warm,off,burst_delay_mean,1.0260826823945817,0.04851041311342915
+e12_june_sens,state x17,aware,24.0,next-cell warm,off,other_start_mean,1.2194361995302974,0.08676964971157607
+e12_june_sens,state x17,aware,24.0,next-cell warm,off,start_mean,1.1283718477993072,0.03707833131842422
+e12_june_sens,state x17,aware,24.0,next-cell warm,off,start_p95,1.1449022349659734,0.06455118678075861
+e12_june_sens,state x17,aware,24.0,next-cell warm,off,evictions,0.8831257332570047,0.035651994591496546
+e12_june_sens,state x17,aware,24.0,oracle 2s,off,burst_delay_mean,0.34906519068212905,0.04114197859082809
+e12_june_sens,state x17,aware,24.0,oracle 2s,off,other_start_mean,1.3512965817192226,0.1450360457481214
+e12_june_sens,state x17,aware,24.0,oracle 2s,off,start_mean,0.8285995627976728,0.10492756665071723
+e12_june_sens,state x17,aware,24.0,oracle 2s,off,start_p95,1.081077861022338,0.1457816678880077
+e12_june_sens,state x17,aware,24.0,oracle 2s,off,evictions,0.6670632428076857,0.02274268632215861
+e12_june_sens,state x17,aware,24.0,recency eviction,off,burst_delay_mean,0.9666748981767664,0.03796375890184686
+e12_june_sens,state x17,aware,24.0,recency eviction,off,other_start_mean,0.9858259680522716,0.040616421146375085
+e12_june_sens,state x17,aware,24.0,recency eviction,off,start_mean,0.9742398438610014,0.031686293889283686
+e12_june_sens,state x17,aware,24.0,recency eviction,off,start_p95,0.9770962326130483,0.022266198272197155
+e12_june_sens,state x17,aware,24.0,recency eviction,off,evictions,0.9599736388420057,0.011372915484919139
+e12_june_sens,state x17,fifo,16.0,hold 0.25s,off,burst_delay_mean,0.6524639558846618,0.10107915437594232
+e12_june_sens,state x17,fifo,16.0,hold 0.25s,off,other_start_mean,1.2343885376220753,0.06020925524720439
+e12_june_sens,state x17,fifo,16.0,hold 0.25s,off,start_mean,0.9738394808825845,0.09749797859736414
+e12_june_sens,state x17,fifo,16.0,hold 0.25s,off,start_p95,1.0329749000837254,0.11065465187714714
+e12_june_sens,state x17,fifo,16.0,hold 0.25s,off,evictions,0.8792047382094443,0.02164757301894874
+e12_june_sens,state x17,fifo,16.0,next-cell warm,off,burst_delay_mean,1.051911621087252,0.1038015439102548
+e12_june_sens,state x17,fifo,16.0,next-cell warm,off,other_start_mean,1.1269736268139572,0.059439742360750274
+e12_june_sens,state x17,fifo,16.0,next-cell warm,off,start_mean,1.0976345554542832,0.03786527760736725
+e12_june_sens,state x17,fifo,16.0,next-cell warm,off,start_p95,1.0955627645394679,0.07606408222390576
+e12_june_sens,state x17,fifo,16.0,next-cell warm,off,evictions,0.9636201892834642,0.02060510259419631
+e12_june_sens,state x17,fifo,16.0,oracle 2s,off,burst_delay_mean,0.5216592771845596,0.08169128491172162
+e12_june_sens,state x17,fifo,16.0,oracle 2s,off,other_start_mean,1.2932979610800166,0.15500363637354617
+e12_june_sens,state x17,fifo,16.0,oracle 2s,off,start_mean,0.9405444715428256,0.10695584800582918
+e12_june_sens,state x17,fifo,16.0,oracle 2s,off,start_p95,1.0320633869417482,0.18484030765192686
+e12_june_sens,state x17,fifo,16.0,oracle 2s,off,evictions,0.8381349139885099,0.030090472499517323
+e12_june_sens,state x17,fifo,16.0,recency eviction,off,burst_delay_mean,1.0051921021713588,0.07377912469084184
+e12_june_sens,state x17,fifo,16.0,recency eviction,off,other_start_mean,1.055256827629766,0.040569939333096425
+e12_june_sens,state x17,fifo,16.0,recency eviction,off,start_mean,1.0357557027807691,0.04583984838872279
+e12_june_sens,state x17,fifo,16.0,recency eviction,off,start_p95,1.0007843742518092,0.019981242002505274
+e12_june_sens,state x17,fifo,16.0,recency eviction,off,evictions,0.9810527017475806,0.014043538288039524
+e12_june_sens,state x17,fifo,24.0,hold 0.25s,off,burst_delay_mean,0.5905095600594642,0.043174280050635526
+e12_june_sens,state x17,fifo,24.0,hold 0.25s,off,other_start_mean,1.4269316637928218,0.11261314066238189
+e12_june_sens,state x17,fifo,24.0,hold 0.25s,off,start_mean,0.9903207193626532,0.05762293398797169
+e12_june_sens,state x17,fifo,24.0,hold 0.25s,off,start_p95,1.3698993291257724,0.1519128237497579
+e12_june_sens,state x17,fifo,24.0,hold 0.25s,off,evictions,0.7837767063115152,0.02229147558495174
+e12_june_sens,state x17,fifo,24.0,next-cell warm,off,burst_delay_mean,1.0550791635506713,0.06695385658655625
+e12_june_sens,state x17,fifo,24.0,next-cell warm,off,other_start_mean,1.2467419603234424,0.03311621755114972
+e12_june_sens,state x17,fifo,24.0,next-cell warm,off,start_mean,1.1619109929141578,0.027249646542534582
+e12_june_sens,state x17,fifo,24.0,next-cell warm,off,start_p95,1.2052564947469868,0.09692857647110883
+e12_june_sens,state x17,fifo,24.0,next-cell warm,off,evictions,0.9140591877676615,0.022847064834116835
+e12_june_sens,state x17,fifo,24.0,oracle 2s,off,burst_delay_mean,0.3832889360024503,0.02189983837307574
+e12_june_sens,state x17,fifo,24.0,oracle 2s,off,other_start_mean,1.4702664904382723,0.09710890116760676
+e12_june_sens,state x17,fifo,24.0,oracle 2s,off,start_mean,0.9141235915745451,0.060642238702997855
+e12_june_sens,state x17,fifo,24.0,oracle 2s,off,start_p95,1.381343732798107,0.16351450740748305
+e12_june_sens,state x17,fifo,24.0,oracle 2s,off,evictions,0.7348179375769723,0.026394399694077676
+e12_june_sens,state x17,fifo,24.0,recency eviction,off,burst_delay_mean,0.9934587142202534,0.008578884992849206
+e12_june_sens,state x17,fifo,24.0,recency eviction,off,other_start_mean,1.0000714956716188,0.01793390594469944
+e12_june_sens,state x17,fifo,24.0,recency eviction,off,start_mean,0.9986219583411163,0.010360011090043026
+e12_june_sens,state x17,fifo,24.0,recency eviction,off,start_p95,1.0000460409166423,0.05264202155208778
+e12_june_sens,state x17,fifo,24.0,recency eviction,off,evictions,0.9981504948791982,0.006885232497263099
+e12_june_sens,state x5,aware,16.0,hold 0.25s,off,burst_delay_mean,0.6230883732321056,0.06976453688453335
+e12_june_sens,state x5,aware,16.0,hold 0.25s,off,other_start_mean,1.3654003648015163,0.29779670424137894
+e12_june_sens,state x5,aware,16.0,hold 0.25s,off,start_mean,1.0528654965746456,0.19436669002870458
+e12_june_sens,state x5,aware,16.0,hold 0.25s,off,start_p95,1.0941072152994222,0.15844759527125268
+e12_june_sens,state x5,aware,16.0,hold 0.25s,off,evictions,0.8514281447985684,0.03784394575532657
+e12_june_sens,state x5,aware,16.0,next-cell warm,off,burst_delay_mean,1.0108810567986628,0.10963040530046048
+e12_june_sens,state x5,aware,16.0,next-cell warm,off,other_start_mean,1.0884078559096944,0.08870394510060424
+e12_june_sens,state x5,aware,16.0,next-cell warm,off,start_mean,1.0465350419756663,0.08500523571416656
+e12_june_sens,state x5,aware,16.0,next-cell warm,off,start_p95,1.0514195007355742,0.09700747289468166
+e12_june_sens,state x5,aware,16.0,next-cell warm,off,evictions,0.9784691651716144,0.005939730755228566
+e12_june_sens,state x5,aware,16.0,oracle 2s,off,burst_delay_mean,0.4336554924774916,0.050735754893957555
+e12_june_sens,state x5,aware,16.0,oracle 2s,off,other_start_mean,1.2920087808911218,0.21364623536211225
+e12_june_sens,state x5,aware,16.0,oracle 2s,off,start_mean,0.9260448814683784,0.12892194846838329
+e12_june_sens,state x5,aware,16.0,oracle 2s,off,start_p95,0.9935922902348,0.009781870852013963
+e12_june_sens,state x5,aware,16.0,oracle 2s,off,evictions,0.8041468217871565,0.03907268489262083
+e12_june_sens,state x5,aware,16.0,recency eviction,off,burst_delay_mean,0.9283362869761266,0.13606933593585696
+e12_june_sens,state x5,aware,16.0,recency eviction,off,other_start_mean,1.0644487597400718,0.0664276750083513
+e12_june_sens,state x5,aware,16.0,recency eviction,off,start_mean,1.0068083980713305,0.08753561871790716
+e12_june_sens,state x5,aware,16.0,recency eviction,off,start_p95,1.0273813534144232,0.07745509411019277
+e12_june_sens,state x5,aware,16.0,recency eviction,off,evictions,0.9092174440950419,0.02028963500798547
+e12_june_sens,state x5,aware,24.0,hold 0.25s,off,burst_delay_mean,0.5557381902468465,0.06930357340388929
+e12_june_sens,state x5,aware,24.0,hold 0.25s,off,other_start_mean,1.4243754643350475,0.09459368442992125
+e12_june_sens,state x5,aware,24.0,hold 0.25s,off,start_mean,0.9840589245927964,0.09623931099557298
+e12_june_sens,state x5,aware,24.0,hold 0.25s,off,start_p95,1.1824242795815842,0.08286596783713031
+e12_june_sens,state x5,aware,24.0,hold 0.25s,off,evictions,0.7482886169660341,0.028532602261185692
+e12_june_sens,state x5,aware,24.0,next-cell warm,off,burst_delay_mean,0.9341678889468682,0.0816616150462575
+e12_june_sens,state x5,aware,24.0,next-cell warm,off,other_start_mean,1.117460210629529,0.06809363545588493
+e12_june_sens,state x5,aware,24.0,next-cell warm,off,start_mean,1.034271219464491,0.052010938489850264
+e12_june_sens,state x5,aware,24.0,next-cell warm,off,start_p95,1.034973435530685,0.031821170926715533
+e12_june_sens,state x5,aware,24.0,next-cell warm,off,evictions,0.9321286132336615,0.01952421111310352
+e12_june_sens,state x5,aware,24.0,oracle 2s,off,burst_delay_mean,0.3569275489493128,0.039584292782879095
+e12_june_sens,state x5,aware,24.0,oracle 2s,off,other_start_mean,1.4922237138930938,0.1149161772027473
+e12_june_sens,state x5,aware,24.0,oracle 2s,off,start_mean,0.9270057816836624,0.10238371673128192
+e12_june_sens,state x5,aware,24.0,oracle 2s,off,start_p95,1.1957239154828998,0.1192807413248944
+e12_june_sens,state x5,aware,24.0,oracle 2s,off,evictions,0.6819689982801421,0.023084530310869815
+e12_june_sens,state x5,aware,24.0,recency eviction,off,burst_delay_mean,0.9425963174942098,0.052898017573573604
+e12_june_sens,state x5,aware,24.0,recency eviction,off,other_start_mean,0.9739810573071226,0.03492068406543147
+e12_june_sens,state x5,aware,24.0,recency eviction,off,start_mean,0.9595348438832347,0.043316764716569735
+e12_june_sens,state x5,aware,24.0,recency eviction,off,start_p95,0.9513645278959368,0.05491291701580472
+e12_june_sens,state x5,aware,24.0,recency eviction,off,evictions,0.9536389222594313,0.007141879457522067
+e12_june_sens,state x5,fifo,16.0,hold 0.25s,off,burst_delay_mean,0.6846245086937638,0.12211730487780978
+e12_june_sens,state x5,fifo,16.0,hold 0.25s,off,other_start_mean,1.2793264290028339,0.12966313270252267
+e12_june_sens,state x5,fifo,16.0,hold 0.25s,off,start_mean,1.0444940620386216,0.11134027618322757
+e12_june_sens,state x5,fifo,16.0,hold 0.25s,off,start_p95,1.0491855822233824,0.09542390016378799
+e12_june_sens,state x5,fifo,16.0,hold 0.25s,off,evictions,0.8968206100787427,0.03885258895617264
+e12_june_sens,state x5,fifo,16.0,next-cell warm,off,burst_delay_mean,0.9936969485735825,0.07746944780064104
+e12_june_sens,state x5,fifo,16.0,next-cell warm,off,other_start_mean,1.0592566774153576,0.060804284506195155
+e12_june_sens,state x5,fifo,16.0,next-cell warm,off,start_mean,1.0337397448149925,0.06751599992273201
+e12_june_sens,state x5,fifo,16.0,next-cell warm,off,start_p95,1.028846210157246,0.031065707574038953
+e12_june_sens,state x5,fifo,16.0,next-cell warm,off,evictions,0.9803737400469684,0.012787566847486359
+e12_june_sens,state x5,fifo,16.0,oracle 2s,off,burst_delay_mean,0.5051522119088997,0.06947545032447626
+e12_june_sens,state x5,fifo,16.0,oracle 2s,off,other_start_mean,1.2975325686359107,0.17438704444084607
+e12_june_sens,state x5,fifo,16.0,oracle 2s,off,start_mean,0.9839554860192952,0.12245924161452044
+e12_june_sens,state x5,fifo,16.0,oracle 2s,off,start_p95,1.0565551005213565,0.14631628113326575
+e12_june_sens,state x5,fifo,16.0,oracle 2s,off,evictions,0.8601408077474497,0.034458951598056564
+e12_june_sens,state x5,fifo,16.0,recency eviction,off,burst_delay_mean,1.0526969874936676,0.1287118088108734
+e12_june_sens,state x5,fifo,16.0,recency eviction,off,other_start_mean,1.0640220308454065,0.09536539360842897
+e12_june_sens,state x5,fifo,16.0,recency eviction,off,start_mean,1.0576401994633189,0.09173673300379286
+e12_june_sens,state x5,fifo,16.0,recency eviction,off,start_p95,1.0230367618481186,0.028080069108204937
+e12_june_sens,state x5,fifo,16.0,recency eviction,off,evictions,0.9714885663691131,0.007169206352027058
+e12_june_sens,state x5,fifo,24.0,hold 0.25s,off,burst_delay_mean,0.6432626964341657,0.07289073225679153
+e12_june_sens,state x5,fifo,24.0,hold 0.25s,off,other_start_mean,1.5272094393618016,0.184472215825647
+e12_june_sens,state x5,fifo,24.0,hold 0.25s,off,start_mean,1.0972017551483684,0.14824300821745384
+e12_june_sens,state x5,fifo,24.0,hold 0.25s,off,start_p95,1.4304233438999243,0.16242510175336494
+e12_june_sens,state x5,fifo,24.0,hold 0.25s,off,evictions,0.8048021276603483,0.028428943214963153
+e12_june_sens,state x5,fifo,24.0,next-cell warm,off,burst_delay_mean,0.9751785741924074,0.08085559414556832
+e12_june_sens,state x5,fifo,24.0,next-cell warm,off,other_start_mean,1.0909331870294063,0.06167748653815777
+e12_june_sens,state x5,fifo,24.0,next-cell warm,off,start_mean,1.0341652483704649,0.06119200510039399
+e12_june_sens,state x5,fifo,24.0,next-cell warm,off,start_p95,1.0994247199218037,0.10287285331854995
+e12_june_sens,state x5,fifo,24.0,next-cell warm,off,evictions,0.9482469729923659,0.01676370369550251
+e12_june_sens,state x5,fifo,24.0,oracle 2s,off,burst_delay_mean,0.3971453554007165,0.0491931528205333
+e12_june_sens,state x5,fifo,24.0,oracle 2s,off,other_start_mean,1.5801657893433343,0.19259613971185305
+e12_june_sens,state x5,fifo,24.0,oracle 2s,off,start_mean,1.0231686264722732,0.14156497309788615
+e12_june_sens,state x5,fifo,24.0,oracle 2s,off,start_p95,1.4457047106843306,0.2370283492788671
+e12_june_sens,state x5,fifo,24.0,oracle 2s,off,evictions,0.7546408537258896,0.030084538814360927
+e12_june_sens,state x5,fifo,24.0,recency eviction,off,burst_delay_mean,1.0062820410244833,0.029391620323517494
+e12_june_sens,state x5,fifo,24.0,recency eviction,off,other_start_mean,0.9927201000841916,0.026956353426422337
+e12_june_sens,state x5,fifo,24.0,recency eviction,off,start_mean,0.9963631850541013,0.024818467765186338
+e12_june_sens,state x5,fifo,24.0,recency eviction,off,start_p95,0.9564038130430026,0.03606568059128136
+e12_june_sens,state x5,fifo,24.0,recency eviction,off,evictions,1.0001542165683595,0.009285826849660695

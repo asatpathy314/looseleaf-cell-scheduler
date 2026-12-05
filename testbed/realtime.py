@@ -250,4 +250,6 @@ class RealTimeSimulator(Simulator):
                          predictor=getattr(self.predictor, "name", "?"), requests=self.requests,
                          sessions=self.sessions, hosts=self.hosts, occupancy_slot_s=self._occ,
                          evictions=self.evictions, prefetch_skipped=self.prefetch_skipped,
-                         end_time=self.now, events=self.events, users=users, timeseries=self.timeseries)
+                         end_time=self.now, events=self.events, users=users, timeseries=self.timeseries,
+                         holds=self.holds, hold_hits=self.hold_hits, hold_slot_s=self.hold_slot_s,
+                         runahead_warms=self.runahead_warms)

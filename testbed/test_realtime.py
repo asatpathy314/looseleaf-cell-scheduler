@@ -5,8 +5,6 @@
 from __future__ import annotations
 
 import queue
-import threading
-import time
 
 from looseleaf_sim.engine import SimConfig
 from looseleaf_sim.model import Cell, CostModel, PREFETCH, RUN
@@ -14,38 +12,8 @@ from looseleaf_sim.policies import make_policy
 from looseleaf_sim.predictor import OraclePredictor
 from looseleaf_sim.workload import Workload
 
+from testbed.fake import FakePool
 from testbed.realtime import RealTimeSimulator
-
-
-class FakePool:
-    """Replies after a sleep: assign 10 ms, restore 20 ms, exec = the cell's
-    scripted seconds, evict 10 ms. One command at a time per worker."""
-
-    def __init__(self, k: int, done_q: queue.Queue, exec_s: dict) -> None:
-        self.qs = [queue.Queue() for _ in range(k)]
-        self.done_q = done_q
-        self.exec_s = exec_s
-        self.log: list = []
-        self.busy = [0] * k
-        for w in range(k):
-            threading.Thread(target=self._pump, args=(w,), daemon=True).start()
-
-    def _pump(self, w: int) -> None:
-        while True:
-            cmd, cb, args = self.qs[w].get()
-            self.busy[w] += 1
-            assert self.busy[w] == 1, "two commands at once on one worker"
-            op = cmd[0]
-            dt = {"assign": 0.01, "restore": 0.02, "evict": 0.01}.get(op, 0.0)
-            if op == "exec":
-                dt = self.exec_s[cmd[2]]
-            time.sleep(dt)
-            self.log.append((w, op))
-            self.busy[w] -= 1
-            self.done_q.put((cb, ({"ok": True, "s": dt},) + args))
-
-    def submit(self, w, cmd, cb, *args):
-        self.qs[w].put((cmd, cb, args))
 
 
 class Script(Workload):
