@@ -1,7 +1,7 @@
 """Run one testbed experiment on the local GPU.
 
   python -m testbed.run --policy sjf --users 6 --slots 3 --duration 900 --name sjf_u6
-  python -m testbed.run --workload june --policy aware --gate quiet --users 12 --slots 4 --name june_quiet
+  python -m testbed.run --workload june --policy aware --gate paperweight --users 12 --slots 4 --name june_paperweight
   python -m testbed.run --workload june --policy aware --users 12 --slots 4 --duration 120 --warmup 20 --dry-run
 
 Steps:
@@ -70,9 +70,9 @@ def load_setups(paths: list) -> dict:
 
 def add_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--policy", default="sjf")
-    ap.add_argument("--gate", default="native", choices=("native", "off", "always", "selective", "quiet"))
-    ap.add_argument("--gate-quiet-s", type=float, default=30.0,
-                    help="quiet gate: a prefetch may evict only a worker idle at least this long")
+    ap.add_argument("--gate", default="native", choices=("native", "off", "always", "selective", "paperweight"))
+    ap.add_argument("--gate-idle-s", type=float, default=30.0,
+                    help="Paperweight gate: a prefetch may evict only a worker idle at least this long")
     ap.add_argument("--workload", default="corpus", choices=("corpus", "june"),
                     help="june: real notebook rhythm (data/june_runs.jsonl) over the measured cells")
     ap.add_argument("--june", default=os.path.join(ROOT, "data", "june_runs.jsonl"))
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
                     victim_order=args.victim_order)
     cfg.priorities = {u.name: u.priority for u in profiles}
     gate = None if args.gate in ("native", "off") else (
-        make_gate("quiet", min_idle_s=args.gate_quiet_s) if args.gate == "quiet" else make_gate(args.gate))
+        make_gate("paperweight", min_idle_s=args.gate_idle_s) if args.gate == "paperweight" else make_gate(args.gate))
     policy = make_policy(args.policy, gate=gate)
 
     from testbed.realtime import RealTimeSimulator

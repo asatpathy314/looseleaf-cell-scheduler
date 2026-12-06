@@ -2,7 +2,7 @@
 
 Reads the per-run records of ``eval/june_extract.py`` (JuNE: 19 people,
 31 sessions, 9,055 code-cell runs) and reports the numbers the E12
-experiments and the ``quiet`` prefetch gate rest on:
+experiments and the ``paperweight`` prefetch gate rest on:
 
   * how runs split into edited / new / unchanged re-runs, i.e. how many an
     edit-triggered prefetch can see at all;

@@ -19,17 +19,20 @@ Gates (the October deck's three arms, holding the ordering fixed):
                * an eviction may only displace a keep-warm (IDLE) worker,
                  never another session's prepared (RESERVED) one.
 
-  quiet      admit when it costs no other session anything it is likely
-             to need: into a free slot always; by eviction only if the
-             victim is a keep-warm (IDLE) worker whose session has been
-             quiet for ``min_idle_s``. Real notebook traces (JuNE,
+  paperweight
+             holds a recently used session's worker in place, the way a
+             paperweight holds a loose leaf. Admit when it costs no other
+             session anything it is likely to need: into a free slot
+             always; by eviction only if the victim is a keep-warm (IDLE)
+             worker whose session has been idle for ``min_idle_s``
+             (default 30 s). Real notebook traces (JuNE,
              ``eval/june_analyze.py``) put numbers on both sides of that
              trade: a prefetched run arrives within 10 s of its prefetch
              49% of the time, and a session whose last cell ended t seconds
              ago runs again within 10 s with probability 0.46 (t = 0),
              0.31 (10 s), 0.20 (30 s), 0.15 (60 s). Evicting a worker
              that just went idle for a prefetch is a coin flip that costs
-             a cold start; evicting one that has been quiet for a minute
+             a cold start; evicting one that has been idle for a minute
              is not.
 
 Like the policies, a gate is a pure function of ``SchedState``.
@@ -87,8 +90,8 @@ class SelectiveGate(PrefetchGate):
         return True
 
 
-class QuietGate(PrefetchGate):
-    name = "quiet"
+class PaperweightGate(PrefetchGate):
+    name = "paperweight"
 
     def __init__(self, min_idle_s: float = 30.0) -> None:
         self.min_idle_s = float(min_idle_s)
@@ -104,7 +107,7 @@ class QuietGate(PrefetchGate):
         return state.now - v.last_access >= self.min_idle_s
 
 
-GATE_NAMES = ("off", "always", "selective", "quiet")
+GATE_NAMES = ("off", "always", "selective", "paperweight")
 
 
 def make_gate(name: Optional[str], **kw) -> PrefetchGate:
@@ -114,6 +117,6 @@ def make_gate(name: Optional[str], **kw) -> PrefetchGate:
         return OffGate()
     if name == "selective":
         return SelectiveGate(**kw)
-    if name == "quiet":
-        return QuietGate(**kw)
+    if name == "paperweight":
+        return PaperweightGate(**kw)
     raise ValueError(f"unknown prefetch gate {name!r}; choose from {GATE_NAMES}")

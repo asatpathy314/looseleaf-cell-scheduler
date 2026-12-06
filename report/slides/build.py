@@ -141,9 +141,9 @@ def slide4():
         b.append(f'<line x1="{x(t):.1f}" y1="{Y0}" x2="{x(t):.1f}" y2="{Y0 + 8}" stroke="#9aa0a6" stroke-width="2"/>')
         b.append(T(x(t), Y0 + 36, str(t), 22, fill=INK2, anchor="middle"))
     b.append(T((X0 + X1) / 2, Y0 + 80, "seconds since the session's last cell finished", 23, fill=INK2, anchor="middle"))
-    # the gate
+    # where the Paperweight rule stops protecting the worker
     b.append(f'<line x1="{x(GATE):.1f}" y1="{Y1 - 8}" x2="{x(GATE):.1f}" y2="{Y0}" stroke="{INK}" stroke-width="3"/>')
-    b.append(T(x(GATE), Y1 - 18, "30 s gate", 24, 700, anchor="middle"))
+    b.append(T(x(GATE), Y1 - 18, "Paperweight lifts at 30 s", 24, 700, anchor="middle"))
     # prefetch reference
     yb = y(pre)
     b.append(f'<line x1="{X0}" y1="{yb:.1f}" x2="{X1}" y2="{yb:.1f}" stroke="{BLUE}" stroke-width="4"/>')
@@ -161,7 +161,7 @@ def slide4():
     b.append(T(596, y(val[GATE]) - 45, "idle session runs again", 24))
     # what the two sides mean
     b.append(T(X0 + 20, 562, "Just used:", 25, 700) + T(X0 + 20, 594, "often runs again soon", 24))
-    b.append(T(x(GATE) + 22, 562, "Quiet for 30 s:", 25, 700) + T(x(GATE) + 22, 594, "only 1 in 5 runs again soon", 24))
+    b.append(T(x(GATE) + 22, 562, "Idle for 30 s:", 25, 700) + T(x(GATE) + 22, 594, "only 1 in 5 runs again soon", 24))
     b.append(T(X0, 792, f"Source: JuNE notebook traces ({st['runs']:,} cell runs). Prefetch timing is modelled.", 20, fill=INK2))
     return svg(W, H, b)
 
@@ -185,7 +185,7 @@ def slide5():
     b.append(f'<rect x="150" y="20" width="700" height="186" rx="14" fill="#FFF6D6" stroke="{YELLOW_S}" stroke-width="3"/>')
     b.append(T(500, 62, "Policy module", 30, 700, anchor="middle"))
     for i, (lab, items) in enumerate((("ordering", "FIFO · SJF · fair · priority · aware"),
-                                      ("prefetch gate", "always · selective · quiet"))):
+                                      ("prefetch gate", "always · selective · paperweight"))):
         yy = 84 + i * 56
         b.append(f'<rect x="176" y="{yy}" width="648" height="44" rx="9" fill="#fff" stroke="{YELLOW_S}" stroke-width="2"/>')
         b.append(T(194, yy + 30, lab, 23, 700) + T(360, yy + 30, items, 23, fill="#333"))
@@ -211,7 +211,7 @@ def slide5():
 
 
 SLIDES = {"s3_ordering": (slide3, "A queue that knows cold starts", "Short and cheap-to-start goes first; nobody waits forever."),
-          "s4_quiet_gate": (slide4, "The quiet gate", "A prefetch may evict only a worker that has been quiet for 30 s."),
+          "s4_paperweight": (slide4, "Paperweight", "A prefetch may evict only a worker that has been idle for 30 s."),
           "s5_pipeline": (slide5, "How we built it", "One policy module, three places it runs.")}
 
 PREVIEW = """<!doctype html><html><head><style>

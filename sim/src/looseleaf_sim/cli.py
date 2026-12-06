@@ -61,8 +61,8 @@ def _add_common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--gate-busy-frac", type=float, default=0.75, help="selective gate: max busy share")
     p.add_argument("--gate-usefulness", type=float, default=0.5, help="selective gate: min usefulness")
     p.add_argument("--gate-ignore-queue", action="store_true", help="selective gate: drop the empty-queue rule")
-    p.add_argument("--gate-quiet-s", type=float, default=30.0,
-                   help="quiet gate: a prefetch may evict only a worker idle at least this long")
+    p.add_argument("--gate-idle-s", type=float, default=30.0,
+                   help="Paperweight gate: a prefetch may evict only a worker idle at least this long")
     p.add_argument("--gate-allow-reserved", action="store_true",
                    help="selective gate: allow evicting RESERVED workers")
     p.add_argument("--predictor", default="ewma", choices=sorted(set(PREDICTORS) | set(ALIASES)))
@@ -188,8 +188,8 @@ def build(args, *, policy: str, users: int, seed: int, reserve: int, gate_mode: 
                          protect_reserved=not args.gate_allow_reserved)
     elif gate_mode == "always":
         gate = make_gate("always")
-    elif gate_mode == "quiet":
-        gate = make_gate("quiet", min_idle_s=args.gate_quiet_s)
+    elif gate_mode == "paperweight":
+        gate = make_gate("paperweight", min_idle_s=args.gate_idle_s)
     pol = make_policy(policy, gate=gate, **pkw)
     return Simulator(cfg, pol, wl, predictor=make_predictor(args.predictor))
 

@@ -281,9 +281,9 @@ def test_event_log_round_trips_the_run_ahead_fields(build):
 
 
 # ----------------------------------------------------------------------
-# the quiet prefetch gate
+# the Paperweight prefetch gate
 # ----------------------------------------------------------------------
-def _quiet(build, t_prefetch: float, min_idle_s: float = 30.0):
+def _paperweight(build, t_prefetch: float, min_idle_s: float = 30.0):
     """One GPU. s1 runs a cell (worker idle from t = 1.5 s); s2 edits a cell
     at ``t_prefetch`` and runs it 5 s later."""
     from looseleaf_sim.prefetch_gate import make_gate
@@ -291,29 +291,29 @@ def _quiet(build, t_prefetch: float, min_idle_s: float = 30.0):
     items = [(0.0, RUN, kcell("a1"), "s1", "u1"), (t_prefetch, PREFETCH, b, "s2", "u2"),
              (t_prefetch + 5.0, RUN, b, "s2", "u2")]
     sim, _ = build(items, slots=1)
-    sim.policy.gate = make_gate("quiet", min_idle_s=min_idle_s)
+    sim.policy.gate = make_gate("paperweight", min_idle_s=min_idle_s)
     res = sim.run()
     return res, _by_cell(res)["b1"]
 
 
-def test_quiet_gate_does_not_evict_a_worker_that_just_went_idle(build):
-    res, r = _quiet(build, t_prefetch=10.0)
+def test_paperweight_does_not_evict_a_worker_that_just_went_idle(build):
+    res, r = _paperweight(build, t_prefetch=10.0)
     # s1's worker has been idle 8.5 s: the prefetch waits, the run pays the cold start
     assert not r.prefetch_hit and abs(r.start_latency - 0.7) < 1e-9
     assert res.evictions == 1                      # by the run, not by the prefetch
 
 
-def test_quiet_gate_lets_a_prefetch_evict_a_quiet_worker(build):
-    res, r = _quiet(build, t_prefetch=40.0)
+def test_paperweight_lets_a_prefetch_evict_a_long_idle_worker(build):
+    res, r = _paperweight(build, t_prefetch=40.0)
     assert r.prefetch_hit and r.start_latency == 0.0
     assert res.evictions == 1
 
 
-def test_quiet_gate_always_uses_a_free_slot(build):
+def test_paperweight_always_uses_a_free_slot(build):
     from looseleaf_sim.prefetch_gate import make_gate
     b = kcell("b1")
     sim, _ = build([(0.0, RUN, kcell("a1"), "s1", "u1"), (2.0, PREFETCH, b, "s2", "u2"), (7.0, RUN, b, "s2", "u2")],
                    slots=2)
-    sim.policy.gate = make_gate("quiet", min_idle_s=1e9)
+    sim.policy.gate = make_gate("paperweight", min_idle_s=1e9)
     res = sim.run()
     assert _by_cell(res)["b1"].prefetch_hit and res.evictions == 0

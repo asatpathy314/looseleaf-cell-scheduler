@@ -48,7 +48,7 @@ python eval/run_testbed.py                  # the matrix: 7 runs x 15 min, ~2 h 
 python -m testbed.run --policy sjf --users 6 --slots 3 --duration 900 --name sjf_u6
 python -m testbed.report --all              # dashboards + results/testbed_runs.csv
 
-# E12: real notebook rhythm (JuNE) and the quiet prefetch gate, 4 arms per seed
+# E12: real notebook rhythm (JuNE) and the Paperweight prefetch gate, 4 arms per seed
 python eval/run_testbed.py --matrix june --quick --users 16          # 3-minute pilot
 python eval/run_testbed.py --matrix june --users 16 --seeds 0,1 --duration 660 --warmup 60
 python eval/run_testbed.py --matrix june --collect                   # table + paired comparisons

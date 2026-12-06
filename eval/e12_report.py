@@ -82,10 +82,10 @@ def record(exp: str, setting: str, policy: str, users, arm: str, base: str, metr
 # ----------------------------------------------------------------------
 def gates() -> None:
     rows = load("e12_june_gates")
-    arms = ("off", "selective", "quiet 0s", "quiet 10s", "quiet 30s", "quiet 60s", "quiet 120s")
+    arms = ("off", "selective", "paperweight 0s", "paperweight 10s", "paperweight 30s", "paperweight 60s", "paperweight 120s")
     for metric in ("start_mean", "start_p95", "evictions"):
         print(f"\n== E12 gates: {metric} relative to 'always' (same seed); <0 is better ==")
-        print(f"{'policy':8s}{'users':>5s} {'always (abs)':>12s}" + "".join(f"{a:>13s}" for a in arms))
+        print(f"{'policy':8s}{'users':>5s} {'always (abs)':>12s}" + "".join(f"{a:>17s}" for a in arms))
         for pol in ("default", "fifo", "aware"):
             for u in sorted({r["users"] for r in rows}):
                 sel = [r for r in rows if r["policy"] == pol and r["users"] == u]
@@ -93,24 +93,24 @@ def gates() -> None:
                 for a in arms:
                     m, ci = paired(sel, lambda r, a=a: r["label"] == a, lambda r: r["label"] == "always", metric)
                     record("e12_june_gates", "base", pol, u, a, "always", metric, m, ci)
-                    line += " " + pct(m, ci)
+                    line += pct(m, ci).rjust(17)
                 print(line)
             print()
     print("== E12 gates: median start latency (s), absolute ==")
-    print(f"{'policy':8s}{'users':>5s}" + "".join(f"{a:>11s}" for a in ("off", "always", "selective", "quiet 30s")))
+    print(f"{'policy':8s}{'users':>5s}" + "".join(f"{a:>17s}" for a in ("off", "always", "selective", "paperweight 30s")))
     for pol in ("default", "fifo", "aware"):
         for u in sorted({r["users"] for r in rows}):
             sel = [r for r in rows if r["policy"] == pol and r["users"] == u]
             print(f"{pol:8s}{int(u):5d}" + "".join(
-                num(*absolute(sel, lambda r, a=a: r["label"] == a, "start_p50"), w=11)
-                for a in ("off", "always", "selective", "quiet 30s")))
+                num(*absolute(sel, lambda r, a=a: r["label"] == a, "start_p50"), w=17)
+                for a in ("off", "always", "selective", "paperweight 30s")))
 
 
 def gate_sens() -> None:
     rows = load("e12_june_gate_sens")
     print("\n== E12 gate sensitivity: mean start latency relative to 'always' (same seed) ==")
     print(f"{'setting':26s}{'policy':7s}{'users':>5s} {'always (abs)':>12s}" + "".join(
-        f"{a:>13s}" for a in ("off", "selective", "quiet 30s")))
+        f"{a:>17s}" for a in ("off", "selective", "paperweight 30s")))
     settings = []
     for r in rows:
         st = r["label"].split("|")[0]
@@ -122,10 +122,10 @@ def gate_sens() -> None:
                 sel = [r for r in rows if r["policy"] == pol and r["users"] == u and r["label"].startswith(st + "|")]
                 arm_of = lambda r: r["label"].split("|")[1]  # noqa: E731
                 line = f"{st:26s}{pol:7s}{int(u):5d} {num(*absolute(sel, lambda r: arm_of(r) == 'always', 'start_mean'), w=12)}"
-                for a in ("off", "selective", "quiet 30s"):
+                for a in ("off", "selective", "paperweight 30s"):
                     m, ci = paired(sel, lambda r, a=a: arm_of(r) == a, lambda r: arm_of(r) == "always", "start_mean")
                     record("e12_june_gate_sens", st, pol, u, a, "always", "start_mean", m, ci)
-                    line += " " + pct(m, ci)
+                    line += pct(m, ci).rjust(17)
                 print(line)
         print()
 
@@ -134,27 +134,27 @@ def load_exp() -> None:
     rows = load("e12_june_load")
     is_ = lambda pol, lab: (lambda r: r["policy"] == pol and r["label"] == lab)  # noqa: E731
     arms = (("fifo", "native"), ("sjf", "native"), ("fair", "native"), ("aware", "native"),
-            ("default", "quiet 30s"), ("sjf", "quiet 30s"), ("aware", "quiet 30s"))
+            ("default", "paperweight 30s"), ("sjf", "paperweight 30s"), ("aware", "paperweight 30s"))
     for metric in ("start_mean", "start_p95"):
         print(f"\n== E12 load: {metric} relative to today's dispatcher (default, prefetch always), same seed ==")
-        print(f"{'users':>5s} {'default (abs)':>13s}" + "".join(f"{p + ('+quiet' if g != 'native' else ''):>14s}" for p, g in arms))
+        print(f"{'users':>5s} {'default (abs)':>13s}" + "".join(f"{p + ('+paperweight' if g != 'native' else ''):>19s}" for p, g in arms))
         for u in sorted({r["users"] for r in rows}):
             sel = [r for r in rows if r["users"] == u]
             line = f"{int(u):5d} {num(*absolute(sel, is_('default', 'native'), metric), w=13)}"
             for p, g in arms:
                 m, ci = paired(sel, is_(p, g), is_("default", "native"), metric)
-                record("e12_june_load", "base", p + ("+quiet" if g != "native" else ""), u, g, "default", metric, m, ci)
-                line += "  " + pct(m, ci)
+                record("e12_june_load", "base", p + ("+paperweight" if g != "native" else ""), u, g, "default", metric, m, ci)
+                line += pct(m, ci).rjust(19)
             print(line)
-    print("\n== E12 load: aware + quiet gate relative to each queueing baseline (mean / p95 start latency) ==")
+    print("\n== E12 load: aware + Paperweight gate relative to each queueing baseline (mean / p95 start latency) ==")
     print(f"{'users':>5s}" + "".join(f"{'vs ' + b:>26s}" for b in ("fifo", "sjf", "aware (selective)")))
     for u in sorted({r["users"] for r in rows}):
         sel = [r for r in rows if r["users"] == u]
         line = f"{int(u):5d}"
         for b in ("fifo", "sjf", "aware"):
             for metric in ("start_mean", "start_p95"):
-                m, ci = paired(sel, is_("aware", "quiet 30s"), is_(b, "native"), metric)
-                record("e12_june_load", "base", "aware+quiet", u, "quiet 30s", b, metric, m, ci)
+                m, ci = paired(sel, is_("aware", "paperweight 30s"), is_(b, "native"), metric)
+                record("e12_june_load", "base", "aware+paperweight", u, "paperweight 30s", b, metric, m, ci)
                 line += " " + pct(m, ci)
         print(line)
 
@@ -217,7 +217,7 @@ def figures() -> None:
     ps.setup()
     out_dir = os.path.join(ROOT, "report", "figures")
     os.makedirs(out_dir, exist_ok=True)
-    gate_color = dict(ps.GATE_COLOR, **{"quiet 30s": ps.SLOTS[3]})
+    gate_color = dict(ps.GATE_COLOR, **{"paperweight 30s": ps.SLOTS[3]})
     is_label = lambda a: (lambda r: r["label"] == a)  # noqa: E731
 
     # (1) prefetch gates: mean start latency and evictions relative to "always"
@@ -228,9 +228,9 @@ def figures() -> None:
         rows_of = lambda u, pol=pol: [r for r in rows if r["policy"] == pol and r["users"] == u]  # noqa: E731
         for row, metric in enumerate(("start_mean", "evictions")):
             ax = axes[row][col]
-            for arm, marker in (("off", "s"), ("selective", "^"), ("quiet 30s", "o")):
+            for arm, marker in (("off", "s"), ("selective", "^"), ("paperweight 30s", "o")):
                 _rel_series(ax, users, rows_of, is_label(arm), is_label("always"), metric, gate_color[arm],
-                            {"off": "prefetch off", "selective": "selective gate", "quiet 30s": "quiet gate (30 s)"}[arm],
+                            {"off": "prefetch off", "selective": "selective gate", "paperweight 30s": "Paperweight (30 s)"}[arm],
                             marker)
             ax.axhline(0, color=ps.INK2, lw=1.0, zorder=1)
             ax.set_xticks(users)
@@ -281,7 +281,7 @@ def figures() -> None:
               ("fifo", "native", ps.POLICY_COLOR["fifo"], "s", "FIFO"),
               ("sjf", "native", ps.POLICY_COLOR["sjf"], "^", "SJF"),
               ("aware", "native", ps.POLICY_COLOR["aware"], "d", "aware v2 (selective gate)"),
-              ("aware", "quiet 30s", ps.SLOTS[7], "o", "aware v2 + quiet gate"))
+              ("aware", "paperweight 30s", ps.SLOTS[7], "o", "aware v2 + Paperweight"))
     for ax, metric, name in zip(axes, ("start_mean", "start_p95"), ("Mean start latency", "p95 start latency")):
         for pol, lab, color, marker, label in series:
             ys, es = [], []

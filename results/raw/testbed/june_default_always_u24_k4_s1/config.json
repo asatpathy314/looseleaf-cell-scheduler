@@ -1,7 +1,7 @@
 {
   "policy": "default",
   "gate": "always",
-  "gate_quiet_s": 30.0,
+  "gate_idle_s": 30.0,
   "workload": "june",
   "june": "/home/ubuntu/ll/data/june_runs.jsonl",
   "p_gpu": 1.0,

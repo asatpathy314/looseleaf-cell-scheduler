@@ -94,7 +94,7 @@ def sim_run(cfg: dict, cal: dict, seed: int, exec_scale: float = None) -> dict:
                    runahead_warm=cfg.get("runahead_warm", False), victim_order=cfg.get("victim_order", "class"))
     sc.priorities = {u.name: u.priority for u in profiles}
     gate = None if cfg["gate"] in ("native", "off") else (
-        make_gate("quiet", min_idle_s=cfg.get("gate_quiet_s", 30.0)) if cfg["gate"] == "quiet" else make_gate(cfg["gate"]))
+        make_gate("paperweight", min_idle_s=cfg.get("gate_idle_s", 30.0)) if cfg["gate"] == "paperweight" else make_gate(cfg["gate"]))
     res = Simulator(sc, make_policy(cfg["policy"], gate=gate), wl, predictor=make_predictor(cfg["predictor"])).run()
     s = summarize(res)
     k = exec_scale or 1.0                      # the testbed counts work in corpus (unscaled) cell times

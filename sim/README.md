@@ -23,9 +23,9 @@ python -m looseleaf_sim run --workload corpus --corpus ../data/cells.jsonl \
     --cost-model ../data/calibration.json --policy aware --predictor hybrid --users 40 \
     --duration 14400 --warmup 600 --monitor-interval 10 --events events.jsonl
 
-# real notebook rhythm (JuNE) with the quiet prefetch gate
+# real notebook rhythm (JuNE) with the Paperweight prefetch gate
 python -m looseleaf_sim run --workload june --june ../data/june_runs.jsonl --corpus ../data/cells.jsonl \
-    --cost-model ../data/calibration.json --policy aware --predictor hybrid --prefetch-mode quiet \
+    --cost-model ../data/calibration.json --policy aware --predictor hybrid --prefetch-mode paperweight \
     --users 16 --duration 14400 --warmup 600
 ```
 
@@ -84,9 +84,9 @@ the ordering held fixed (`--prefetch-mode`, or `make_policy(..., gate=...)`):
 `--gate-busy-frac` of the slots busy, the user's prefetches usually turn
 into runs, and never displacing another session's RESERVED worker), or
 `native` (each policy's own: `always`, except `aware` = `selective`), or
-`quiet` (a free slot is always granted; an eviction only of an IDLE worker
-whose session has been quiet for `--gate-quiet-s`, default 30 s, and never
-of a RESERVED one). `quiet` comes from the JuNE traces: a session idle for
+`paperweight` (a free slot is always granted; an eviction only of an IDLE worker
+whose session has been idle for `--gate-idle-s`, default 30 s, and never
+of a RESERVED one). `paperweight` comes from the JuNE traces: a session idle for
 under 2 s runs again within 10 s 42-46% of the time, about as often as the
 prefetched run itself arrives (49%), so evicting it is an even trade that
 costs a cold start; after 30 s idle the chance is 20% (`../results/june_stats.json`).

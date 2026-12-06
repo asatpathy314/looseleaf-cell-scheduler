@@ -310,11 +310,11 @@ GATE_ARMS = {
     "off": ("off", {}),
     "always": ("always", {}),
     "selective": ("selective", {}),
-    "quiet 0s": ("quiet", {"gate_quiet_s": 0.0}),      # may evict any keep-warm worker, never a prepared one
-    "quiet 10s": ("quiet", {"gate_quiet_s": 10.0}),
-    "quiet 30s": ("quiet", {"gate_quiet_s": 30.0}),
-    "quiet 60s": ("quiet", {"gate_quiet_s": 60.0}),
-    "quiet 120s": ("quiet", {"gate_quiet_s": 120.0}),
+    "paperweight 0s": ("paperweight", {"gate_idle_s": 0.0}),      # may evict any keep-warm worker, never a prepared one
+    "paperweight 10s": ("paperweight", {"gate_idle_s": 10.0}),
+    "paperweight 30s": ("paperweight", {"gate_idle_s": 30.0}),
+    "paperweight 60s": ("paperweight", {"gate_idle_s": 60.0}),
+    "paperweight 120s": ("paperweight", {"gate_idle_s": 120.0}),
 }
 
 
@@ -326,25 +326,25 @@ def _gate_job(exp: str, pol: str, u: int, s: int, arm: str, prefix: str = "", **
 def e12_june_load():
     """Policies under real notebook rhythm, 4 GPUs: each with its own
     prefetch gate ("native"), plus today's dispatcher and the aware policy
-    with the quiet gate."""
+    with the Paperweight gate."""
     out = [job("e12_june_load", pol, u, s, label="native", **JUNE)
            for pol in ("default", "fifo", "sjf", "fair", "aware")
            for u in (8, 12, 16, 20, 24, 28, 32) for s in SEEDS]
-    out += [_gate_job("e12_june_load", pol, u, s, "quiet 30s")
+    out += [_gate_job("e12_june_load", pol, u, s, "paperweight 30s")
             for pol in ("default", "sjf", "aware") for u in (8, 12, 16, 20, 24, 28, 32) for s in SEEDS]
     return out
 
 
 def e12_june_gates():
     """Does edit-triggered prefetch pay on a contended pool, and when may it
-    evict? Gate off / always / selective / quiet (several thresholds)."""
+    evict? Gate off / always / selective / paperweight (several thresholds)."""
     return [_gate_job("e12_june_gates", pol, u, s, arm)
             for pol in ("default", "fifo", "aware") for arm in GATE_ARMS
             for u in (4, 6, 8, 12, 16, 24, 32) for s in SEEDS]
 
 
 def e12_june_gate_sens():
-    """Is the quiet gate's gain an artifact of one modelling choice? Larger
+    """Is the Paperweight gate's gain an artifact of one modelling choice? Larger
     session state, fewer GPU cells per notebook, shorter or longer edit
     windows, an 8-GPU pool, a second host."""
     settings = (
@@ -358,7 +358,7 @@ def e12_june_gate_sens():
     )
     return [_gate_job("e12_june_gate_sens", pol, u, s, arm, prefix=f"{name}|", **extra)
             for name, extra, users in settings for pol in ("fifo", "aware")
-            for arm in ("off", "always", "selective", "quiet 30s") for u in users for s in SEEDS]
+            for arm in ("off", "always", "selective", "paperweight 30s") for u in users for s in SEEDS]
 
 
 def e12_june_hold():

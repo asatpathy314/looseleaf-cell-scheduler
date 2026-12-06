@@ -9,7 +9,7 @@ are skipped, so the matrix can be resumed.
 
 The JuNE matrix (E12 on a real GPU: real notebook rhythm, prefetch gates).
 Four arms per seed (today's dispatcher and the aware policy, each with
-prefetch always and with the quiet gate), the same sessions in all four:
+prefetch always and with the Paperweight gate), the same sessions in all four:
 
     python eval/run_testbed.py --matrix june --quick --users 16       # 3-minute pilot: load, errors, GPU speed
     python eval/run_testbed.py --matrix june --users 16 --seeds 0,1 --duration 660 --warmup 60   # 8 runs x 11 min
@@ -40,15 +40,15 @@ MATRIX = [
 # E12 on a real GPU: (policy, prefetch gate). Every seed is one block of the
 # four core arms with identical sessions, so stopping early leaves whole
 # blocks and each block gives paired comparisons.
-JUNE_CORE = [("aware", "always"), ("aware", "quiet"), ("default", "always"), ("default", "quiet")]
+JUNE_CORE = [("aware", "always"), ("aware", "paperweight"), ("default", "always"), ("default", "paperweight")]
 JUNE_MORE = [("aware", "off"), ("aware", "selective")]
 
 COLLECT = ("runs_done", "start_p50", "start_mean", "start_p95", "evictions", "warm_hit_rate", "prefetch_hit_rate",
            "burst_cold_rate", "burst_delay_mean", "other_start_mean", "occupancy", "nvml_gpu_util_mean",
            "exec_stretch_total", "errors")
-PAIRS = (("aware", "quiet", "aware", "always", "quiet gate, aware policy"),
-         ("default", "quiet", "default", "always", "quiet gate, today's dispatcher"),
-         ("aware", "quiet", "default", "always", "aware + quiet vs today (default + always)"),
+PAIRS = (("aware", "paperweight", "aware", "always", "Paperweight gate, aware policy"),
+         ("default", "paperweight", "default", "always", "Paperweight gate, today's dispatcher"),
+         ("aware", "paperweight", "default", "always", "aware + paperweight vs today (default + always)"),
          ("aware", "always", "default", "always", "aware policy alone"))
 PAIR_KEYS = ("start_p50", "start_mean", "start_p95", "evictions", "warm_hit_rate", "burst_cold_rate")
 

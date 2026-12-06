@@ -5,7 +5,7 @@
 <rect x="176" y="84" width="648" height="44" rx="9" fill="#fff" stroke="#B8962E" stroke-width="2"/>
 <text x="194.0" y="114.0" font-size="23" font-weight="700" fill="#1a1a1a" text-anchor="start" >ordering</text><text x="360.0" y="114.0" font-size="23" font-weight="400" fill="#333" text-anchor="start" >FIFO · SJF · fair · priority · aware</text>
 <rect x="176" y="140" width="648" height="44" rx="9" fill="#fff" stroke="#B8962E" stroke-width="2"/>
-<text x="194.0" y="170.0" font-size="23" font-weight="700" fill="#1a1a1a" text-anchor="start" >prefetch gate</text><text x="360.0" y="170.0" font-size="23" font-weight="400" fill="#333" text-anchor="start" >always · selective · quiet</text>
+<text x="194.0" y="170.0" font-size="23" font-weight="700" fill="#1a1a1a" text-anchor="start" >prefetch gate</text><text x="360.0" y="170.0" font-size="23" font-weight="400" fill="#333" text-anchor="start" >always · selective · paperweight</text>
 <line x1="170" y1="206" x2="170" y2="286" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
 <line x1="500" y1="206" x2="500" y2="286" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
 <line x1="830" y1="206" x2="830" y2="286" stroke="#1a1a1a" stroke-width="4" marker-end="url(#ahk)"/>
