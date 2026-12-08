@@ -1,0 +1,83 @@
+% Shared look for the results figures, carried over from the computer
+% architecture report: blue, vermilion and gray series, rust takeaway titles,
+% thin gray axes, legends without a frame, and a geometric sans-serif for all
+% figure text.
+%
+% Loaded once from the preamble of main.tex, after tikz and pgfplots.
+
+% --- series colors -----------------------------------------------------
+\definecolor{anBlue}{HTML}{0173B2}        % queueing baselines, measured on the GPU
+\definecolor{anBlueMid}{HTML}{4A97CB}
+\definecolor{anBlueLight}{HTML}{7FB5E3}
+\definecolor{anBlueWash}{HTML}{E0EDF5}
+\definecolor{anOrange}{HTML}{D55E00}      % this work
+\definecolor{anOrangeLight}{HTML}{FFA86B}
+\definecolor{anOrangeWash}{HTML}{F9EBE0}
+\definecolor{anGray}{HTML}{949494}        % today's dispatcher, guides
+\definecolor{anGrayLight}{HTML}{D8D8D8}
+% --- text and furniture ------------------------------------------------
+\definecolor{anRust}{HTML}{B86046}        % titles
+\definecolor{anInk}{HTML}{141413}
+\definecolor{anText}{HTML}{666664}        % ticks, secondary labels
+\definecolor{anGrid}{HTML}{E8E8E7}
+% --- diagram accents ---------------------------------------------------
+\definecolor{anCream}{HTML}{FDF9F0}
+\definecolor{anGold}{HTML}{B0892B}
+\definecolor{anYellow}{HTML}{F8E795}
+
+% --- figure typeface -----------------------------------------------------
+\ifdefined\newfontfamily
+  \newfontfamily\figfont{Montserrat-Regular.otf}[BoldFont=Montserrat-SemiBold.otf]
+\else
+  \newcommand{\figfont}{\fontfamily{Montserrat-TLF}\selectfont}
+\fi
+\newcommand{\figtick}{\figfont\fontsize{6.5}{7.6}\selectfont}
+\newcommand{\figlabel}{\figfont\fontsize{7}{8.2}\selectfont}
+\newcommand{\figtitle}{\figfont\fontsize{8}{9.6}\selectfont}
+
+% --- pgfplots styles -----------------------------------------------------
+\pgfplotsset{
+  an axis/.style={
+    scale only axis,
+    axis line style={anText, line width=0.4pt},
+    tick style={anText, line width=0.4pt},
+    tick align=outside,
+    major tick length=2pt,
+    minor tick length=0pt,
+    xtick pos=bottom,
+    ytick pos=left,
+    % tick numbers in the figure typeface, not in math mode
+    tick label style={font=\figtick, text=anText,
+      /pgf/number format/assume math mode=true},
+    scaled ticks=false,
+    label style={font=\figlabel, text=anInk},
+    title style={font=\figtitle, text=anRust, align=center, yshift=-3pt},
+    every axis plot/.append style={line width=1.1pt, line join=round},
+    legend style={draw=none, fill=none, font=\figlabel, text=anInk,
+      legend columns=-1, column sep=3pt,
+      /tikz/every even column/.append style={column sep=12pt}},
+    legend cell align=left,
+  },
+  % number of notebook sessions sharing the pool
+  an sessions axis/.style={
+    xmin=6.5, xmax=33.5,
+    xtick={8,12,16,20,24,28,32},
+    xlabel={Sessions on 4 GPUs},
+  },
+  % one style per series, so a policy has the same color in every figure
+  an series/.style={#1, mark=*, mark size=1.3pt,
+    mark options={solid, fill=#1, draw=#1}},
+  an today/.style={an series=anGray},
+  an fifo/.style={an series=anBlueLight},
+  an sjf/.style={an series=anBlue},
+  an ours/.style={an series=anOrangeLight},
+  an ours pw/.style={an series=anOrange},
+}
+
+% value labels and notes inside plots
+\tikzset{
+  an guide/.style={anGray, line width=0.5pt, dash pattern=on 2pt off 1.5pt},
+  an zero/.style={anText, line width=0.5pt},
+  an val/.style={font=\figtick, inner sep=1.5pt},
+  an note/.style={font=\figtick, text=anText, inner sep=1.5pt, align=center},
+}

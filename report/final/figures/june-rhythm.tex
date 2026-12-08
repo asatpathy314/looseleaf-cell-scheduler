@@ -1,0 +1,60 @@
+% The rhythm of real notebook sessions in the JuNE dataset: how long users
+% wait between cells, and how likely an idle session is to run again soon.
+%
+% Sources (results/june_stats.json, from eval/june_analyze.py over
+% 9,055 code-cell runs in 31 sessions):
+%   gap CDF        gap between the previous cell finishing and the next run,
+%                  split by whether the cell is unchanged since its last run
+%                  (36.9% of runs, median 0.3 s) or edited or new (63.1% of
+%                  runs, median 14.8 s)
+%   reuse          share of sessions that run again within 10 s, given that
+%                  they have already been idle for t seconds (4.2% at 300 s
+%                  is not drawn)
+%   prefetch line  49.2% of prefetched runs arrive within 10 s of the prefetch
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.9cm},
+  an axis,
+  height=3.0cm,
+  ymin=0, ymax=100, ytick={0,25,50,75,100},
+]
+% ---- gap between runs -------------------------------------------------------
+\nextgroupplot[
+  width=6.3cm,
+  xmode=log, xmin=0.08, xmax=2400,
+  xtick={0.1,1,10,100,1000}, xticklabels={0.1,1,10,100,{1,000}},
+  xlabel={Gap since the previous cell finished (s)},
+  ylabel={Runs with a shorter gap (\%)},
+  title={Unchanged cells are re-run within a second;\\edited cells take 15 s},
+  legend to name=legRhythm,
+]
+  \addplot[an series=anBlue] coordinates {(0.1,46.2) (0.2,48.3) (0.5,54.4)
+    (1,63.0) (2,71.0) (5,82.2) (10,88.0) (20,92.2) (30,94.6) (60,96.7)
+    (120,98.3) (300,99.2) (600,99.5) (1800,99.7)};
+  \addlegendentry{Unchanged cell, run again}
+  \addplot[an series=anOrange] coordinates {(0.1,7.4) (0.2,7.5) (0.5,7.8)
+    (1,8.0) (2,9.7) (5,21.8) (10,39.5) (20,57.9) (30,68.3) (60,81.8)
+    (120,91.7) (300,97.5) (600,99.0) (1800,99.7)};
+  \addlegendentry{Edited or new cell}
+% ---- chance that an idle session runs again ---------------------------------
+\nextgroupplot[
+  width=5.2cm,
+  xmin=-4, xmax=126, xtick={0,30,60,90,120},
+  ymax=60, ytick={0,20,40,60},
+  xlabel={Time the session has been idle (s)},
+  ylabel={Runs again within 10 s (\%)},
+  title={After 30 s idle, a warm worker is\\rarely needed in the next 10 s},
+]
+  \draw[an guide] (axis cs:-4,49.2) -- (axis cs:126,49.2);
+  \node[an note, anchor=south east] at (axis cs:126,49.4)
+    {a prefetched run arrives: 49\%};
+  \draw[an guide] (axis cs:30,0) -- (axis cs:30,44);
+  \node[an note, anchor=south west] at (axis cs:32,0.5) {Paperweight};
+  \addplot[an series=anBlue] coordinates {(0,46.0) (2,42.1) (5,37.8)
+    (10,31.0) (20,25.1) (30,19.8) (60,15.1) (120,8.2)};
+  \node[an val, text=anBlue, anchor=south west] at (axis cs:31,20.5) {20\%};
+\end{groupplot}
+\node[anchor=south, inner sep=0pt] at
+  ($(group c1r1.north west)!0.5!(group c1r1.north east)+(0,0.95cm)$)
+  {\pgfplotslegendfromname{legRhythm}};
+\end{tikzpicture}

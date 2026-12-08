@@ -1,0 +1,71 @@
+% When may a prefetch evict a warm worker: three prefetch gates against
+% LooseLeaf's rule today (every prefetch is admitted), all with our ordering.
+%
+% Sources (results/e12_paired.csv, from eval/e12_report.py):
+%   experiment e12_june_gates, 4 GPUs, 4 h, 5 seeds; mean over seeds of the
+%   per-seed change against the "always" gate with the same seed.
+%   Threshold sweep: experiment e12_june_gate_sens at 16 sessions, Paperweight
+%   with min_idle_s = 0, 10, 30, 60, 120.
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=1.45cm},
+  an axis,
+  height=2.9cm,
+]
+% ---- evictions -----------------------------------------------------------------
+\nextgroupplot[
+  width=4.0cm,
+  xmin=4.5, xmax=33.5, xtick={8,16,24,32},
+  ymin=-52, ymax=16, ytick={-40,-20,0},
+  xlabel={Sessions on 4 GPUs},
+  ylabel={Change in evictions (\%)},
+  title={Paperweight removes\\16--45\% of evictions},
+  legend to name=legGates,
+]
+  \draw[an zero] (axis cs:4.5,0) -- (axis cs:33.5,0);
+  \addplot[an series=anGray] coordinates {(6,-32.3) (8,-35.0) (12,-40.4)
+    (16,-38.6) (24,-32.7) (32,-15.4)};
+  \addlegendentry{No prefetch}
+  \addplot[an series=anBlue] coordinates {(6,7.6) (8,9.3) (12,7.2) (16,4.2)
+    (24,1.4) (32,-0.5)};
+  \addlegendentry{Selective gate}
+  \addplot[an series=anOrange] coordinates {(6,-38.5) (8,-41.7) (12,-44.6)
+    (16,-42.4) (24,-33.7) (32,-15.6)};
+  \addlegendentry{Paperweight (30 s)}
+% ---- mean start latency ---------------------------------------------------------
+\nextgroupplot[
+  width=4.0cm,
+  xmin=4.5, xmax=33.5, xtick={8,16,24,32},
+  ymin=-22, ymax=18, ytick={-20,-10,0,10},
+  xlabel={Sessions on 4 GPUs},
+  ylabel={Change in mean wait (\%)},
+  title={and is the only gate that\\lowers the wait at every load},
+]
+  \draw[an zero] (axis cs:4.5,0) -- (axis cs:33.5,0);
+  \addplot[an series=anGray] coordinates {(6,5.6) (8,13.1) (12,-2.8) (16,-6.8)
+    (24,-7.4) (32,-1.7)};
+  \addplot[an series=anBlue] coordinates {(6,10.1) (8,9.5) (12,9.1) (16,2.5)
+    (24,3.9) (32,-0.8)};
+  \addplot[an series=anOrange] coordinates {(6,-16.4) (8,-7.4) (12,-10.0)
+    (16,-11.6) (24,-7.0) (32,-1.7)};
+% ---- threshold sweep -------------------------------------------------------------
+\nextgroupplot[
+  width=3.6cm,
+  xmin=-8, xmax=128, xtick={0,30,60,120},
+  ymin=-52, ymax=16, ytick={-40,-20,0},
+  xlabel={Idle threshold (s)},
+  ylabel={Change at 16 sessions (\%)},
+  title={Any threshold from\\10 s to 120 s works},
+]
+  \draw[an zero] (axis cs:-8,0) -- (axis cs:128,0);
+  \addplot[an series=anOrange] coordinates {(0,4) (10,-38) (30,-42) (60,-43)
+    (120,-43)};
+  \addplot[an series=anOrangeLight] coordinates {(0,3) (10,-12) (30,-12)
+    (60,-12) (120,-12)};
+  \node[an val, text=anOrange, anchor=north east] at (axis cs:128,-44.5) {evictions};
+  \node[an val, text=anOrange!70!anOrangeLight, anchor=south east] at (axis cs:128,-10.5) {mean wait};
+\end{groupplot}
+\node[anchor=south, inner sep=0pt] at
+  ($(group c1r1.north west)!0.5!(group c3r1.north east)+(0,0.95cm)$)
+  {\pgfplotslegendfromname{legGates}};
+\end{tikzpicture}

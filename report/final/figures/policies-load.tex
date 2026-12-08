@@ -1,0 +1,56 @@
+% Which cell goes first: start latency under each policy, relative to
+% LooseLeaf's dispatcher today, on the JuNE-timed workload.
+%
+% Sources (results/e12_paired.csv, from eval/e12_report.py):
+%   experiment e12_june_load, 4 GPUs, 4 h, 5 seeds. Each point is the mean
+%   over seeds of the per-seed change against the run of today's dispatcher
+%   (policy "default", gate "always") with the same seed.
+%   FIFO and SJF use the always gate, our ordering its selective gate, and
+%   the last series our ordering with the Paperweight gate (30 s).
+%   p95 is drawn from 16 sessions: below that, today's p95 is under 3 s and
+%   the paired intervals include zero.
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.9cm},
+  an axis, an sessions axis,
+  height=3.0cm,
+  ymin=-65, ymax=14, ytick={-60,-40,-20,0},
+]
+% ---- mean start latency ------------------------------------------------------
+\nextgroupplot[
+  width=6.4cm,
+  ylabel={Change in mean (\%)},
+  title={A plain queue cuts the mean wait by up to 31\%;\\ordering and Paperweight, by up to 49\%},
+  legend to name=legPolicies,
+]
+  \draw[an zero] (axis cs:6.5,0) -- (axis cs:33.5,0);
+  \node[an note, anchor=south east] at (axis cs:33.3,0.6) {today's dispatcher};
+  \addplot[an fifo] coordinates {(8,-10) (12,-23) (16,-29) (20,-31) (24,-30)
+    (28,-23) (32,-14)};
+  \addlegendentry{FIFO queue}
+  \addplot[an sjf] coordinates {(8,-13) (12,-24) (16,-37) (20,-38) (24,-38)
+    (28,-35) (32,-29)};
+  \addlegendentry{SJF}
+  \addplot[an ours] coordinates {(8,-5) (12,-22) (16,-34) (20,-39) (24,-42)
+    (28,-41) (32,-40)};
+  \addlegendentry{Our ordering}
+  \addplot[an ours pw] coordinates {(8,-20) (12,-36) (16,-43) (20,-47) (24,-49)
+    (28,-45) (32,-41)};
+  \addlegendentry{Our ordering + Paperweight}
+% ---- 95th percentile -----------------------------------------------------------
+\nextgroupplot[
+  width=5.1cm,
+  xmin=14.5, xmax=33.5, xtick={16,20,24,28,32},
+  ylabel={Change in p95 (\%)},
+  title={The tail improves more: p95 is\\more than halved from 24 sessions},
+]
+  \draw[an zero] (axis cs:14.5,0) -- (axis cs:33.5,0);
+  \addplot[an fifo] coordinates {(16,-28) (20,-35) (24,-42) (28,-46) (32,-45)};
+  \addplot[an sjf] coordinates {(16,-34) (20,-45) (24,-54) (28,-53) (32,-52)};
+  \addplot[an ours] coordinates {(16,-31) (20,-46) (24,-57) (28,-58) (32,-56)};
+  \addplot[an ours pw] coordinates {(16,-35) (20,-49) (24,-59) (28,-59) (32,-55)};
+\end{groupplot}
+\node[anchor=south, inner sep=0pt] at
+  ($(group c1r1.north west)!0.5!(group c2r1.north east)+(0,0.95cm)$)
+  {\pgfplotslegendfromname{legPolicies}};
+\end{tikzpicture}

@@ -1,0 +1,93 @@
+% How a cell reaches a GPU, with the scheduling layer this project adds.
+% Needs: tikz with libraries fit, backgrounds, calc, arrows.meta.
+% Coordinates are in cm; the picture is about 18.1 cm wide before scaling.
+\definecolor{rpYellow}{HTML}{FFF2CC}\definecolor{rpYellowLine}{HTML}{D6B656}
+\definecolor{rpBlue}{HTML}{DAE8FC}\definecolor{rpBlueLine}{HTML}{6C8EBF}
+\definecolor{rpGreen}{HTML}{D5E8D4}\definecolor{rpGreenLine}{HTML}{82B366}
+\definecolor{rpPink}{HTML}{F8CECC}\definecolor{rpPinkLine}{HTML}{B85450}
+\definecolor{rpGroup}{HTML}{EFEFEF}\definecolor{rpGroupLine}{HTML}{A6A6A6}
+\pgfdeclarelayer{groups}
+\pgfsetlayers{groups,background,main}
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    >={Stealth[length=1.7mm, width=1.4mm]},
+    line width=0.5pt,
+    box/.style={draw=rpYellowLine, fill=rpYellow, rounded corners=1.5pt,
+                align=center, inner sep=3pt, minimum height=9mm},
+    src/.style={box, draw=rpPinkLine, fill=rpPink},
+    stage/.style={box, draw=rpGreenLine, fill=rpGreen, minimum height=6.5mm,
+                  text width=25mm},
+    slot/.style={draw=black!55, fill=white, align=center, inner sep=2pt,
+                 minimum height=5.2mm, text width=15mm, font=\sffamily\tiny},
+    group/.style={draw=rpGroupLine, fill=rpGroup, inner sep=5pt},
+    grouptitle/.style={font=\sffamily\small, inner sep=1pt},
+    lbl/.style={font=\sffamily\tiny, inner sep=1.5pt},
+  ]
+
+  % ---- outside the system: what the user does
+  \node[src, text width=11mm] (edit) at (0.65, 0.80) {\textbf{Edit}\\a cell};
+  \node[src, text width=11mm] (run)  at (0.65,-0.80) {\textbf{Run}\\the cell};
+
+  % ---- notebook frontend
+  \node[box, text width=19mm] (ana) at (2.95, 0.80) {\textbf{Analyze}\\state and imports};
+  \node[box, text width=19mm] (sub) at (2.95,-0.80) {\textbf{Submit}};
+  \node[grouptitle] (t1) at (2.95, 2.05) {Frontend};
+
+  % ---- server: dispatcher, scheduling layer, placement
+  \node[box, text width=19mm, minimum height=25mm] (disp) at (6.30, 0)
+        {\textbf{Dispatcher}\\[5pt]does the session\\already hold a\\warm worker?};
+
+  \node[stage] (gate)  at (9.95, 0.80) {\textbf{Prefetch gate}};
+  \node[stage] (queue) at (9.95, 0.00) {\textbf{Admission queue}};
+  \node[stage] (ord)   at (9.95,-0.80) {\textbf{Ordering policy}};
+  \node[font=\sffamily\footnotesize, inner sep=1pt] (st) at (9.95, 1.36)
+        {Scheduling layer (this work)};
+  \begin{pgfonlayer}{background}
+    \node[draw=rpBlueLine, fill=rpBlue, fit=(gate)(ord)(st), inner sep=3.5pt] (sched) {};
+  \end{pgfonlayer}
+
+  \node[box, text width=19mm, minimum height=25mm] (place) at (13.55, 0)
+        {\textbf{Placement}\\[5pt]a free slot, or\\evict a GreedyDual\\victim};
+  \node[grouptitle] (t2) at (9.95, 2.05) {LooseLeaf server};
+
+  % ---- GPU pool: one slot per worker
+  \node[slot, fill=rpGreen, draw=rpGreenLine] (s1) at (16.55, 0.93) {busy};
+  \node[slot, fill=rpYellow, draw=rpYellowLine] (s2) at (16.55, 0.31) {warm (idle)};
+  \node[slot, fill=rpBlue, draw=rpBlueLine] (s3) at (16.55,-0.31) {reserved};
+  \node[slot] (s4) at (16.55,-0.93) {free};
+  \node[grouptitle] (t3) at (16.55, 2.05) {GPU pool};
+
+  % ---- group boxes, same height for all three
+  \coordinate (b1) at ($(ana.west |- 0,-1.95)$);
+  \coordinate (b2) at ($(disp.west |- 0,-1.95)$);
+  \coordinate (b3) at ($(s1.west |- 0,-1.95)$);
+  \begin{pgfonlayer}{groups}
+    \node[group, fit={(ana)(sub)(t1)(b1)}] (g1) {};
+    \node[group, fit={(disp)(sched)(place)(t2)(b2)}] (g2) {};
+    \node[group, fit={(s1)(s4)(t3)(b3)}] (g3) {};
+  \end{pgfonlayer}
+
+  % ---- prefetch path (top row)
+  \draw[->] (edit) -- (ana);
+  \draw[->] (ana.east) -- (disp.west |- ana.east);
+  \coordinate (gap) at ($(g1.east)!0.5!(g2.west)$);
+  \node[lbl, above] at (gap |- ana.east) {prefetch};
+  \draw[->] (disp.east |- gate.west) -- node[lbl, above] {cold} (sched.west |- gate.west);
+  \draw[->] (sched.east |- gate.east) -- node[lbl, above] {admit} (place.west |- gate.east);
+
+  % ---- run path (bottom row)
+  \draw[->] (run) -- (sub);
+  \draw[->] (sub.east) -- (disp.west |- sub.east);
+  \node[lbl, below] at (gap |- sub.east) {run};
+  \draw[->] (disp.east |- queue.west) -- node[lbl, above] {cold} (sched.west |- queue.west);
+  \draw[->] (queue) -- (ord);
+  \draw[->] (sched.east |- ord.east) -- node[lbl, below] {next} (place.west |- ord.east);
+
+  % ---- placement to the pool
+  \draw[->] (place.east) -- node[lbl, above] {spawn,} node[lbl, below] {restore} (g3.west |- place.east);
+
+  % ---- warm hits bypass the scheduling layer
+  \coordinate (warm) at (g3.west |- 0,-1.63);
+  \draw[->] (disp.south) |- (warm);
+  \node[lbl, above] at ($(ord.south |- 0,-1.63)$) {warm hit: runs on the session's own worker};
+\end{tikzpicture}

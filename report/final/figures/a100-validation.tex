@@ -1,0 +1,65 @@
+% Does Paperweight hold on a real GPU: the always gate against Paperweight
+% on one A100, measured and as the simulator predicts the same run.
+%
+% Sources (results/e12_gpu_a100.csv and eval/e9_validate.py --rescale):
+%   NVIDIA A100-SXM4-40GB, 4 slot workers, 24 sessions, our ordering,
+%   600 s measured after a 60 s warm-up. Trace A is seed 0 (54 cells/min),
+%   trace B is seed 1 (84 cells/min).
+%   evictions per hour   measured | simulator
+%     A always 2,482 | 2,487     A Paperweight 1,233 | 1,145
+%     B always 3,616 | 3,775     B Paperweight 2,280 | 2,635
+%   mean start latency (s)
+%     A always 0.357 | 0.333     A Paperweight 0.315 | 0.262
+%     B always 0.948 | 0.680     B Paperweight 0.655 | 0.705
+%
+% Rows are y = 4 (trace A, measured) down to y = 1 (trace B, simulator).
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=0.9cm,
+    yticklabels at=edge left},
+  an axis,
+  height=2.9cm, width=5.6cm,
+  xbar=1.5pt, /pgf/bar width=6.5pt,
+  ymin=0.45, ymax=4.55,
+  ytick={4,3,2,1},
+  yticklabels={{Trace A, measured},{Trace A, simulator},
+    {Trace B, measured},{Trace B, simulator}},
+  yticklabel style={font=\figlabel, text=anInk},
+  ytick style={draw=none},
+  xmin=0,
+  every axis plot/.append style={line width=0pt, draw=none},
+  nodes near coords style={font=\figtick, text=anText, inner sep=2pt,
+    anchor=west},
+  area legend,
+  reverse legend,
+]
+% ---- evictions per hour ------------------------------------------------------------
+\nextgroupplot[
+  xmax=4700, xtick={0,1000,2000,3000,4000},
+  xticklabels={0,{1,000},{2,000},{3,000},{4,000}},
+  xlabel={Evictions per hour},
+  title={On an A100, Paperweight removes\\37--50\% of evictions},
+  legend to name=legAHundred,
+  nodes near coords={\pgfmathprintnumber[fixed, precision=0, 1000 sep={{,}}]{\pgfplotspointmeta}},
+  point meta=x,
+]
+  \addplot[fill=anOrange] coordinates {(1233,4) (1145,3) (2280,2) (2635,1)};
+  \addlegendentry{Paperweight}
+  \addplot[fill=anGray] coordinates {(2482,4) (2487,3) (3616,2) (3775,1)};
+  \addlegendentry{Every prefetch admitted (today)}
+% ---- mean start latency --------------------------------------------------------------
+\nextgroupplot[
+  xmax=1.2, xtick={0,0.25,0.5,0.75,1},
+  xticklabels={0,0.25,0.50,0.75,1.00},
+  xlabel={Mean start latency (s)},
+  title={and cells start 12--31\% sooner; the\\simulator misses the gain on trace B},
+  nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=2]{\pgfplotspointmeta}},
+  point meta=x,
+]
+  \addplot[fill=anOrange] coordinates {(0.315,4) (0.262,3) (0.655,2) (0.705,1)};
+  \addplot[fill=anGray] coordinates {(0.357,4) (0.333,3) (0.948,2) (0.680,1)};
+\end{groupplot}
+\node[anchor=south, inner sep=0pt] at
+  ($(group c1r1.north west)!0.5!(group c2r1.north east)+(0,0.95cm)$)
+  {\pgfplotslegendfromname{legAHundred}};
+\end{tikzpicture}
