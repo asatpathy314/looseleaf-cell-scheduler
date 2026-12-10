@@ -40,7 +40,7 @@ processes each one schedules its own queue (documented limitation).
 Environment:
   LOOSELEAF_SCHED_POLICY          default (off) | fifo | sjf | fair | priority | aware
   LOOSELEAF_SCHED_PREDICTOR       ewma (default) | hint | hybrid | learned | class | session_mean
-  LOOSELEAF_SCHED_PREFETCH_GATE   native (default) | always | selective | off
+  LOOSELEAF_SCHED_PREFETCH_GATE   native (default) | always | selective | off | paperweight (30 s idle; not yet tested in the backend)
   LOOSELEAF_SCHED_QUEUE_TIMEOUT_S 300
   LOOSELEAF_SCHED_POLL_S          0.2
   LOOSELEAF_SCHED_HALF_LIFE_S     fair-share usage half-life (unset = cumulative)
