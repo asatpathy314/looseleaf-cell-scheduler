@@ -68,21 +68,21 @@
 \maketitle
 
 \begin{abstract}
-LooseLeaf is a serverless runtime for GPU notebooks: a notebook holds a GPU
-only while one of its cells is executing. However, LooseLeaf has no admission
-queue. When every GPU is busy, a run fails and the user has to try again, and
-every prefetch is allowed to evict another user's warm worker. We add a
-scheduling layer that answers two questions: which cell should start first
-when the GPUs are full, and when a prefetch should be allowed to evict a warm
-worker. We design an ordering that combines predicted runtime, cold-start
-cost, a bound on waiting, and fair share, and a prefetch rule called
-Paperweight that protects workers used in the last 30 seconds. On a workload timed from 9{,}055 recorded cell runs and
-simulated on four GPUs, a plain FIFO queue cuts the mean start latency by up
-to 31\%. Our ordering with Paperweight cuts it by 41--49\% and more than
-halves the 95th percentile at high load. On a real A100, Paperweight removes
-37--50\% of evictions and lowers the mean start latency by 12--31\%. Most of
-the improvement comes from having a queue at all, and none of it needs more
-hardware.
+LooseLeaf is a serverless runtime for GPU notebooks. A notebook holds a GPU
+only while one of its cells executes. However, LooseLeaf has no admission
+queue. When every GPU is busy, a run fails, and the user must retry. In
+addition, every prefetch can evict the warm worker of another session. We add
+a scheduling layer that answers two questions. Which cell should start first
+when the GPUs are full? When should a prefetch be allowed to evict a warm
+worker? We design an ordering that combines predicted runtime, cold-start
+cost, a waiting bound, and fair share. We also design Paperweight, a prefetch
+gate that protects workers used in the last 30~seconds. Our workload is timed
+from 9{,}055 recorded runs and simulated on four GPUs. A plain FIFO queue
+lowers the mean start latency by up to 31\%. Our ordering with Paperweight
+lowers it by 41--49\% and more than halves the 95th percentile at high load.
+On a real A100, Paperweight removes 37--50\% of the evictions and lowers the
+mean start latency by 12--31\%. The queue gives most of the improvement, and
+none of the improvement needs more hardware.
 \end{abstract}
 
 % =====================================================================
@@ -92,51 +92,51 @@ hardware.
 \subsection{Problem Statement}
 \label{sec:problem}
 \paragraph{What is LooseLeaf?}
-Computational notebooks are the main way that people do interactive machine
-learning work. On platforms such as Google Colab, a GPU is attached to a
-notebook for the whole session, even though the user spends most of that
-session reading output and editing code. The LooseLeaf authors cite a
-production study in which GPUs reserved this way are idle more than 81\% of
-the time~\cite{wu2026looseleaf}. LooseLeaf is a serverless runtime for GPU
-notebooks that removes this waste~\cite{wu2026looseleaf}. A notebook holds a
-GPU only while one of its cells is executing. When the cell finishes, its
-worker stays warm, with the notebook's state still on the GPU, for as long as
-nobody else needs the slot. When another notebook does need the slot, the
-warm worker is evicted, and its state is restored the next time the notebook
-runs a cell. Thus, many notebooks can share a small number of GPUs.
+Computational notebooks are the main tool for interactive machine learning
+work. Platforms such as Google Colab attach a GPU to a notebook for the whole
+session. However, the user spends most of the session on reading output and
+editing code. The LooseLeaf authors cite a production study in which such
+GPUs are idle more than 81\% of the time~\cite{wu2026looseleaf}. LooseLeaf is
+a serverless runtime for GPU notebooks that removes this
+waste~\cite{wu2026looseleaf}. A notebook holds a GPU only while one of its
+cells executes. When the cell finishes, its worker stays warm. The notebook
+state stays on the GPU until another session needs the slot. LooseLeaf then
+evicts the warm worker and restores the state at the next run of the
+notebook. Thus, many notebooks can share a small number of GPUs.
 
 \paragraph{How a cell reaches a GPU.}
-Starting a cell on a GPU that does not already hold the notebook's state is a
-cold start: a worker has to be spawned, the libraries have to be imported, and
-the state has to be restored. To hide this cost, LooseLeaf uses the time that
-the user spends editing. While the user is still typing, the frontend
-analyzes the cell to find the state and the imports that it will need, and
-sends a \emph{prefetch} to the server. The server then prepares a worker for
-the notebook, so that the cell starts on a warm worker when the user runs it.
-The warm workers are managed as a cache with the
-GreedyDual algorithm~\cite{young1994greedydual,cao1997greedydual}, where the
-cost of a worker is the number of bytes of state that it holds.
+A \emph{cold start} occurs when a cell starts on a GPU that does not hold the
+notebook state. A cold start must spawn a worker, import the libraries, and
+restore the state. To hide this cost, LooseLeaf uses the \emph{edit window},
+which is the time that the user spends on an edit before a run. During the
+edit window, the frontend analyzes the cell to find the state and the imports
+that the cell needs. The frontend then sends a \emph{prefetch} to the server,
+and the server prepares a worker for the session. As a result, the cell
+starts on a warm worker when the user executes it. LooseLeaf manages the warm
+workers as a cache with the GreedyDual
+algorithm~\cite{young1994greedydual,cao1997greedydual}. The cost of a worker
+is the number of bytes of state that it holds.
 
 \paragraph{The problem.}
-LooseLeaf is evaluated with a cluster autoscaler, so a node can be added when
-the GPUs fill up~\cite{wu2026looseleaf}. We look at the case where this is not
-possible, such as a research group or a class that shares a fixed set of GPUs.
-In this case, LooseLeaf has two problems. First, there is no admission queue.
-If a cell needs a GPU and every slot is busy, the dispatcher fails the request
-with the error ``No GPU containers available'', and the user has to run the
-cell again. As a result, who gets the next free GPU is decided by who happens
-to retry at the right moment. Second, every prefetch is admitted, and a
-prefetch is allowed to evict another notebook's warm worker to make room. A
-prefetch is a guess that someone is about to run a cell. However, the warm
-worker that it evicts is also a guess, namely that its user will run again
-soon. When the pool is full, these guesses evict each other and the cache of
+The LooseLeaf evaluation uses a cluster autoscaler, which adds a node when
+the GPUs are full~\cite{wu2026looseleaf}. We study the case in which no node
+can be added. Examples are a research group or a class that shares a fixed
+set of GPUs. In this case, LooseLeaf has two problems. First, LooseLeaf has
+no admission queue. If a cell needs a GPU and every slot is busy, the
+dispatcher fails the request with the error ``No GPU containers available''.
+The user must then submit the cell again. As a result, the next free slot
+goes to the user who retries first. Second, LooseLeaf admits every prefetch,
+and a prefetch can evict the warm worker of another session. A prefetch is a
+guess that a user will soon execute a cell. However, the warm worker that the
+prefetch evicts is also a guess that its user will soon execute a cell. When
+the pool of slots is full, these guesses evict each other, and the cache of
 warm workers thrashes.
 
 \paragraph{Research questions.}
-We therefore ask two questions:
+Thus, we ask two research questions:
 \begin{enumerate}
-  \item When the GPUs are full and nodes cannot be added, which cell should be
-    scheduled first?
+  \item When the GPUs are full and no node can be added, which cell should
+    start first?
   \item When should a prefetch be allowed to evict a warm worker?
 \end{enumerate}
 
@@ -144,34 +144,35 @@ We therefore ask two questions:
 \label{sec:contributions}
 We make the following contributions:
 \begin{itemize}
-  \item \textbf{A scheduling layer for LooseLeaf:} an admission queue with
-    pluggable orderings and a pluggable prefetch gate. The same policy code
-    drives a simulator, a testbed on a real GPU, and LooseLeaf's backend,
-    where it sits behind a flag.
-  \item \textbf{An ordering for the queue} that combines the predicted
-    runtime of a cell, the cost of its cold start, a bound on how long any
-    cell waits, and each user's share of GPU time.
-  \item \textbf{A runtime predictor} that uses the history of a cell,
-    rescaled when the user edits a loop bound or a batch size, and a learned
-    model for cells that have never run.
-  \item \textbf{Paperweight,} a prefetch rule that only lets a prefetch evict
-    a warm worker whose session has been idle for 30~seconds.
-  \item \textbf{A workload with real notebook timing,} built from 9{,}055
-    recorded cell runs in the JuNE dataset~\cite{titov2025june} and from 419
-    cells that we measured on a GPU.
-  \item \textbf{An evaluation} on four simulated GPUs, validated on a
-    GTX~1650~SUPER and an A100.
+  \item \textbf{A scheduling layer for LooseLeaf.} The layer is an admission
+    queue with a pluggable ordering and a pluggable prefetch gate. The same
+    policy code operates in a simulator, in a testbed on a real GPU, and in
+    the LooseLeaf backend behind a flag.
+  \item \textbf{An ordering for the queue.} The ordering combines the
+    predicted runtime of a cell, its cold-start cost, a waiting bound, and
+    the share of GPU time of each user.
+  \item \textbf{A runtime predictor.} The predictor uses the history of a
+    cell and rescales it when the user edits a loop bound or a batch size.
+    For a cell without history, the predictor uses a learned model.
+  \item \textbf{Paperweight.} Paperweight is a prefetch gate. A prefetch can
+    evict a warm worker only if its session has been idle for 30~seconds.
+  \item \textbf{A workload with real notebook timing.} We built the workload
+    from 9{,}055 recorded runs in the JuNE dataset~\cite{titov2025june} and
+    from 419 cells that we measured on a GPU.
+  \item \textbf{An evaluation.} We simulate four GPUs and validate the
+    simulator on a GTX~1650~SUPER and on an A100.
 \end{itemize}
 
-There are four main insights. First, most of the improvement comes from having
-a queue at all. A plain FIFO queue lowers the mean start latency by 30\% at
-24~sessions, and everything else that we built brings this to 49\%. Second,
-shortest job first has the best tail latency, but it starves long cells: under
-overload, one cell waits 3.8~hours. Bounding the wait fixes this, but it costs
-tail latency under overload. Third, runtime prediction is not the bottleneck:
-a cell's own history, corrected for edits, schedules within 4\% of an oracle.
-Fourth, for prefetch admission, what matters is how recently the victim was
-used, not how loaded the pool is.
+We report four main insights. First, the queue gives most of the improvement.
+A plain FIFO queue lowers the mean start latency by 30\% at 24~sessions. All
+our other mechanisms together bring this value to 49\%. Second, shortest job
+first (SJF) has the lowest tail latency, but it starves long cells. Under
+overload, one cell waits for 3.8~hours. A waiting bound prevents starvation,
+but it raises the tail latency under overload. Third, runtime prediction is
+not the bottleneck. The history of a cell, corrected for edits, gives a
+95th percentile within 4\% of an oracle. Fourth, a prefetch gate must look at
+how recently the victim was used. The load of the pool is not a useful
+signal.
 
 % =====================================================================
 \section{Background and Related Work}
@@ -179,49 +180,49 @@ used, not how loaded the pool is.
 
 \subsection{LooseLeaf and Notebook Platforms}
 \label{sec:looseleaf}
-In LooseLeaf~\cite{wu2026looseleaf}, a worker serves one notebook session and
-is in one of a few states. It is \emph{busy} while a cell executes,
-\emph{idle} (kept warm) after the cell finishes, and \emph{reserved} when it
-was prepared by a prefetch and is waiting for the run. A reserved worker that
-is not used within 600~s is released. When a slot is needed and none is free,
-the dispatcher evicts the GreedyDual victim, and it prefers idle workers over
-reserved ones. LooseLeaf's evaluation uses a cluster of A100 GPUs on AWS with
-an autoscaler and 24 Kaggle notebooks, and it shows that the warm-hit rate
-falls from 79\% to 48\% as the number of sessions triples. It does not study
-what happens once the pool is exhausted, which is where this project starts.
-NotebookOS~\cite{carver2026notebookos} also binds GPUs to a notebook only
-while a cell runs, and keeps replicas of each kernel on several servers. Both
-systems focus on where a cell runs and on avoiding cold starts.
+In LooseLeaf~\cite{wu2026looseleaf}, a worker serves one session and is in
+one of a few states. A worker is \emph{busy} while a cell executes. It is
+\emph{idle} after the cell finishes, and it stays warm. It is \emph{reserved}
+after a prefetch prepares it and before the run arrives. LooseLeaf releases a
+reserved worker that is not used within 600~s. When a request needs a slot
+and no slot is free, the dispatcher evicts the GreedyDual victim. The
+dispatcher evicts idle workers before reserved workers. The LooseLeaf
+evaluation uses a cluster of A100 GPUs on AWS with an autoscaler and 24
+Kaggle notebooks. It shows that the warm-hit rate falls from 79\% to 48\%
+when the number of sessions triples. It does not study a full pool, which is
+the starting point of this project. NotebookOS~\cite{carver2026notebookos}
+also binds GPUs to a notebook only while a cell executes. It keeps replicas
+of each kernel on several servers. Both systems focus on the placement of a
+cell and on the prevention of cold starts.
 
 \subsection{Scheduling for Deep Learning Clusters}
-There is a large body of work on scheduling deep learning jobs on shared GPU
-clusters. Gandiva~\cite{xiao2018gandiva} time-slices and migrates jobs,
-Tiresias~\cite{gu2019tiresias} schedules by least attained service, and
+Much prior work schedules deep learning jobs on shared GPU clusters.
+Gandiva~\cite{xiao2018gandiva} time-slices and migrates jobs.
+Tiresias~\cite{gu2019tiresias} schedules by least attained service.
 Themis~\cite{mahajan2020themis}, Gavel~\cite{narayanan2020gavel}, and
 Pollux~\cite{qiao2021pollux} optimize fairness and training progress.
 AntMan~\cite{xiao2020antman} and Salus~\cite{yu2020salus} share one GPU
-between several jobs. These systems schedule training jobs that run for
-minutes to days. Our unit of work is a notebook cell. In our measured
-corpus, cells run for 1\,ms to 112\,s, and a cold start can cost more than
-the cell itself. As a result, the cost of starting a cell matters as much as
-its runtime.
+between several jobs. These systems schedule training jobs with runtimes of
+minutes to days. Our unit of work is a notebook cell. In our corpus, the
+runtime of a cell is 1\,ms to 112\,s, and a cold start can take longer than
+the cell. As a result, the cold-start cost matters as much as the runtime.
 
 \subsection{Size-Based Scheduling and Keep-Alive Caching}
-Serving the shortest job first minimizes the mean response
-time~\cite{schrage1968srpt}, but large jobs may
-starve~\cite{bansal2001srpt}. A classic fix is to let the priority of a job
-grow with the time that it has waited, as in highest response ratio
+SJF minimizes the mean response time~\cite{schrage1968srpt}, but large jobs
+can starve~\cite{bansal2001srpt}. A classic solution raises the priority of a
+job with its waiting time, as in highest response ratio
 next~\cite{brinchhansen1971hrrn}. Both ideas need the size of a job. In a
-notebook, the size is not known in advance, but the code of the cell is, and
-most cells have been run before.
+notebook, the runtime of a cell is not known in advance. However, the code of
+the cell is known, and most cells have earlier runs.
 
-FaasCache~\cite{fuerst2021faascache} observes that keeping a serverless
-function warm is a caching problem and applies GreedyDual to it, an idea that
-LooseLeaf inherits. Shahrad et al.~\cite{shahrad2020wild} use the distribution
-of each function's idle times to decide when to pre-warm it and how long to
-keep it alive, and SOCK~\cite{oakes2018sock} reduces the cost of the cold
-start itself. Paperweight uses the same signal as Shahrad et al., but for a
-different decision: whether a speculative request may evict a warm worker.
+FaasCache~\cite{fuerst2021faascache} observes that the keep-alive of a
+serverless function is a caching problem and applies GreedyDual to it.
+LooseLeaf inherits this idea. Shahrad et al.~\cite{shahrad2020wild} use the
+idle-time distribution of each function. From it, they decide when to
+pre-warm the function and how long to keep it warm. SOCK~\cite{oakes2018sock} reduces
+the cost of the cold start itself. Paperweight uses the same signal as
+Shahrad et al.\ for a different decision: whether a speculative request can
+evict a warm worker.
 
 % =====================================================================
 \section{Design and Implementation}
@@ -231,152 +232,155 @@ different decision: whether a speculative request may evict a warm worker.
 \begin{figure}[t]
   \centering
   \resizebox{0.94\linewidth}{!}{\input{figures/admission-path.tex}}
-  \caption{How a cell reaches a GPU. The scheduling layer (blue) is new. A
-    request for a session that already holds a warm worker does not pass
-    through it.}
+  \caption{The path of a cell to a GPU. The scheduling layer (blue) is new. A
+    request skips the layer when its session already holds a warm worker.}
   \label{fig:path}
 \end{figure}
 
-\Cref{fig:path} shows the path of a cell. When a prefetch or a run arrives,
-the dispatcher first checks whether the session already holds a warm worker.
-If it does, the cell runs there, and the scheduling layer is not involved.
-Otherwise, a run joins the admission queue, and a prefetch goes to the
-prefetch gate. Whenever a slot is free or can be freed by an eviction, the
-layer asks the policy for the next request and for its placement.
+\Cref{fig:path} shows the path of a cell. A \emph{request} is a prefetch or a
+run. When a request arrives, the dispatcher first checks whether the session
+already holds a warm worker. If it does, the cell executes on that worker,
+and the request does not enter the scheduling layer. Otherwise, a run joins
+the admission queue, and a prefetch goes to the prefetch gate. When a slot is
+free or an eviction can free a slot, the layer asks the policy for the next
+request and for its placement.
 
 A policy consists of four functions: \code{key()} orders the queue,
-\code{choose\_host()} picks a host, \code{choose\_victim()} picks the warm
-worker that is evicted, and \code{admit\_prefetch()} is the prefetch gate. All
-four are pure functions of a read-only view of the scheduler's state. As a result,
-the same policy module runs unchanged in the simulator, in the testbed, and in
-the backend.
+\code{choose\_host()} selects a host, \code{choose\_victim()} selects the
+victim, and \code{admit\_prefetch()} is the prefetch gate. All four are pure
+functions of a read-only view of the scheduler state. As a result, the same
+policy module operates in the simulator, the testbed, and the backend.
 
-We compare our ordering with five others. \emph{Today} is LooseLeaf's
-dispatcher without a queue: a request is admitted if a slot is free or can be
-freed, and fails otherwise. \emph{FIFO} serves the earliest arrival,
-\emph{SJF} the shortest predicted runtime, \emph{fair share} the user who has
-received the least GPU time, and \emph{priority} the user with the highest
-static priority.
+We compare our ordering with five policies. \emph{Today's dispatcher} has no
+queue. It admits a request if a slot is free or can be freed. Otherwise, the
+request fails. \emph{FIFO} serves the earliest request. \emph{SJF} serves the
+request with the shortest predicted runtime. \emph{Fair share} serves the
+user with the least GPU time. \emph{Priority} serves users by a static
+priority.
 
 \subsection{Ordering the Queue}
 \label{sec:ordering}
-Our ordering starts from shortest job first (SJF), because most cells are
-short. It makes four changes:
+Our ordering starts from SJF, because most cells are short. It makes four
+changes to SJF:
 \begin{itemize}
-  \item \textbf{Runs go before prefetches.} A queued run is a user who is
-    waiting, and a prefetch is a guess. Thus, a prefetch is only considered
-    when no run can use the slot.
-  \item \textbf{The size of a request includes its cold start.} The
-    \emph{effective size} of a request is its predicted runtime plus the
-    estimated cost of starting it where it would be placed: evicting a
-    victim, spawning a worker, importing libraries that are not loaded, and
-    restoring state. A two-second cell that needs a gigabyte of state
-    restored is not a short job.
-  \item \textbf{Sizes are compared in buckets.} Effective sizes are rounded
-    into buckets that double in width, starting at 0.5~s. Within a bucket,
-    the user who has received less GPU time goes first, and then the earlier
-    arrival. Thus, fairness can only reorder requests of similar size, and a
-    prediction that is off by less than a factor of two rarely changes the
-    order.
-  \item \textbf{Waiting is bounded.} A request that has waited longer than
-    eight times its effective size plus 30~s goes ahead of every request that
-    has not, and such requests are served in arrival order. As a result, a
-    long cell cannot be starved by a stream of short ones.
+  \item \textbf{Runs go before prefetches.} A queued run is a user who waits.
+    A prefetch is a guess. Thus, a prefetch gets a slot only when no run can
+    use the slot.
+  \item \textbf{The size includes the cold start.} The \emph{effective
+    size} of a request is its predicted runtime plus its estimated cold-start
+    cost at its placement. This cost covers the eviction of a victim, the
+    spawn of a worker, the import of missing libraries, and the restore of
+    state. For example, a 2~s cell that restores 1~GB of state is not short.
+  \item \textbf{Sizes are compared in buckets.} We round each effective size
+    into a bucket. Buckets double in width from 0.5~s. Within a bucket, the
+    user with less GPU time goes first, and then the earlier request. Thus,
+    fairness reorders only requests of similar size. Also, a prediction error
+    below a factor of two rarely changes the order.
+  \item \textbf{A waiting bound prevents starvation.} The \emph{waiting
+    bound} of a request is eight times its effective size plus 30~s. A
+    request that has waited longer than its waiting bound goes ahead of every
+    request that has not. The ordering serves such requests in arrival order.
+    As a result, a stream of short cells cannot starve a long cell.
 \end{itemize}
-For placement, the policy picks the host with the cheapest estimated start,
-so that evicting a small worker locally can beat a free slot on a host to
-which the state would have to be copied. The constants above were chosen on
-three validation seeds that are not used in the evaluation.
+For placement, the policy selects the host with the lowest estimated
+cold-start cost. Thus, the eviction of a small worker on the local host can
+be cheaper than a free slot on a remote host. The remote host needs a copy of
+the state. We chose the constants above on three validation seeds that the
+evaluation does not use.
 
 \subsection{Predicting Runtime from Code}
 \label{sec:predictor}
-SJF and our ordering need the runtime of a cell before it runs. We extract 27
-static features from the syntax tree of the cell, such as the number of loop
-iterations, the batch size, the number of forward and backward passes inside
-loops, the sizes of the layers that it constructs, and whether it trains or
-only runs inference. We use them in two predictors.
+SJF and our ordering need the runtime of a cell before it executes. We
+extract 27 static features from the syntax tree of the cell. Examples are the
+number of loop iterations, the batch size, and the number of forward and
+backward passes in loops. Other features give the sizes of the constructed
+layers and whether the cell trains a model. Two predictors use the features.
 
 The \emph{hint} predictor keeps an exponentially weighted average of the past
-runtimes of a cell. When the user edits the cell, the old runtime is no longer
-right, but it is usually still informative: the most common edits change how
-many steps a loop runs or how large a batch is. We therefore rescale the
-average by
+runtimes of a cell, which we call the \emph{history} of the cell. After an
+edit, the history is no longer correct, but it is usually still informative.
+The most common edits change the number of loop iterations or the batch size.
+Thus, we rescale the average by
 $(\mathit{iters}_\mathrm{new}/\mathit{iters}_\mathrm{old}) \cdot
 (\mathit{batch}_\mathrm{new}/\mathit{batch}_\mathrm{old})^{0.5}$.
-The \emph{learned} predictor is a small neural network, trained on the 419
-cells that we measured on a GPU, which predicts the logarithm of the runtime
+The \emph{learned} predictor is a small neural network that we trained on the
+419 cells that we measured on a GPU. It predicts the logarithm of the runtime
 as the logarithm of the iteration count plus a learned function of the
-features. We average three networks trained with different seeds. The
-\emph{hybrid} predictor, which we use by default, takes the hint when a cell
-has history and the learned prediction otherwise.
+features. We average three networks that we trained with different seeds. The
+\emph{hybrid} predictor is our default. It uses the hint predictor when a
+cell has history and the learned predictor otherwise.
 
 \subsection{Prefetch Admission: Paperweight}
 \label{sec:paperweight}
 \begin{figure}[t]
   \centering
   \input{figures/june-rhythm.tex}
-  \caption{Timing in the 31 recorded sessions of the JuNE dataset. Left: the
-    gap between one cell finishing and the next run. Right: the share of
-    sessions that run a cell within the next 10~s, given how long they have
-    been idle. The horizontal line is the same share after a prefetch.}
+  \caption{Timing in the 31 recorded sessions of JuNE. Left: the gap between
+    one run and the next request. Right: the share of sessions that execute a
+    cell within 10~s, by idle time. The horizontal line is the same share
+    after a prefetch.}
   \label{fig:rhythm}
 \end{figure}
 
-To decide when a prefetch should be allowed to evict a warm worker, we looked
-at how people actually use notebooks. \Cref{fig:rhythm} shows two facts from
-the JuNE recordings. First, there are two kinds of runs. A cell whose code is
-unchanged is usually re-run almost immediately: the median gap is 0.3~s.
-These are users running through a notebook cell after cell. A cell that was
-edited or is new is run after a median of 14.8~s. Only the second kind
-produces a prefetch, because only it has an edit window. Second, the chance
-that a session runs again soon falls quickly with the time that it has been
-idle. A session that has just finished a cell runs again within 10~s 46\% of
-the time. After 30~s of idleness, this falls to 20\%. For comparison, a
-prefetched run arrives within 10~s of its prefetch 49\% of the time.
+To decide when a prefetch should be allowed to evict a warm worker, we
+studied how users execute cells in practice. \Cref{fig:rhythm} shows two
+facts from the recorded sessions of JuNE (\cref{sec:workloads}). First,
+there are two kinds of runs. A run of an unchanged cell usually follows the
+previous run immediately. The \emph{gap} between the end of the previous run
+and the request has a median of 0.3~s. Such runs are part of a
+\emph{run-through}, in which the user executes several cells in a row. A run
+of an edited or new cell follows after a median gap of 14.8~s. Only this kind
+of run has an edit window, and thus only this kind sends a prefetch. Second,
+the probability that a session soon executes a cell falls quickly with its
+idle time. A session that has just finished a run executes a cell within
+10~s with a probability of 46\%. After an idle time of 30~s, this probability
+is 20\%. For comparison, 49\% of the prefetched runs arrive within 10~s of
+their prefetch.
 
-Thus, evicting a worker that has just gone idle to make room for a prefetch
-trades one coin flip for another, and it costs a cold start whenever the
-evicted user comes back. Evicting a worker that has been idle for 30~s is a
-good trade. Paperweight is this rule:
+Thus, when a prefetch evicts a worker that has just become idle, it replaces
+one uncertain guess with an equally uncertain guess. In addition, the evicted
+session pays a cold start if it returns. The eviction of a worker whose
+session has been idle for 30~s is a better choice. Paperweight is a prefetch
+gate with two rules:
 \begin{itemize}
-  \item A prefetch is always admitted into a free slot.
-  \item A prefetch may evict a warm worker only if the worker is idle, not
-    reserved for another session, and its session has been idle for at least
-    30~s.
+  \item Paperweight always admits a prefetch into a free slot.
+  \item A prefetch can evict only an idle worker that is not reserved and
+    whose session has been idle for at least 30~s.
 \end{itemize}
-Like a paperweight on a loose leaf, the rule holds a recently used worker in
-place. If no worker qualifies, the prefetch is dropped, and the run that
-follows it goes through the queue like any other cold run.
+Like a paperweight on a loose leaf, the gate holds a recently used worker in
+place. If no worker qualifies, the gate drops the prefetch. The run that
+follows then goes through the queue like any other cold run.
 
-We compare Paperweight with three other gates. \emph{Always} admits every
-prefetch, as LooseLeaf does today, and \emph{off} disables prefetching. The
-\emph{selective} gate, which we designed first, admits a prefetch only when
-no run is queued, at most 75\% of the slots are busy, at least half of the
-user's earlier prefetches were followed by a run, and the victim is not a
-reserved worker.
+We compare Paperweight with three other gates. The \emph{always} gate admits
+every prefetch, as LooseLeaf does today. The \emph{off} gate disables
+prefetches. The \emph{selective} gate was our first design. It admits a
+prefetch only when no run is queued and at most 75\% of the slots are busy.
+In addition, a run must have followed at least half of the user's earlier
+prefetches, and the victim must not be reserved.
 
 \subsection{Implementation}
 \label{sec:impl}
 \paragraph{Simulator and testbed.}
 We wrote a discrete-event simulator in Python that uses only the standard
-library. It models hosts, GPU slots, the worker states of
+library. The simulator models hosts, GPU slots, the worker states of
 \cref{sec:looseleaf}, GreedyDual eviction, prefetches, and the retries that
 today's dispatcher causes. Its costs come from measurements on a GPU
-(\cref{sec:calibration}). The testbed is the simulator's engine run in real
-time against real workers. It keeps the whole state machine of the simulator
-and replaces only the four transitions that cost time: spawning a worker,
-restoring state, executing a cell, and evicting. Each of these sends a
-command to a \emph{slot worker}, a process with its own CUDA context that
-runs the actual PyTorch code of the cell. The slot workers share one GPU.
+(\cref{sec:calibration}). The testbed operates the engine of the simulator in
+real time with real workers. It keeps the full state machine of the
+simulator. It replaces only the four transitions that take time: the spawn of
+a worker, the restore of state, the execution of a cell, and an eviction.
+Each of these transitions sends a command to a \emph{slot worker}. A slot
+worker is a process with its own CUDA context that executes the PyTorch code
+of the cell. All slot workers share one GPU.
 
 \paragraph{Backend and monitoring.}
-In LooseLeaf's backend, the queue is a module in front of the dispatcher that
-is enabled with an environment variable. When the variable is not set, the
+In the LooseLeaf backend, the queue is a module in front of the dispatcher.
+An environment variable enables the module. When the variable is not set, the
 backend behaves as before. The simulator and the testbed write the same event
-log, with one row per request and samples of the queue length and of every
-slot's state over time. The testbed adds the GPU utilization reported by
-NVML. All metrics in this report are computed from these logs by the same
-code. The simulator has 92 unit tests, and the backend queue has 14.
+log. The log has one row per request and samples of the queue length and of
+the state of every slot over time. The testbed adds the GPU utilization that
+NVML reports. The same code computes all metrics in this report from these
+logs. The simulator has 92 unit tests, and the backend queue has 14.
 
 % =====================================================================
 \section{Methodology}
@@ -385,70 +389,74 @@ code. The simulator has 92 unit tests, and the backend queue has 14.
 \subsection{Workloads}
 \label{sec:workloads}
 \paragraph{Corpus workload.}
-We wrote 68 cell templates in 12 families, such as CNN training, transformer
-inference, and tensor preprocessing, and instantiated them into 419 PyTorch
-cells with different loop bounds, batch sizes, and model sizes. We ran every
-cell on a GPU and recorded its runtime, its peak memory, and the size of its
-state. The runtimes range from 1\,ms to 112\,s. In the corpus workload, each
-simulated user works through a notebook of these cells in a closed loop with
-synthetic think times.
+We started by writing 68 cell templates in 12 families. Examples of families
+are CNN training, transformer inference, and tensor preprocessing. From the
+templates, we generated 419 PyTorch cells that differ in loop bounds, batch
+size, and model size. We executed every cell on a GPU and measured its
+runtime, its peak memory, and its state size. The runtimes range from 1\,ms
+to 112\,s. In the corpus workload, each simulated session executes the cells
+of one notebook in a closed loop. The gaps between its runs are synthetic.
 
 \paragraph{JuNE-timed workload.}
-The corpus workload has realistic cells but made-up timing, and the timing is
-exactly what a prefetch rule depends on. LooseLeaf's evaluation takes the
-time between cells from a proprietary trace~\cite{wu2026looseleaf}, which we
-could not obtain. We therefore built a second workload on
-JuNE~\cite{titov2025june,june-data}, an openly licensed dataset of
-instrumented Jupyter sessions that contains 9{,}055 code-cell runs by 19
-people in 31 sessions. Each simulated session replays one recorded session in
-a loop from a random starting point. When a cell is run, which cell it is, and
-whether its code changed since its last run all come from the recording. The
-recordings do not tell us what a cell would cost on a GPU, so the cost of each
-cell comes from the corpus: every notebook holds six pieces of GPU state, and
-an edit switches a cell to another variant of the same template. The next run
-is requested a recorded gap after the previous cell finishes, with gaps
-capped at 600~s. A run of an edited or new cell is
-preceded by a prefetch, sent 0.7 of the gap before it. This puts the median
-edit window at 10.4~s, close to the 9.4~s to 10.7~s reported for
-LooseLeaf~\cite{wu2026looseleaf}.
-A re-run of unchanged code gets no prefetch. In the recordings, 63\% of runs
-follow an edit or are of a new cell, the other 37\% re-run unchanged code,
-and 41\% of all runs are part of a run-through of several cells in a row.
+The corpus workload has realistic cells, but its timing is synthetic.
+Synthetic timing makes it difficult to evaluate improvements to the prefetch
+gate. The evaluation of LooseLeaf takes the time between cells from a
+proprietary trace~\cite{wu2026looseleaf}. Thus, we built our own second
+workload on JuNE~\cite{titov2025june,june-data}, an openly licensed dataset
+of instrumented Jupyter sessions. JuNE contains 9{,}055 runs of code cells by
+19 people in 31 recorded sessions.
+
+Each simulated session replays one recorded session in a loop and starts at a
+random point. For each run, the recorded session gives the time, the cell,
+and whether the code of the cell changed since its last run. The recorded
+sessions do not contain GPU measurements. Thus, we take the runtime and the
+state size of each cell from the corpus. Each notebook holds six pieces of
+GPU state. An edit replaces a cell with another variant of the same template.
+
+A session requests the next run one recorded gap after the previous run
+finishes. We cap the gaps at 600~s. A session sends a prefetch before each
+run of an edited or new cell. The prefetch precedes the run by 0.7 of the
+gap, and this time is the edit window. The median edit window is
+10.4~s, close to the 9.4~s to 10.7~s reported for
+LooseLeaf~\cite{wu2026looseleaf}. A run of an unchanged cell gets no
+prefetch. In JuNE, 63\% of the runs execute an edited or new cell, and 37\%
+execute an unchanged cell. In addition, 41\% of all runs are part of a
+run-through.
 
 \subsection{Calibration and Testbeds}
 \label{sec:calibration}
-The costs in the simulator are measured on a GTX~1650~SUPER, not assumed. A
-cold \code{import torch} takes 2.72\,s, and creating a CUDA context takes
-160\,ms. State is restored to the GPU at 13.4\,GB/s from pinned memory and at
-6.4\,GB/s from pageable memory, and it is checkpointed from the GPU at
-0.57\,GB/s. Evicting a worker takes 42\,ms, and resetting a slot for a new
-session takes 65\,ms. When two to four cells share the GPU, together they do
-0.73--0.74 of the work of one cell alone. Two costs are assumed: 50\,ms to
-fork a worker and 1\,GB/s to copy state between hosts.
+We measured the costs of the simulator on a GTX~1650~SUPER. A cold
+\code{import torch} takes 2.72\,s. The creation of a CUDA context takes
+160\,ms. The restore rate to the GPU is 13.4\,GB/s from pinned memory and
+6.4\,GB/s from pageable memory. The checkpoint rate from the GPU is
+0.57\,GB/s. An eviction takes 42\,ms. A slot reset for a new session takes
+65\,ms. When two to four cells share the GPU, together they do 0.73--0.74 of
+the work of one cell alone. We assumed two costs: 50\,ms to fork a worker and
+1\,GB/s to copy state between hosts.
 
-We use two testbeds, each with only one GPU (\cref{sec:changes}). The first
-is the GTX~1650~SUPER, with 4\,GB of memory under Windows~10, on which three
-slot workers share the GPU. The second is a rented A100-SXM4-40GB with four
-slot workers.
+We use two single-GPU testbeds (\cref{sec:changes}). On the first testbed,
+three slot workers share a GTX~1650~SUPER with 4\,GB of memory on a
+Windows~10 host. On the second testbed, four slot workers share a rented
+A100-SXM4-40GB.
 
 \subsection{Metrics and Setup}
-Our primary metric is the \emph{start latency} of a run: the time from when
-the user submits a cell until the cell starts executing on a GPU. Under
-today's dispatcher, this includes failed attempts and the time until the user
-retries. We model a user who retries 5~s after an error and gives up after 20
-retries. We report the mean, the 95th and 99th percentiles, and the longest
-wait. We also report the number of evictions, the warm-hit rate (the share of
-runs that start on a worker which already holds the notebook's state), the
-throughput in cells per minute, and Jain's fairness
-index~\cite{jain1984fairness} over the share of each user's GPU demand that
-was served.
+Our primary metric is the \emph{start latency}: the time from the submission
+of a cell until the cell starts on a GPU. Under today's dispatcher, the start
+latency includes failed attempts and the time until the user retries. We
+model a user who retries 5~s after an error and gives up after 20 retries. We
+report its mean, its 95th and 99th percentiles, and its maximum, which we
+call the \emph{longest wait}. We also report the number of evictions, the
+throughput in cells per minute, the \emph{warm-hit rate}, and Jain's fairness
+index~\cite{jain1984fairness}. The warm-hit rate is the share of runs that
+start on a worker that already holds the notebook state. We compute the
+fairness index over the served share of each user's GPU demand.
 
-Unless noted otherwise, a simulation has one host with four GPUs and one slot
-per GPU, runs for four simulated hours of which the first 10~minutes are
-discarded, and uses the hybrid predictor. Every configuration is run with five
-seeds. Two configurations with the same seed see the same users doing the
-same things, so we compare them per seed, and report the mean of the per-seed
-change with a 95\% confidence interval from the $t$~distribution.
+By default, a simulation has one host with four GPUs and one slot per GPU. A
+simulation covers four simulated hours. We discard the first 10~minutes as
+warm-up. Each simulation uses the hybrid predictor. We use five seeds per
+configuration. Configurations with the same seed have the same sessions and
+user actions. Thus, we pair configurations by seed. We report the mean
+per-seed change with a 95\% confidence interval ($t$~distribution).
 
 % =====================================================================
 \section{Results and Analysis}
@@ -459,26 +467,27 @@ change with a 95\% confidence interval from the $t$~distribution.
 \begin{figure}[t]
   \centering
   \input{figures/policies-load.tex}
-  \caption{Start latency on the JuNE-timed workload, as a change from
-    LooseLeaf's dispatcher today with the same seed. Left: the mean. Right:
-    the 95th percentile, from 16 sessions. FIFO and SJF admit every prefetch;
-    our ordering uses its selective gate unless Paperweight is named.}
+  \caption{Start latency on the JuNE-timed workload, as a change from today's
+    dispatcher. Left: the mean. Right: the 95th percentile. FIFO and SJF use
+    the always gate. Our ordering uses the selective gate unless Paperweight
+    is named.}
   \label{fig:policies}
 \end{figure}
 
-\Cref{fig:policies} compares each policy with LooseLeaf's dispatcher today as
-we add sessions to four GPUs. A FIFO queue alone lowers the mean start latency
-by 23--31\% between 12 and 28 sessions. This is because a run that fails today
-waits for its user to retry, even if a slot becomes free a moment after the
-failure, and whoever retries first gets the slot. At 24 sessions, today's
-dispatcher causes 6{,}097 retries in a four-hour run.
+\Cref{fig:policies} compares each policy with today's dispatcher for 8 to 32
+sessions on four GPUs. A FIFO queue alone lowers the mean start latency by
+23--31\% between 12 and 28 sessions. The reason is the retry. Under today's
+dispatcher, a failed run waits until its user retries, even if a slot becomes
+free immediately after the failure. The slot then goes to the user who
+retries first. At 24 sessions, today's dispatcher causes 6{,}097 retries in a
+four-hour simulation.
 
-Ordering the queue helps further. At 24 sessions, SJF lowers the mean by
-38\% and our ordering by 42\% (\cref{tab:load24}). With Paperweight, our
-ordering lowers the mean by 41--49\% from 16 sessions on, and it lowers the
-95th percentile by 55--59\% from 24 sessions on. Below 16 sessions, the
-95th percentile is under 3~s for every policy, and the differences are within
-the noise.
+An ordering of the queue lowers the start latency further. At 24 sessions,
+SJF lowers the mean by 38\%, and our ordering lowers it by 42\%
+(\cref{tab:load24}). With Paperweight, our ordering lowers the mean by
+41--49\% from 16 sessions and the 95th percentile by 55--59\% from 24
+sessions. Below 16 sessions, the 95th percentile is under 3~s for every
+policy, and the confidence intervals of the differences include zero.
 
 \begin{table}[t]
   \centering
@@ -490,7 +499,7 @@ the noise.
     \toprule
     Policy & Mean (s) & Change & p95 (s) & p99 (s) & Longest wait (s) \\
     \midrule
-    Today                      & 3.38 &                      & 18.1 & 43.1 & 99 \\
+    Today's dispatcher         & 3.38 &                      & 18.1 & 43.1 & 99 \\
     FIFO                       & 2.34 & $-30 \pm 11$\%       & 10.4 & 19.0 & 37 \\
     Fair share                 & 2.27 & $-33 \pm 10$\%       &  9.9 & 29.4 & 204 \\
     SJF                        & 2.06 & $-38 \pm 10$\%       &  8.3 & 22.4 & 184 \\
@@ -500,70 +509,70 @@ the noise.
   \end{tabular}
 \end{table}
 
-It is important to note where this gain comes from. In \cref{fig:policies},
-our ordering uses a different prefetch gate than FIFO and SJF. When we give
-SJF and our ordering the same gate, the two are close: with Paperweight on
-both, the mean of our ordering is between 0 and 5\% lower than that of SJF,
-and the difference is only outside the noise at 28 and 32 sessions. Thus,
-below saturation, the benefits come in this order: the queue first, then
-serving short cells first, then the prefetch gate.
+It is important to note the source of this improvement. In
+\cref{fig:policies}, our ordering uses a different prefetch gate than FIFO
+and SJF. With the same gate, SJF and our ordering are close. With Paperweight
+on both, the mean of our ordering is 0--5\% lower than that of SJF. The
+confidence interval of this difference excludes zero only at 28 and 32
+sessions. Thus, without overload, the queue gives the largest improvement,
+then SJF, and then the prefetch gate.
 
-What our ordering adds over SJF is a bound on waiting. At 24 sessions, SJF
-and fair share each leave some cell waiting for more than three minutes,
-against 115~s for our ordering (\cref{tab:load24}). FIFO has the shortest
-longest wait, as expected, but the highest mean of the queueing policies. At
-this load the difference between SJF and our ordering is still small. It
-becomes large under overload.
+Our ordering adds a waiting bound to SJF. At 24 sessions, the longest wait is
+more than three minutes under SJF and under fair share. Under our ordering,
+it is 115~s (\cref{tab:load24}). As expected, FIFO has the lowest longest
+wait but the highest mean of the queueing policies. The difference between
+SJF and our ordering becomes large under overload.
 
 \subsection{Who Waits Under Overload?}
 \label{sec:overload}
 \begin{table}[t]
   \centering
-  \caption{Overload: 48 users of the corpus workload on four GPUs (mean of
-    five seeds). Runs under today's dispatcher are abandoned after 20 failed
-    retries.}
+  \caption{Overload: 48 sessions of the corpus workload on four GPUs. A user
+    abandons a run after 20 failed retries.}
   \label{tab:overload}
   \begin{tabular}{lrrrrr}
     \toprule
     Policy & p95 (s) & Longest wait (s) & Abandoned runs & Jain index & Cells per minute \\
     \midrule
-    Today        &  99.1 &      104 & 828 & 0.996 & 44.9 \\
-    FIFO         &  64.0 &      113 &   0 & 1.000 & 48.0 \\
-    SJF          &  33.8 & 13{,}576 &   0 & 0.943 & 55.8 \\
-    Fair share   & 112.7 &  1{,}863 &   0 & 1.000 & 54.3 \\
-    Our ordering &  83.9 &  1{,}137 &   0 & 0.999 & 55.2 \\
+    Today's dispatcher &  99.1 &      104 & 828 & 0.996 & 44.9 \\
+    FIFO               &  64.0 &      113 &   0 & 1.000 & 48.0 \\
+    SJF                &  33.8 & 13{,}576 &   0 & 0.943 & 55.8 \\
+    Fair share         & 112.7 &  1{,}863 &   0 & 1.000 & 54.3 \\
+    Our ordering       &  83.9 &  1{,}137 &   0 & 0.999 & 55.2 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The picture changes when there is more work than the GPUs can do.
-\Cref{tab:overload} shows the corpus workload with 48 users, which has longer
-cells than the JuNE-timed workload. SJF has by far the lowest 95th
-percentile. However, its longest wait is 13{,}576~s, which is 3.8~hours of a
-4-hour run: a long training cell was never scheduled, because there was
-always a shorter cell in the queue. Our ordering bounds the longest wait at
-1{,}137~s, about 19~minutes, and keeps the Jain index at 0.999 with nearly
-the same throughput as SJF.
+The results change under \emph{overload}, when the sessions submit more work
+than the GPUs can do. \Cref{tab:overload} shows the corpus workload with 48
+sessions. This workload has longer cells than the JuNE-timed workload. SJF
+has the lowest 95th percentile by a large margin. However, its longest wait
+is 13{,}576~s, which is 3.8~hours of a four-hour simulation. SJF never
+scheduled one long training cell, because the queue always held a shorter
+cell. Our ordering limits the longest wait to 1{,}137~s, which is about
+19~minutes. It keeps Jain's fairness index at 0.999 and almost the throughput
+of SJF.
 
-The cost of this bound is the tail. The 95th percentile of our ordering is
-83.9~s, which is worse than FIFO. Under sustained overload, many long cells
-pass the waiting bound at the same time.
-They are then served in arrival order ahead of every short cell, so short
-cells wait behind a convoy of long ones. Below saturation, this does not
-happen: with up to 32 users of the same workload, our ordering has the lowest
-95th percentile of all policies, 12--29\% below FIFO and 8--9\% below SJF.
-Thus, under sustained overload no ordering is good for everyone, and the
-policy only chooses who waits. Today's dispatcher makes this choice by
-abandoning 828 runs.
+The waiting bound raises the tail latency. The 95th percentile of our
+ordering is 83.9~s, which is higher than for FIFO. Under sustained overload,
+many long cells exceed their waiting bound at the same time. The ordering
+then serves these cells in arrival order ahead of every short cell. As a
+result, short cells wait behind many long cells. This effect does not occur
+without overload. With up to 32 sessions of the same workload, our ordering
+has the lowest 95th percentile of all policies. It is 12--29\% below FIFO and
+8--9\% below SJF. Thus, under sustained overload, no policy is good for every
+user, and the policy only selects who waits. With today's dispatcher, the
+result is 828 abandoned runs.
 
 \subsection{Is the Runtime Prediction Good Enough?}
 \label{sec:prediction}
 \begin{table}[t]
   \centering
   \caption{SJF with different runtime predictors: the 95th percentile of the
-    start latency with 40 users of the corpus workload on four GPUs, when
-    0\%, 30\%, and 60\% of runs follow an edit of a loop bound or batch size.
-    The prediction error and rank correlation are for 30\%.}
+    start latency for 40 sessions of the corpus workload on four GPUs. In the
+    three p95 columns, 0\%, 30\%, and 60\% of the runs follow an edit of a
+    loop bound or a batch size. The prediction error and the rank correlation
+    are for 30\%.}
   \label{tab:predictors}
   \begin{tabular}{lrrrrr}
     \toprule
@@ -573,244 +582,248 @@ abandoning 828 runs.
     Hybrid                             & 30.0 & 36.0 &  35.9 & 0.08 & 0.99 \\
     Hint (history, rescaled on edits)  & 29.8 & 34.8 &  36.6 & 0.08 & 0.99 \\
     History without rescaling          & 29.8 & 36.5 &  37.7 & 0.21 & 0.92 \\
-    Learned model only                 & 32.3 & 36.0 &  38.4 & 0.69 & 0.87 \\
+    Learned predictor only             & 32.3 & 36.0 &  38.4 & 0.69 & 0.87 \\
     Mean of the cell's class           & 95.6 & 97.6 & 102.0 & 2.38 & 0.33 \\
     Constant                           & 46.5 & 48.3 &  52.0 & 2.64 & --   \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\Cref{tab:predictors} runs SJF with different predictors. With the hybrid
+\Cref{tab:predictors} shows SJF with different predictors. With the hybrid
 predictor, the 95th percentile is within 4\% of an oracle that knows the true
-runtime. Most of this comes from history: a cell that has run before will
-usually take about as long again. The rescaling matters for the cells that
-were just edited. Over 2{,}296 pairs of a cell before and after an edit, the
-old runtime alone is within a factor of two of the new one only 16\% of the
-time. With the rescaling by loop steps and batch size, this rises to 76\%.
+runtime. The history gives most of this accuracy, because a cell usually
+repeats its earlier runtime. The rescaling matters after an edit. We measured
+2{,}296 pairs of a cell before and after an edit. Without rescaling, the old
+runtime is within a factor of two of the new runtime for only 16\% of the
+pairs. With rescaling, the share is 76\%.
 
-The learned model is accurate on cells that resemble its training data: on
-held-out cells, 69\% of its predictions are within a factor of two. On a
-family of cells that it has never seen, this falls to 22\%, which is why we
-only use it for cells without history. Finally, a coarse prediction can be
-worse than none. Predicting the mean runtime of the cell's class (training or
-inference) gives a 95th percentile of 95.6~s, twice that of a constant
-prediction, which is plain FIFO.
+The learned predictor is accurate on cells similar to its training data. On
+held-out cells, 69\% of its predictions are within a factor of two. On an
+unseen family of cells, this share falls to 22\%. Thus, we use the learned
+predictor only for cells without history. Finally, a coarse prediction can be
+worse than no prediction. As a prediction, the mean runtime of the cell's
+class (training or inference) gives a 95th percentile of 95.6~s. This value
+is twice that of a constant prediction, which is plain FIFO.
 
 \subsection{When May a Prefetch Evict?}
 \label{sec:gates}
 \begin{figure}[t]
   \centering
   \input{figures/paperweight-gates.tex}
-  \caption{Prefetch gates under our ordering on the JuNE-timed workload, as a
-    change from admitting every prefetch with the same seed. Right:
-    Paperweight with different idle thresholds.}
+  \caption{Prefetch gates with our ordering on the JuNE-timed workload, as a
+    change from the always gate with the same seed. Right: Paperweight with
+    different idle thresholds.}
   \label{fig:gates}
 \end{figure}
 
 \Cref{fig:gates} compares the prefetch gates. Paperweight removes 16--45\% of
-the evictions that LooseLeaf's rule causes today. At 16~sessions, for
-example, it removes 42\% of 1{,}560 evictions per hour. The mean start
-latency falls by 7--16\% up to 24~sessions. At 32 sessions it falls by only
-2\%, because few idle workers are left to protect. The 95th
-percentile does not change: the tail consists of cells that wait in the queue
-for a slot, which a prefetch gate does not affect.
+the evictions that the always gate causes. For example, at 16~sessions, it
+removes 42\% of 1{,}560 evictions per hour. It lowers the mean start latency
+by 7--16\% up to 24~sessions. At 32 sessions, it lowers the mean by only
+2\%, because few idle workers remain to protect. The 95th percentile does not
+change. The tail consists of cells that wait in the queue, which a prefetch
+gate does not affect.
 
-Turning prefetching off removes almost as many evictions as Paperweight.
-However, at light load it does not lower the mean start latency, since
-prefetching is what hides cold starts when there is room. At full
-load, the two are the same, because almost no prefetch finds a free slot or a
-victim that has been idle for long enough. Thus, Paperweight behaves like
-today's rule when GPUs are free and like no prefetching when they are
-contended.
+The off gate removes almost as many evictions as Paperweight. However, at
+light load, the off gate does not lower the mean start latency, because
+prefetches hide cold starts when slots are free. At full load, the two gates
+give the same results. Almost no prefetch then finds a free slot or a victim
+that has been idle for 30~s. Thus, Paperweight behaves like the always gate
+when slots are free and like the off gate when the pool is full.
 
-\paragraph{The selective gate did not carry over.}
-We designed the selective gate first, on the corpus workload, where it lowers
-the 95th percentile at 8~users from 1.88~s to 1.56~s. On the JuNE-timed
-workload, it causes 4--9\% \emph{more} evictions than admitting everything up
-to 16 sessions and raises the mean by up to 10\%. With real timing, its
-conditions on load and history never bind, so it only protects reserved
-workers. It never looks at how recently the victim was used
-(\cref{fig:rhythm}).
+\paragraph{The selective gate does not transfer.}
+We designed the selective gate first, on the corpus workload. There, it
+lowers the 95th percentile at 8~sessions from 1.88~s to 1.56~s. On the
+JuNE-timed workload, it causes 4--9\% \emph{more} evictions than the always
+gate up to 16 sessions and raises the mean by up to 10\%. With real timing,
+its load and prefetch conditions never apply. Thus, it only protects reserved
+workers and ignores how recently the victim was used (\cref{fig:rhythm}).
 
-\paragraph{The threshold is not sensitive.}
-Any threshold from 10~s to 120~s removes 38--43\% of the evictions at
-16~sessions and lowers the mean by 12\%. A threshold of 0~s, which only
-protects reserved workers, is no better than admitting everything. Thus, the
-benefit comes from protecting recently used workers. Paperweight also lowers
-the mean, by 2--13\%, with two hosts, with eight GPUs, with fewer GPU cells,
-and with more state per notebook. It does not help when the edit windows are
-half as long and the load is light: at 8~sessions, the mean then changes by
-$+24 \pm 31$\%.
+\paragraph{The idle threshold is not sensitive.}
+Each idle threshold from 10~s to 120~s removes 38--43\% of the evictions at
+16~sessions and lowers the mean by 12\%. A threshold of 0~s protects only
+reserved workers and is not better than the always gate. Thus, the
+improvement comes from the protection of recently used workers. Paperweight
+also lowers the mean by 2--13\% in four other configurations: two hosts,
+eight GPUs, fewer GPU cells, and more state per notebook. It does not lower
+the mean when the edit windows are half as long and the load is light
+($+24 \pm 31$\% at 8~sessions).
 
-\paragraph{Holding a worker for the next cell does not help.}
-Since 41\% of runs are part of a run-through, we also tried keeping a worker
-busy for a short time after a cell finishes when the frontend expects the
-next cell to follow. A hold of 0.25~s lowers the start latency of run-through
-cells by 41\% at 16~sessions, but it raises that of all other runs by 29\%,
-and overall nothing changes ($+2 \pm 11$\%). Longer holds are worse, so we
-dropped this idea.
+\paragraph{A hold for the next cell gives no improvement.}
+Because 41\% of the runs are part of a run-through, we also tested a
+\emph{hold}. A hold keeps a worker busy for a short time after a run if the
+frontend expects the next cell. A hold of 0.25~s lowers the start latency of
+the runs in a run-through by 41\% at 16~sessions. However, it raises that of
+all other runs by 29\%. Overall, the mean does not change ($+2 \pm 11$\%).
+Longer holds give worse results. Thus, we do not use a hold.
 
 \subsection{Does It Hold on a Real GPU?}
 \label{sec:a100}
 \begin{figure}[t]
   \centering
   \input{figures/a100-validation.tex}
-  \caption{Our ordering with and without Paperweight on one A100, with 24
-    sessions on four slot workers, next to the simulator's prediction of the
-    same run. Trace~A submits 54 cells per minute and trace~B 84.}
+  \caption{Our ordering with the always gate and with Paperweight on an A100
+    (24 sessions, four slot workers). Each measured experiment is next to its
+    simulator prediction. Trace~A submits 54 cells per minute, and trace~B
+    84.}
   \label{fig:a100}
 \end{figure}
 
-We ran the JuNE-timed workload on the A100 with 24 sessions on four slot
-workers, under today's dispatcher and under our ordering, each with and
-without Paperweight, on two traces of 10~minutes. On trace~A the GPU is busy
-about 20\% of the time, and on trace~B about 58\%. All eight runs finished
-without errors.
+We executed the JuNE-timed workload on the A100 with 24 sessions on four slot
+workers. We tested today's dispatcher and our ordering, each with the always
+gate and with Paperweight, on two traces of 10~minutes (one seed each). The
+GPU is busy about 20\% of the time on trace~A and about 58\% on trace~B. All
+eight experiments finished without errors.
 
 \paragraph{Paperweight.}
 With our ordering, Paperweight removes 50\% of the evictions on trace~A and
-37\% on trace~B (\cref{fig:a100}). The mean start latency falls by 12\% and
-31\%, and the warm-hit rate rises from 65\% to 71\% and from 49\% to 61\%.
-Under today's dispatcher the effect is similar: 50\% and 39\% fewer
-evictions, and a mean that is 18\% and 17\% lower.
+37\% on trace~B (\cref{fig:a100}). It lowers the mean start latency by 12\%
+and 31\% and raises the warm-hit rate from 65\% to 71\% and from 49\% to
+61\%. Under today's dispatcher, Paperweight removes 50\% and 39\% of the
+evictions and lowers the mean by 18\% and 17\%.
 
 \paragraph{The queue.}
-On trace~A the GPU is rarely full, and the orderings do not differ. On
-trace~B, today's dispatcher causes 136 retries in 10~minutes and has a 99th
-percentile of 23~s. With our ordering there are no retries, and the 99th
-percentile is 11.9~s. With Paperweight as well, it is 6.6~s, and the mean is
-41\% lower than today's (0.65~s against 1.10~s), which matches the 41--49\%
-that the simulator gives for the combination.
+On trace~A, the pool is rarely full, and the two policies do not differ. On
+trace~B, today's dispatcher causes 136 retries in 10~minutes, and its 99th
+percentile is 23~s. Our ordering causes no retries, and its 99th percentile
+is 11.9~s. With Paperweight in addition, the 99th percentile is 6.6~s. The
+mean start latency is then 41\% lower than under today's dispatcher (0.65~s
+against 1.10~s). This value agrees with the 41--49\% of the simulator for the
+same combination.
 
-\paragraph{How far to trust the simulator.}
-The simulator predicts the throughput of all eight runs within 1.5\% and the
-number of evictions within 8\% for six of them and within 16\% for the other
-two. Its latencies are less accurate. On trace~A, its mean start latency is
-4--17\% too low. On trace~B, it is up to 39\% too low, and, as
-\cref{fig:a100} shows, it does not predict the 31\% gain from Paperweight at
-all. We believe the reason is that the slot workers share one GPU: restoring
-the state of an evicted notebook competes with the cells that are executing,
-so every avoided eviction also speeds up other cells, while the simulator
-charges each restore a fixed cost.
+\paragraph{Accuracy of the simulator.}
+The simulator predicts the throughput of all eight experiments within 1.5\%.
+It predicts the number of evictions within 8\% for six experiments and within
+16\% for the other two. Its start latencies are less accurate. On trace~A,
+its mean is 4--17\% too low. On trace~B, its mean is up to 39\% too low. In
+addition, it does not predict the 31\% improvement from Paperweight
+(\cref{fig:a100}). We attribute this error to the shared GPU of the slot
+workers. A restore of evicted state competes with the cells that execute at
+the same time. Thus, each prevented eviction also makes other cells faster.
+The simulator instead charges a fixed cost for each restore.
 
-The earlier runs on the GTX~1650~SUPER, with 8 users of the corpus workload
-on three slots, agree. The policies rank as in the simulator: the 95th
-percentile is 10.5~s for our ordering, 14.0~s for SJF, 16.8~s for FIFO, and
-25.3~s for today's dispatcher. Thus, the simulator ranks the policies
-correctly and counts evictions well, but its latencies should be read as
-relative.
+The earlier experiments on the GTX~1650~SUPER testbed agree. These
+experiments use 8 sessions of the corpus workload on three slot workers. The
+policies have the same rank as in the simulator. The 95th percentile is
+10.5~s for our ordering, 14.0~s for SJF, 16.8~s for FIFO, and 25.3~s for
+today's dispatcher. Thus, the simulator ranks the policies correctly and
+predicts the evictions well. However, its start latencies are reliable only
+as relative values.
 
 \subsection{Discussion}
 \label{sec:discussion}
-\paragraph{Which bottleneck this addresses.}
-Our work removes two kinds of avoidable waiting. The queue removes the time
-between a slot becoming free and the next cell starting, which today depends
-on when a user retries. Paperweight removes cold starts that were caused by a
-prefetch evicting a worker that was about to be used.
+\paragraph{The bottleneck that this work addresses.}
+Our work removes two sources of avoidable start latency. The queue removes
+the time between the release of a slot and the start of the next cell. Today,
+this time depends on when a user retries. Paperweight removes the cold starts
+that occur when a prefetch evicts a worker shortly before its session uses
+it.
 
 \paragraph{Latency versus utilization.}
-A queue does not trade utilization for latency. Under overload, the queueing
-policies complete more cells per minute than today's dispatcher
-(\cref{tab:overload}), because no GPU time is lost between a slot becoming
-free and the next retry. Two other mechanisms that we tried do make this
-trade. Holding back one or two of the four GPUs for inference cells (SJF, 40
-users of the corpus workload) lowers their 95th percentile from 35.5~s to
-24.9~s and 13.8~s, while the throughput falls from 54.1 to 53.4 and 47.8
-cells per minute. Letting four warm workers share each GPU raises the
-warm-hit rate at 32 users from 7\% to above 60\% and lowers the 95th
-percentile of SJF from 32.0~s to 5.5~s. However, cells that share a GPU run
-slower, so at 48 users, where the GPUs are already saturated, sharing makes
-SJF worse (33.8~s to 42.2~s).
+A queue does not trade utilization for start latency. Under overload, the
+queueing policies have a higher throughput than today's dispatcher
+(\cref{tab:overload}). The reason is that no GPU time is lost between the
+release of a slot and the next retry. We tested two other mechanisms that do
+make this trade. The first dedicates one or two of the four GPUs to inference
+cells.
+With SJF and 40 sessions of the corpus workload, it lowers the 95th
+percentile of inference cells from 35.5~s to 24.9~s and 13.8~s. However, the
+throughput falls from 54.1 to 53.4 and 47.8 cells per minute. The second lets
+four warm workers share each GPU. At 32 sessions, it raises the warm-hit rate
+from 7\% to above 60\% and lowers the 95th percentile of SJF from 32.0~s to
+5.5~s. However, cells that share a GPU execute more slowly. At 48 sessions,
+under overload, sharing raises this percentile from 33.8~s to 42.2~s.
 
 \paragraph{Generality and limitations.}
-The 30~s threshold comes from 31 sessions of 19 people, and other users will
-have other rhythms. However, the threshold is not sensitive between 10~s and
-120~s, and the rule only needs the idle time of each session, which the
-server already has. The gain of the queue depends on how users retry after
-an error, and we assumed that they retry after 5~s. Our multi-GPU results
-are simulated, and our real-GPU results are single runs of 10 to 15~minutes
-on one GPU that the slot workers share. Finally, the JuNE-timed workload
-combines the timing of real sessions with the costs of cells that we wrote.
+The 30~s threshold comes from 31 recorded sessions of 19 people, and other
+users can have other timing. However, the results are not sensitive to a
+threshold between 10~s and 120~s. In addition, Paperweight needs only the
+idle time of each session, which the server already has. The improvement
+from the queue depends on how users retry after an error. We assumed a retry
+after 5~s. Our multi-GPU results come from the simulator. Our real-GPU
+results are single experiments of 10 to 15~minutes on one GPU that the slot
+workers share. Finally, the JuNE-timed workload combines the timing of
+recorded sessions with the runtimes and state sizes of cells that we wrote.
 
 % =====================================================================
 \section{Changes from the Proposal and Roadblocks}
 \label{sec:changes}
 
 \paragraph{The testbed.}
-We proposed a fixed testbed of 4 to 8 GPUs, and the feedback on our proposal
-was to start building it immediately. We were not able to get this many
-GPUs: in November we used a single GTX~1650~SUPER, and in December we rented
-one A100. As a result, every result with more than one GPU is simulated. We
-tried to make up for this by measuring the simulator's costs on a real GPU
-and by running the simulator's own engine against real workers. The A100
-runs the corpus two to three times faster than the GPU that it was measured
-on, so for \cref{sec:a100} the simulator scales the cell runtimes by the
-speedup measured in each run.
+We proposed a fixed testbed of 4 to 8 GPUs. The feedback on our proposal was
+to build this testbed immediately. We could not get this number of GPUs. In
+November, we used one GTX~1650~SUPER. In December, we rented one A100. As a
+result, every result with more than one GPU comes from the simulator. To
+compensate, we measured the costs of the simulator on a real GPU, and we
+operated the engine of the simulator with real workers. The A100 executes the
+corpus two to three times faster than the GTX~1650~SUPER, on which we
+measured the runtimes. Thus, for \cref{sec:a100}, the simulator scales the
+runtimes by the speedup that we measured in each experiment.
 
 \paragraph{Integration into LooseLeaf.}
-We planned to spend three weeks integrating the scheduler into LooseLeaf. The
-queue is implemented in the backend behind a flag, with unit tests and a
-smoke test against a mock pool of two devices. In that test, where six users
-submit 24 runs at once, today's dispatcher raises 129 dispatch errors per
-burst on average, while FIFO and SJF raise none. However, we never ran it on
-a live LooseLeaf cluster, and Paperweight, which we designed in December, is
-not yet behind the backend flag.
+We planned three weeks for the integration of the scheduling layer into
+LooseLeaf. The queue is in the backend behind a flag. It has unit tests and a
+smoke test with a mock pool of two devices. In the smoke test, six users
+submit 24 runs at the same time. Today's dispatcher raises 129 dispatch
+errors per burst on average, and FIFO and SJF raise none. However, we did not
+test the queue on a live LooseLeaf cluster. In addition, Paperweight is not
+yet behind the backend flag, because we designed it in December.
 
 \paragraph{The workload and the predictor.}
-We planned a trace-driven evaluation, but the traces used in the LooseLeaf
-paper are not public. We first wrote and measured our own corpus of cells,
-and only found JuNE in December. This changed our conclusions: the selective
-gate, which looked good with synthetic timing, did not help with real timing,
-and Paperweight came out of looking at the recordings. The feedback on our
-proposal also suggested a predictive SJF that uses hints such as the number
-of steps in a for loop, which became the predictor of \cref{sec:predictor}.
+We planned a trace-driven evaluation, but the traces of the LooseLeaf paper
+are not public. We first wrote and measured our own corpus of cells. We found
+JuNE only in December. JuNE changed our conclusions. The selective gate gave
+good results with synthetic timing, but it gave no improvement with real
+timing. Paperweight is a result of our study of the recorded sessions. The
+feedback on our proposal also suggested a predictive SJF with hints such as
+the number of iterations of a for loop. This suggestion became the predictor
+of \cref{sec:predictor}.
 
 \paragraph{The midterm results did not reproduce.}
-At the midterm, our first ordering appeared to beat SJF by 37\%. Afterwards,
-we found two errors in the first version of the simulator. With prefetching
-off, simulated users skipped the edit window and thus submitted about 25\%
-more work, so the configurations that we compared did not carry the same
-load. Also, a run that arrived while its session's prefetch was still
-evicting a victim was admitted twice, which we only noticed on the testbed,
-where it left a worker process behind. With both fixed, the first ordering
-was no better than SJF, so we redesigned it (\cref{sec:ordering}) and reran
-every experiment.
+At the midterm, our first ordering appeared to be 37\% better than SJF.
+Later, we found two errors in the first version of the simulator. First, with
+the off gate, the simulated sessions skipped the edit window and thus
+submitted about 25\% more work. As a result, the compared configurations did
+not have the same load. Second, the simulator admitted a run twice if the run
+arrived while the prefetch of its session still evicted a victim. We found
+this error only on the testbed, where it left an orphan worker process. After
+both corrections, the first ordering was not better than SJF. Thus, we
+redesigned the ordering (\cref{sec:ordering}) and repeated every experiment.
 
 % =====================================================================
 \section{Conclusions and Future Work}
 \label{sec:conclusion}
 
 \paragraph{Conclusions.}
-We asked which cell should start first when the GPUs are full. The first
-answer is that there should be a queue: a plain FIFO queue lowers the mean
-start latency by up to 31\% and removes every retry. Serving short cells
-first brings this to about 40\%, and it is practical because the runtime of a
-cell can be predicted from its history and its code. On its own, shortest job
-first starves long cells under overload, so a waiting bound is needed, and
-the bound has a price in tail latency when the overload is sustained.
+We asked which cell should start first when the GPUs are full. First,
+LooseLeaf needs a queue. A plain FIFO queue lowers the mean start latency by
+up to 31\% and removes every retry. SJF raises this improvement to about
+40\%. SJF is practical, because the history and the code of a cell predict
+its runtime. However, SJF alone starves long cells under overload. Thus, a
+waiting bound is necessary, but it raises the tail latency under overload.
 
 We also asked when a prefetch should be allowed to evict a warm worker. The
-answer is when the worker's session has been idle for a while. Paperweight
-removes 16--45\% of evictions in simulation and 37--50\% on a real A100,
-lowers the mean start latency, and leaves the tail unchanged. Together, the
-queue, the ordering, and Paperweight lower the mean by
-41--49\% in simulation and by 41\% in our one comparable run on a real GPU,
-without any more hardware.
+answer is: when the session of the worker has been idle for some time.
+Paperweight removes 16--45\% of the evictions in the simulator and 37--50\%
+on a real A100. It lowers the mean start latency and does not change the tail
+latency. Together, the queue, our ordering, and Paperweight lower the mean
+start latency by 41--49\% in the simulator. In our one comparable experiment
+on a real GPU, they lower it by 41\%. No part of this improvement needs more
+hardware.
 
 \paragraph{Future work.}
-The next step is to run the scheduling layer on a live LooseLeaf cluster,
-which requires putting Paperweight behind the backend flag. With another two
-weeks, we would repeat the A100 runs with more seeds and longer traces. To
-make this publishable, we would need a trace of real GPU notebooks, in which
-the timing and the cost of each cell come from the same session.
+The next step is to test the scheduling layer on a live LooseLeaf cluster.
+This step requires Paperweight behind the backend flag. With two more weeks,
+we would repeat the A100 experiments with more seeds and longer traces. For a
+publication, we would need a trace of real GPU notebooks with the timing and
+the runtime of each cell.
 
 \bodyend
 
 % =====================================================================
 \section*{AI Disclosure}
-Claude Fable 5.2 was used throughout the project: for experimental design
-and implementation, for drafting and editing this report, and for figure
-design.
+We used Claude Fable 5.2 throughout the project: for experimental design and
+implementation, for drafting and editing this report, and for figure design.
 
 % References do not count toward the page limit.
 \bibliographystyle{unsrtnat}

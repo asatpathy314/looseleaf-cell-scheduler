@@ -20,7 +20,7 @@
 \nextgroupplot[
   width=6.4cm,
   ylabel={Change in mean (\%)},
-  title={A plain queue cuts the mean wait by up to 31\%;\\ordering and Paperweight, by up to 49\%},
+  title={A FIFO queue lowers the mean start latency by up to 31\%.\\Our ordering with Paperweight lowers it by up to 49\%.},
   legend to name=legPolicies,
 ]
   \draw[an zero] (axis cs:6.5,0) -- (axis cs:33.5,0);
@@ -42,7 +42,7 @@
   width=5.1cm,
   xmin=14.5, xmax=33.5, xtick={16,20,24,28,32},
   ylabel={Change in p95 (\%)},
-  title={The tail improves more: p95 is\\more than halved from 24 sessions},
+  title={The 95th percentile falls more.\\It is more than halved from 24 sessions.},
 ]
   \draw[an zero] (axis cs:14.5,0) -- (axis cs:33.5,0);
   \addplot[an fifo] coordinates {(16,-28) (20,-35) (24,-42) (28,-46) (32,-45)};

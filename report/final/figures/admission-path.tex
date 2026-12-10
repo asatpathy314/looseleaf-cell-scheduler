@@ -89,5 +89,5 @@
   % ---- warm hits bypass the scheduling layer
   \coordinate (warm) at (g3.west |- 0,-1.63);
   \draw[->] (disp.south) |- (warm);
-  \node[lbl, above] at ($(ord.south |- 0,-1.63)$) {warm hit: runs on the session's own worker};
+  \node[lbl, above] at ($(ord.south |- 0,-1.63)$) {warm hit: the cell executes on the session's own worker};
 \end{tikzpicture}

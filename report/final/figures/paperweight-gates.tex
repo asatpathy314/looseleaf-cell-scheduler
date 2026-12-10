@@ -38,8 +38,8 @@
   xmin=4.5, xmax=33.5, xtick={8,16,24,32},
   ymin=-22, ymax=18, ytick={-20,-10,0,10},
   xlabel={Sessions on 4 GPUs},
-  ylabel={Change in mean wait (\%)},
-  title={and is the only gate that\\lowers the wait at every load},
+  ylabel={Change in mean (\%)},
+  title={and is the only gate that lowers\\the start latency at every load},
 ]
   \draw[an zero] (axis cs:4.5,0) -- (axis cs:33.5,0);
   \addplot[an series=anGray] coordinates {(6,5.6) (8,13.1) (12,-2.8) (16,-6.8)
@@ -63,7 +63,7 @@
   \addplot[an series=anOrangeLight] coordinates {(0,3) (10,-12) (30,-12)
     (60,-12) (120,-12)};
   \node[an val, text=anOrange, anchor=north east] at (axis cs:128,-44.5) {evictions};
-  \node[an val, text=anOrange!70!anOrangeLight, anchor=south east] at (axis cs:128,-10.5) {mean wait};
+  \node[an val, text=anOrange!70!anOrangeLight, anchor=south east] at (axis cs:128,-10.5) {mean start latency};
 \end{groupplot}
 \node[anchor=south, inner sep=0pt] at
   ($(group c1r1.north west)!0.5!(group c3r1.north east)+(0,0.95cm)$)
